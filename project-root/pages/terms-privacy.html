@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conditions d'utilisation et politique de confidentialité d'ApproMedic. Consultez nos termes légaux et notre engagement envers la protection de vos données."
+    />
+    <title>Conditions & Confidentialité - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--secondary-color);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar Styles */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-custom.scrolled {
+        box-shadow: var(--shadow-md);
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .search-bar {
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+      }
+
+      .search-bar input {
+        border-radius: 25px;
+        padding: 0.7rem 3rem 0.7rem 1.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+        width: 100%;
+        font-size: 0.95rem;
+        background-color: #f8f9fa;
+      }
+
+      .search-bar input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        outline: none;
+        background-color: white;
+      }
+
+      .search-bar input::placeholder {
+        color: #adb5bd;
+      }
+
+      .search-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .search-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--primary-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+        .search-bar {
+          margin: 1rem 0;
+        }
+      }
+
+      /* Breadcrumb */
+      .breadcrumb-custom {
+        background-color: var(--bg-light);
+        padding: 1rem 0;
+      }
+
+      .breadcrumb-custom .breadcrumb {
+        margin-bottom: 0;
+        background-color: transparent;
+      }
+
+      .breadcrumb-custom .breadcrumb-item a {
+        color: var(--text-gray);
+        text-decoration: none;
+      }
+
+      .breadcrumb-custom .breadcrumb-item a:hover {
+        color: var(--primary-color);
+      }
+
+      .breadcrumb-custom .breadcrumb-item.active {
+        color: var(--text-dark);
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .page-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 767px) {
+        .page-title {
+          font-size: 1.75rem;
+        }
+        .page-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      /* Tab Navigation */
+      .legal-tabs {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+      }
+
+      .legal-tabs .nav-tabs {
+        border-bottom: none;
+        margin: 0;
+      }
+
+      .legal-tabs .nav-link {
+        border: none;
+        border-radius: 0;
+        padding: 1.5rem 2rem;
+        font-weight: 600;
+        color: var(--text-gray);
+        background-color: transparent;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .legal-tabs .nav-link:hover {
+        color: var(--primary-color);
+        background-color: var(--bg-light);
+      }
+
+      .legal-tabs .nav-link.active {
+        color: var(--primary-color);
+        background-color: white;
+        border-bottom: 3px solid var(--primary-color);
+      }
+
+      @media (max-width: 767px) {
+        .legal-tabs .nav-link {
+          padding: 1rem;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Content Container */
+      .legal-content {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+        border-radius: 0 0 12px 12px;
+        padding: 3rem;
+        min-height: 600px;
+      }
+
+      @media (max-width: 767px) {
+        .legal-content {
+          padding: 2rem 1.5rem;
+        }
+      }
+
+      /* Content Styling */
+      .content-section {
+        margin-bottom: 3rem;
+      }
+
+      .content-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .content-section h2 {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--bg-light);
+      }
+
+      .content-section h3 {
+        font-size: 1.4rem;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        margin-top: 2rem;
+      }
+
+      .content-section h4 {
+        font-size: 1.2rem;
+        color: var(--text-dark);
+        margin-bottom: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .content-section p {
+        margin-bottom: 1rem;
+        line-height: 1.7;
+        color: var(--text-dark);
+      }
+
+      .content-section ul,
+      .content-section ol {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+      }
+
+      .content-section li {
+        margin-bottom: 0.5rem;
+        line-height: 1.6;
+        color: var(--text-dark);
+      }
+
+      .content-section strong {
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .content-section em {
+        color: var(--text-gray);
+        font-style: italic;
+      }
+
+      /* Table of Contents */
+      .toc-sidebar {
+        background-color: var(--bg-light);
+        border-radius: 12px;
+        padding: 2rem;
+        position: sticky;
+        top: 120px;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+      }
+
+      .toc-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+      }
+
+      .toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .toc-list li {
+        margin-bottom: 0.75rem;
+      }
+
+      .toc-list a {
+        color: var(--text-gray);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: block;
+        padding: 0.5rem 0;
+        border-left: 3px solid transparent;
+        padding-left: 1rem;
+      }
+
+      .toc-list a:hover,
+      .toc-list a.active {
+        color: var(--primary-color);
+        border-left-color: var(--primary-color);
+        background-color: rgba(0, 102, 204, 0.05);
+        border-radius: 0 8px 8px 0;
+      }
+
+      .toc-list .toc-subsection {
+        margin-left: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      .toc-list .toc-subsection a {
+        font-size: 0.8rem;
+        color: var(--text-gray);
+      }
+
+      @media (max-width: 991px) {
+        .toc-sidebar {
+          position: static;
+          margin-bottom: 2rem;
+        }
+      }
+
+      /* Last Updated */
+      .last-updated {
+        background-color: var(--bg-light);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .last-updated i {
+        color: var(--primary-color);
+        margin-right: 0.5rem;
+      }
+
+      .last-updated span {
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      /* Contact Info Box */
+      .contact-info-box {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 3rem;
+      }
+
+      .contact-info-box h4 {
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .contact-info-box p {
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+      }
+
+      .contact-info-box .contact-details {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-info-box .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .contact-info-box .contact-item:hover {
+        color: var(--accent-color);
+        transform: translateY(-2px);
+      }
+
+      .contact-info-box .contact-item i {
+        font-size: 1.2rem;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 3rem 0 1.5rem;
+        margin-top: 4rem;
+      }
+
+      .footer h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-3px);
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .language-toggle {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .language-toggle:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Utility Classes */
+      .text-primary-custom {
+        color: var(--primary-color);
+      }
+
+      .bg-light-custom {
+        background-color: var(--bg-light);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-heart-pulse-fill"></i> Fennec Med
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <!-- Desktop Search Bar -->
+        <div class="search-bar d-none d-lg-flex mx-auto">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Rechercher des produits médicaux..."
+            id="searchInput"
+          />
+          <button class="search-btn" id="searchBtn">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <!-- Mobile Search Bar -->
+          <div class="search-bar d-lg-none mt-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Rechercher des produits médicaux..."
+              id="searchInputMobile"
+            />
+            <button class="search-btn" id="searchBtnMobile">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="auth/login.html" class="navbar-icon">
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="specialties.html" class="nav-link">Spécialités</a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="help.html" class="nav-link">Aide</a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="about.html" class="nav-link">À propos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-custom">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Conditions & Confidentialité
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title" id="pageTitle">Conditions & Confidentialité</h1>
+        <p class="page-subtitle" id="pageSubtitle">
+          Nos engagements légaux et notre politique de protection des données
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row">
+          <!-- Table of Contents (Desktop) -->
+          <div class="col-lg-3 d-none d-lg-block">
+            <div class="toc-sidebar" id="tocSidebar">
+              <h4 class="toc-title">Table des Matières</h4>
+              <ul class="toc-list" id="tocList">
+                <li>
+                  <a href="#terms-tab" data-tab="terms"
+                    >Conditions d'Utilisation</a
+                  >
+                  <ul class="toc-subsection">
+                    <li><a href="#terms-introduction">Introduction</a></li>
+                    <li><a href="#terms-account">Conditions de Compte</a></li>
+                    <li><a href="#terms-orders">Commandes et Paiement</a></li>
+                    <li><a href="#terms-shipping">Livraison</a></li>
+                    <li>
+                      <a href="#terms-returns">Retours et Remboursements</a>
+                    </li>
+                    <li>
+                      <a href="#terms-intellectual">Propriété Intellectuelle</a>
+                    </li>
+                    <li>
+                      <a href="#terms-liability"
+                        >Limitation de Responsabilité</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#privacy-tab" data-tab="privacy"
+                    >Politique de Confidentialité</a
+                  >
+                  <ul class="toc-subsection">
+                    <li>
+                      <a href="#privacy-collection">Collecte d'Informations</a>
+                    </li>
+                    <li>
+                      <a href="#privacy-usage">Utilisation des Données</a>
+                    </li>
+                    <li>
+                      <a href="#privacy-security">Sécurité des Données</a>
+                    </li>
+                    <li><a href="#privacy-cookies">Cookies</a></li>
+                    <li><a href="#privacy-third-party">Services Tiers</a></li>
+                    <li><a href="#privacy-rights">Vos Droits</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Content Area -->
+          <div class="col-lg-9">
+            <!-- Tab Navigation -->
+            <div class="legal-tabs">
+              <ul class="nav nav-tabs" id="legalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="terms-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#terms-content"
+                    type="button"
+                    role="tab"
+                  >
+                    Conditions d'Utilisation
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="privacy-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#privacy-content"
+                    type="button"
+                    role="tab"
+                  >
+                    Politique de Confidentialité
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="legalTabContent">
+              <!-- Terms of Service -->
+              <div
+                class="tab-pane fade show active"
+                id="terms-content"
+                role="tabpanel"
+              >
+                <div class="legal-content">
+                  <div class="last-updated">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Dernière mise à jour :</span> 15 décembre 2024
+                  </div>
+
+                  <div class="content-section" id="terms-introduction">
+                    <h2>1. Introduction</h2>
+                    <p>
+                      Bienvenue sur ApproMedic, votre plateforme de confiance
+                      pour l'approvisionnement en fournitures médicales en
+                      Algérie. En utilisant notre site web et nos services, vous
+                      acceptez d'être lié par les présentes conditions
+                      d'utilisation.
+                    </p>
+                    <p>
+                      Ces conditions régissent votre utilisation de notre
+                      plateforme, y compris la navigation, l'achat de produits,
+                      et l'utilisation de nos services. Nous nous réservons le
+                      droit de modifier ces conditions à tout moment, et il est
+                      de votre responsabilité de les consulter régulièrement.
+                    </p>
+                    <p>
+                      <strong>ApproMedic</strong> est une société algérienne
+                      spécialisée dans la distribution de fournitures médicales
+                      et d'équipements de santé. Notre mission est de faciliter
+                      l'accès aux produits médicaux de qualité pour tous les
+                      professionnels de santé en Algérie.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="terms-account">
+                    <h2>2. Conditions de Compte</h2>
+                    <h3>2.1 Création de Compte</h3>
+                    <p>
+                      Pour effectuer des achats sur notre plateforme, vous devez
+                      créer un compte en fournissant des informations exactes et
+                      complètes. Vous êtes responsable de maintenir la
+                      confidentialité de vos identifiants de connexion.
+                    </p>
+                    <h3>2.2 Types de Comptes</h3>
+                    <ul>
+                      <li>
+                        <strong>Compte Consommateur :</strong> Pour les
+                        particuliers et les petites structures
+                      </li>
+                      <li>
+                        <strong>Compte Professionnel :</strong> Pour les
+                        professionnels de santé avec licence valide
+                      </li>
+                      <li>
+                        <strong>Compte Gestionnaire de Clinique :</strong> Pour
+                        les établissements de santé
+                      </li>
+                    </ul>
+                    <h3>2.3 Vérification</h3>
+                    <p>
+                      Les comptes professionnels nécessitent une vérification de
+                      licence médicale. Nous nous réservons le droit de demander
+                      des documents justificatifs à tout moment.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="terms-orders">
+                    <h2>3. Commandes et Paiement</h2>
+                    <h3>3.1 Processus de Commande</h3>
+                    <p>
+                      Toute commande passée sur notre plateforme constitue une
+                      offre d'achat. Nous nous réservons le droit d'accepter ou
+                      de refuser toute commande, notamment en cas de problème de
+                      stock ou de paiement.
+                    </p>
+                    <h3>3.2 Prix et Disponibilité</h3>
+                    <p>
+                      Les prix affichés sont en dinars algériens (DA) et
+                      incluent toutes les taxes applicables. Les prix peuvent
+                      changer sans préavis, mais les commandes confirmées ne
+                      seront pas affectées par ces changements.
+                    </p>
+                    <h3>3.3 Méthodes de Paiement</h3>
+                    <ul>
+                      <li>Paiement à la livraison (COD)</li>
+                      <li>Virement bancaire</li>
+                      <li>Cartes bancaires (bientôt disponible)</li>
+                      <li>Baridi Mob (bientôt disponible)</li>
+                    </ul>
+                  </div>
+
+                  <div class="content-section" id="terms-shipping">
+                    <h2>4. Livraison et Expédition</h2>
+                    <h3>4.1 Zones de Livraison</h3>
+                    <p>
+                      Nous livrons dans toute l'Algérie. Les délais de livraison
+                      varient selon votre localisation :
+                    </p>
+                    <ul>
+                      <li>Alger, Oran, Constantine : 24-48h</li>
+                      <li>Autres wilayas : 48-72h</li>
+                      <li>Zones reculées : 3-5 jours ouvrables</li>
+                    </ul>
+                    <h3>4.2 Frais de Livraison</h3>
+                    <p>
+                      Les frais de livraison sont calculés en fonction du poids,
+                      du volume et de la destination. La livraison est gratuite
+                      pour les commandes supérieures à 10,000 DA dans les
+                      grandes villes.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="terms-returns">
+                    <h2>5. Retours et Remboursements</h2>
+                    <h3>5.1 Politique de Retour</h3>
+                    <p>
+                      Vous pouvez retourner les produits non utilisés dans leur
+                      emballage d'origine dans les 30 jours suivant la
+                      livraison. Les frais de retour sont à votre charge sauf en
+                      cas de défaut du produit.
+                    </p>
+                    <h3>5.2 Produits Non Retournables</h3>
+                    <ul>
+                      <li>Produits médicaux à usage unique</li>
+                      <li>Médicaments et produits pharmaceutiques</li>
+                      <li>Produits personnalisés ou sur mesure</li>
+                      <li>
+                        Produits dont l'emballage a été ouvert pour des raisons
+                        d'hygiène
+                      </li>
+                    </ul>
+                    <h3>5.3 Processus de Remboursement</h3>
+                    <p>
+                      Les remboursements sont traités dans les 7-14 jours
+                      ouvrables après réception et vérification du produit
+                      retourné. Le remboursement s'effectue par le même moyen de
+                      paiement utilisé pour l'achat.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="terms-intellectual">
+                    <h2>6. Propriété Intellectuelle</h2>
+                    <p>
+                      Tout le contenu de ce site web, y compris les textes,
+                      images, logos, et design, est protégé par les droits
+                      d'auteur et appartient à ApproMedic ou à ses partenaires.
+                      Toute reproduction non autorisée est interdite.
+                    </p>
+                    <p>
+                      Les marques et noms de produits mentionnés sur notre site
+                      appartiennent à leurs propriétaires respectifs. Nous
+                      agissons en tant que distributeur autorisé pour ces
+                      produits.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="terms-liability">
+                    <h2>7. Limitation de Responsabilité</h2>
+                    <p>
+                      ApproMedic s'efforce de fournir des informations exactes
+                      sur les produits, mais ne peut garantir l'absence
+                      d'erreurs. Notre responsabilité est limitée au montant de
+                      votre achat.
+                    </p>
+                    <p>
+                      Nous ne sommes pas responsables des dommages indirects,
+                      consécutifs ou spéciaux résultant de l'utilisation de nos
+                      produits ou services. Il est de la responsabilité de
+                      l'acheteur de vérifier la compatibilité et l'adéquation
+                      des produits à leur usage prévu.
+                    </p>
+                  </div>
+
+                  <div class="contact-info-box">
+                    <h4>Questions sur nos Conditions ?</h4>
+                    <p>
+                      Notre équipe juridique est disponible pour répondre à vos
+                      questions
+                    </p>
+                    <div class="contact-details">
+                      <a href="mailto:legal@appromedic.dz" class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>legal@appromedic.dz</span>
+                      </a>
+                      <a href="tel:+213234567890" class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>+213 (0) 23 45 67 89</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Privacy Policy -->
+              <div class="tab-pane fade" id="privacy-content" role="tabpanel">
+                <div class="legal-content">
+                  <div class="last-updated">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Dernière mise à jour :</span> 15 décembre 2024
+                  </div>
+
+                  <div class="content-section" id="privacy-collection">
+                    <h2>1. Collecte d'Informations</h2>
+                    <h3>1.1 Informations que Nous Collectons</h3>
+                    <p>
+                      Nous collectons différents types d'informations pour vous
+                      fournir et améliorer nos services :
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Informations personnelles :</strong> Nom,
+                        adresse email, numéro de téléphone, adresse de livraison
+                      </li>
+                      <li>
+                        <strong>Informations professionnelles :</strong> Numéro
+                        de licence médicale, spécialité, établissement
+                      </li>
+                      <li>
+                        <strong>Informations de commande :</strong> Historique
+                        d'achats, préférences, méthodes de paiement
+                      </li>
+                      <li>
+                        <strong>Informations techniques :</strong> Adresse IP,
+                        type de navigateur, données de navigation
+                      </li>
+                    </ul>
+                    <h3>1.2 Comment Nous Collectons les Informations</h3>
+                    <p>Les informations sont collectées lorsque vous :</p>
+                    <ul>
+                      <li>Créez un compte sur notre plateforme</li>
+                      <li>Passez une commande</li>
+                      <li>Contactez notre service client</li>
+                      <li>Naviguez sur notre site web</li>
+                      <li>Vous abonnez à notre newsletter</li>
+                    </ul>
+                  </div>
+
+                  <div class="content-section" id="privacy-usage">
+                    <h2>2. Utilisation de Vos Données</h2>
+                    <h3>2.1 Finalités d'Utilisation</h3>
+                    <p>Nous utilisons vos informations personnelles pour :</p>
+                    <ul>
+                      <li>Traiter et livrer vos commandes</li>
+                      <li>Gérer votre compte et authentifier votre identité</li>
+                      <li>Fournir un support client personnalisé</li>
+                      <li>Améliorer nos produits et services</li>
+                      <li>
+                        Vous envoyer des communications marketing (avec votre
+                        consentement)
+                      </li>
+                      <li>
+                        Respecter nos obligations légales et réglementaires
+                      </li>
+                    </ul>
+                    <h3>2.2 Base Légale du Traitement</h3>
+                    <p>
+                      Nous traitons vos données personnelles sur la base de :
+                    </p>
+                    <ul>
+                      <li>
+                        L'exécution d'un contrat (traitement des commandes)
+                      </li>
+                      <li>Votre consentement (marketing, cookies)</li>
+                      <li>
+                        Nos intérêts légitimes (amélioration des services)
+                      </li>
+                      <li>Le respect d'obligations légales</li>
+                    </ul>
+                  </div>
+
+                  <div class="content-section" id="privacy-security">
+                    <h2>3. Sécurité des Données</h2>
+                    <h3>3.1 Mesures de Sécurité</h3>
+                    <p>
+                      Nous mettons en place des mesures techniques et
+                      organisationnelles appropriées pour protéger vos données :
+                    </p>
+                    <ul>
+                      <li>
+                        Chiffrement SSL/TLS pour toutes les transmissions de
+                        données
+                      </li>
+                      <li>
+                        Stockage sécurisé des données avec accès restreint
+                      </li>
+                      <li>
+                        Authentification à deux facteurs pour les comptes
+                        sensibles
+                      </li>
+                      <li>Surveillance continue de nos systèmes</li>
+                      <li>
+                        Formation régulière de notre personnel sur la protection
+                        des données
+                      </li>
+                    </ul>
+                    <h3>3.2 Conservation des Données</h3>
+                    <p>
+                      Nous conservons vos données personnelles uniquement
+                      pendant la durée nécessaire aux finalités pour lesquelles
+                      elles ont été collectées, ou selon les exigences légales
+                      applicables.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="privacy-cookies">
+                    <h2>4. Cookies et Technologies Similaires</h2>
+                    <h3>4.1 Qu'est-ce que les Cookies</h3>
+                    <p>
+                      Les cookies sont de petits fichiers texte stockés sur
+                      votre appareil lorsque vous visitez notre site web. Ils
+                      nous aident à améliorer votre expérience de navigation.
+                    </p>
+                    <h3>4.2 Types de Cookies Utilisés</h3>
+                    <ul>
+                      <li>
+                        <strong>Cookies essentiels :</strong> Nécessaires au
+                        fonctionnement du site
+                      </li>
+                      <li>
+                        <strong>Cookies de performance :</strong> Nous aident à
+                        comprendre comment vous utilisez notre site
+                      </li>
+                      <li>
+                        <strong>Cookies de fonctionnalité :</strong> Mémorisent
+                        vos préférences
+                      </li>
+                      <li>
+                        <strong>Cookies marketing :</strong> Utilisés pour vous
+                        proposer des publicités pertinentes
+                      </li>
+                    </ul>
+                    <h3>4.3 Gestion des Cookies</h3>
+                    <p>
+                      Vous pouvez contrôler et gérer les cookies via les
+                      paramètres de votre navigateur. Notez que la désactivation
+                      de certains cookies peut affecter le fonctionnement du
+                      site.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="privacy-third-party">
+                    <h2>5. Partage avec des Tiers</h2>
+                    <h3>5.1 Quand Nous Partageons Vos Données</h3>
+                    <p>
+                      Nous pouvons partager vos informations avec des tiers dans
+                      les cas suivants :
+                    </p>
+                    <ul>
+                      <li>
+                        Avec nos partenaires de livraison pour l'expédition de
+                        vos commandes
+                      </li>
+                      <li>
+                        Avec nos prestataires de services (paiement,
+                        hébergement, support)
+                      </li>
+                      <li>
+                        Avec les autorités compétentes si requis par la loi
+                      </li>
+                      <li>En cas de fusion, acquisition ou vente d'actifs</li>
+                    </ul>
+                    <h3>5.2 Protection des Données Partagées</h3>
+                    <p>
+                      Tous nos partenaires sont tenus de respecter des standards
+                      élevés de protection des données et ne peuvent utiliser
+                      vos informations que pour les finalités spécifiées.
+                    </p>
+                  </div>
+
+                  <div class="content-section" id="privacy-rights">
+                    <h2>6. Vos Droits</h2>
+                    <h3>6.1 Droits Disponibles</h3>
+                    <p>
+                      Conformément à la réglementation applicable, vous disposez
+                      des droits suivants :
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Droit d'accès :</strong> Obtenir une copie de
+                        vos données personnelles
+                      </li>
+                      <li>
+                        <strong>Droit de rectification :</strong> Corriger des
+                        données inexactes
+                      </li>
+                      <li>
+                        <strong>Droit d'effacement :</strong> Demander la
+                        suppression de vos données
+                      </li>
+                      <li>
+                        <strong>Droit à la portabilité :</strong> Récupérer vos
+                        données dans un format structuré
+                      </li>
+                      <li>
+                        <strong>Droit d'opposition :</strong> Vous opposer au
+                        traitement de vos données
+                      </li>
+                      <li>
+                        <strong>Droit de limitation :</strong> Limiter le
+                        traitement de vos données
+                      </li>
+                    </ul>
+                    <h3>6.2 Exercer Vos Droits</h3>
+                    <p>
+                      Pour exercer vos droits, contactez-nous à l'adresse
+                      <strong>privacy@appromedic.dz</strong> en précisant votre
+                      demande et en fournissant une pièce d'identité pour
+                      vérification.
+                    </p>
+                    <h3>6.3 Délai de Réponse</h3>
+                    <p>
+                      Nous nous engageons à répondre à vos demandes dans un
+                      délai maximum de 30 jours. En cas de demande complexe, ce
+                      délai peut être prolongé de 60 jours supplémentaires.
+                    </p>
+                  </div>
+
+                  <div class="contact-info-box">
+                    <h4>Questions sur la Confidentialité ?</h4>
+                    <p>
+                      Notre délégué à la protection des données est à votre
+                      disposition
+                    </p>
+                    <div class="contact-details">
+                      <a
+                        href="mailto:privacy@appromedic.dz"
+                        class="contact-item"
+                      >
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>privacy@appromedic.dz</span>
+                      </a>
+                      <a href="tel:+213234567890" class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>+213 (0) 23 45 67 89</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5><i class="bi bi-heart-pulse-fill"></i> ApproMedic</h5>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Votre partenaire de confiance pour tous vos besoins en fournitures
+              médicales et équipements de santé en Algérie.
+            </p>
+            <div class="social-icons mt-3">
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h5>Liens Rapides</h5>
+            <ul class="footer-links">
+              <li><a href="about.html">À Propos</a></li>
+              <li><a href="specialties.html">Spécialités</a></li>
+              <li><a href="search.html">Produits</a></li>
+              <li><a href="help.html">Aide</a></li>
+              <li><a href="tracking.html">Suivre Commande</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h5>Légal</h5>
+            <ul class="footer-links">
+              <li><a href="terms-privacy.html">Conditions d'Utilisation</a></li>
+              <li>
+                <a href="terms-privacy.html#privacy"
+                  >Politique de Confidentialité</a
+                >
+              </li>
+              <li><a href="#">Livraison & Retours</a></li>
+              <li><a href="#">Garantie</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Contact</h5>
+            <ul class="footer-links">
+              <li>
+                <i class="bi bi-telephone-fill me-2"></i> +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill me-2"></i> contact@appromedic.dz
+              </li>
+              <li><i class="bi bi-geo-alt-fill me-2"></i> Alger, Algérie</li>
+            </ul>
+            <div class="mt-3">
+              <select class="language-toggle">
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="mobile-nav-item">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="auth/login.html" class="mobile-nav-item">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // Initialize GSAP
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page Load Animations
+      window.addEventListener("load", function () {
+        // Header animations
+        gsap.from("#pageTitle", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power2.out",
+        });
+
+        gsap.from("#pageSubtitle", {
+          y: 20,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.5,
+          ease: "power2.out",
+        });
+
+        // TOC sidebar animation
+        gsap.from("#tocSidebar", {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.7,
+          ease: "power2.out",
+        });
+
+        // Content animations
+        gsap.from(".legal-tabs", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.9,
+          ease: "power2.out",
+        });
+
+        gsap.from(".legal-content", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          delay: 1.1,
+          ease: "power2.out",
+        });
+
+        // Content sections animation on scroll
+        gsap.from(".content-section", {
+          scrollTrigger: {
+            trigger: ".content-section",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.2,
+          ease: "power2.out",
+        });
+      });
+
+      // Table of Contents functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const tocLinks = document.querySelectorAll(".toc-list a");
+        const sections = document.querySelectorAll(".content-section");
+
+        // Smooth scrolling for TOC links
+        tocLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+
+            if (targetId.includes("tab")) {
+              // Handle tab switching
+              const tabButton = document.querySelector(targetId);
+              if (tabButton) {
+                tabButton.click();
+              }
+            } else {
+              // Handle section scrolling
+              const targetSection = document.querySelector(targetId);
+              if (targetSection) {
+                targetSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }
+          });
+        });
+
+        // Highlight active section in TOC
+        function updateActiveTOC() {
+          let current = "";
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (window.pageYOffset >= sectionTop - 200) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          tocLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+              link.classList.add("active");
+            }
+          });
+        }
+
+        window.addEventListener("scroll", updateActiveTOC);
+      });
+
+      // Tab switching animations
+      document.querySelectorAll('[data-bs-toggle="tab"]').forEach((tab) => {
+        tab.addEventListener("shown.bs.tab", function (e) {
+          const targetContent = document.querySelector(
+            e.target.getAttribute("data-bs-target")
+          );
+
+          // Animate content on tab switch
+          gsap.from(targetContent.querySelectorAll(".content-section"), {
+            y: 20,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: "power2.out",
+          });
+        });
+      });
+
+      // Handle privacy tab direct link
+      if (window.location.hash === "#privacy") {
+        const privacyTab = document.getElementById("privacy-tab");
+        if (privacyTab) {
+          privacyTab.click();
+        }
+      }
+
+      // Navbar scroll effect
+      let lastScroll = 0;
+      const navbar = document.querySelector(".navbar-custom");
+
+      window.addEventListener("scroll", function () {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Cart functionality
+      let cartCount = parseInt(localStorage.getItem("cartCount")) || 0;
+      const cartBadge = document.getElementById("cartBadge");
+      if (cartBadge) {
+        cartBadge.textContent = cartCount;
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      const searchInputMobile = document.getElementById("searchInputMobile");
+      const searchBtn = document.getElementById("searchBtn");
+      const searchBtnMobile = document.getElementById("searchBtnMobile");
+
+      function handleSearch() {
+        const query = searchInput.value || searchInputMobile.value;
+        if (query.trim()) {
+          window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+        }
+      }
+
+      if (searchBtn) {
+        searchBtn.addEventListener("click", handleSearch);
+      }
+      if (searchBtnMobile) {
+        searchBtnMobile.addEventListener("click", handleSearch);
+      }
+      if (searchInput) {
+        searchInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") handleSearch();
+        });
+      }
+      if (searchInputMobile) {
+        searchInputMobile.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") handleSearch();
+        });
+      }
+    </script>
+  </body>
+</html>

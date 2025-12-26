@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tableau de Bord Professionnel - ApproMedic"
+    />
+    <title>Tableau de Bord Professionnel - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --warning-color: #ffa502;
+        --professional-color: #6c5ce7;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar Styles */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        text-decoration: none;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* Professional Welcome Section */
+      .professional-welcome {
+        background: linear-gradient(
+          135deg,
+          var(--professional-color),
+          var(--primary-color)
+        );
+        color: white;
+        padding: 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .professional-welcome::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-20px) translateX(10px);
+        }
+      }
+
+      .professional-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .professional-badge {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .verification-status {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .verified-badge {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .professional-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--warning-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-right: 1.5rem;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Professional Stats */
+      .professional-stats {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        border-left: 4px solid var(--professional-color);
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 1rem 0;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--professional-color);
+        display: block;
+      }
+
+      .stat-label {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      /* Professional Resources */
+      .resource-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: block;
+        height: 100%;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .resource-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--professional-color);
+        text-decoration: none;
+      }
+
+      .resource-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--professional-color),
+          var(--accent-color)
+        );
+      }
+
+      .resource-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--professional-color),
+          var(--primary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .resource-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+      }
+
+      .resource-description {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      /* Quick Reorder Section */
+      .reorder-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        margin-bottom: 1rem;
+        border-left: 3px solid var(--accent-color);
+      }
+
+      .reorder-card:hover {
+        transform: translateX(5px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .reorder-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .reorder-image {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      .reorder-info {
+        flex: 1;
+      }
+
+      .reorder-name {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: var(--text-dark);
+      }
+
+      .reorder-details {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+      }
+
+      .reorder-price {
+        font-weight: 600;
+        color: var(--professional-color);
+      }
+
+      .btn-reorder {
+        background-color: var(--professional-color);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-reorder:hover {
+        background-color: #5a54d5;
+        transform: scale(1.05);
+      }
+
+      /* Product Catalog Section */
+      .catalog-section {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .catalog-item {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .catalog-item:last-child {
+        border-bottom: none;
+      }
+
+      .catalog-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--professional-color),
+          var(--primary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        margin-right: 1rem;
+      }
+
+      .catalog-info {
+        flex: 1;
+      }
+
+      .catalog-name {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      .catalog-count {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+      }
+
+      .catalog-new-badge {
+        background-color: var(--alert-color);
+        color: white;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--professional-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+        .professional-avatar {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+          margin-right: 1rem;
+        }
+      }
+
+      /* Professional Benefits Card */
+      .benefits-card {
+        background: linear-gradient(
+          135deg,
+          rgba(108, 92, 231, 0.1),
+          rgba(0, 102, 204, 0.1)
+        );
+        border: 2px solid rgba(108, 92, 231, 0.2);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .benefit-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--professional-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .benefit-title {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--professional-color);
+      }
+
+      .benefit-text {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 2rem 0 1rem;
+        margin-top: 3rem;
+      }
+
+      .footer h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <i class="bi bi-heart-pulse-fill"></i> ApproMedic
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="../search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="../cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">5</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a
+                href="../profiles/professional-profile.html"
+                class="navbar-icon"
+              >
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Professional Welcome Section -->
+    <section class="professional-welcome">
+      <div class="container">
+        <div class="professional-content">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <div class="d-flex align-items-center">
+                <div class="professional-avatar">DK</div>
+                <div>
+                  <div class="professional-badge">
+                    <i class="bi bi-patch-check-fill me-2"></i>Professionnel
+                    Vérifié
+                  </div>
+                  <h1>Dr. Karim Messaoudi</h1>
+                  <p class="mb-0">Cardiologue - Clinique Essalem</p>
+                  <div class="verification-status">
+                    <div class="verified-badge">
+                      <i class="bi bi-shield-check"></i>
+                      Licence Vérifiée
+                    </div>
+                    <span
+                      style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem"
+                    >
+                      Membre depuis 2021
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 text-end d-none d-md-block">
+              <div class="text-white-50">
+                <small>Licence: ALG-MED-2018-1234</small><br />
+                <small>Dernière connexion: Aujourd'hui, 09:15</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Stats & Benefits Section -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="professional-stats">
+              <h5>
+                <i class="bi bi-graph-up me-2"></i>Vos Statistiques
+                Professionnelles
+              </h5>
+              <div class="row">
+                <div class="col-3">
+                  <div class="stat-item">
+                    <span class="stat-number" data-target="47">0</span>
+                    <div class="stat-label">Commandes Total</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <span class="stat-number" data-target="2840">0</span>
+                    <div class="stat-label">Points Fidélité</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span>
+                    <div class="stat-label">% Économies</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <span class="stat-number" data-target="8">0</span>
+                    <div class="stat-label">Produits Favoris</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="benefits-card">
+              <div class="benefit-icon">
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <h5 class="benefit-title">Avantages Professionnels</h5>
+              <p class="benefit-text">
+                Profitez de remises exclusives, support prioritaire et accès
+                anticipé aux nouveaux produits.
+              </p>
+              <a
+                href="../help.html"
+                class="btn btn-outline-primary btn-sm mt-2"
+              >
+                En Savoir Plus
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Resources Section -->
+    <section class="py-4">
+      <div class="container">
+        <h2 class="section-title">Ressources Professionnelles</h2>
+        <div class="row g-4" id="professionalResources">
+          <div class="col-6 col-md-4">
+            <a href="../specialties.html" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-bookmark-star"></i>
+              </div>
+              <h3 class="resource-title">Catalogues Spécialisés</h3>
+              <p class="resource-description">
+                Accédez aux catalogues par spécialité médicale
+              </p>
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-journal-medical"></i>
+              </div>
+              <h3 class="resource-title">Guides Techniques</h3>
+              <p class="resource-description">
+                Documentations et guides d'utilisation
+              </p>
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-bell"></i>
+              </div>
+              <h3 class="resource-title">Alertes Nouveautés</h3>
+              <p class="resource-description">
+                Soyez informé des nouveaux produits
+              </p>
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-calculator"></i>
+              </div>
+              <h3 class="resource-title">Devis Personnalisé</h3>
+              <p class="resource-description">
+                Demandez des devis pour vos besoins
+              </p>
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="../help.html" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-headset"></i>
+              </div>
+              <h3 class="resource-title">Support Prioritaire</h3>
+              <p class="resource-description">
+                Assistance technique dédiée 24/7
+              </p>
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#" class="resource-card">
+              <div class="resource-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <h3 class="resource-title">Réseau Professionnel</h3>
+              <p class="resource-description">
+                Connectez avec d'autres professionnels
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reorder Section -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3>Commande Rapide</h3>
+              <a
+                href="../profiles/professional-profile.html"
+                class="section-link"
+              >
+                Historique Complet <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+            <div class="reorder-cards">
+              <div class="reorder-card">
+                <div class="reorder-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1584362917165-526a968579e8?w=100&q=80"
+                    alt="Stéthoscope"
+                    class="reorder-image"
+                  />
+                  <div class="reorder-info">
+                    <div class="reorder-name">Stéthoscope Numérique</div>
+                    <div class="reorder-details">
+                      Commandé le 10 Mars • Qté: 2
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <div class="reorder-price">15,000 DA</div>
+                    <button class="btn-reorder" onclick="reorderItem(1)">
+                      <i class="bi bi-arrow-repeat me-1"></i>Recommander
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="reorder-card">
+                <div class="reorder-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=100&q=80"
+                    alt="ECG Monitor"
+                    class="reorder-image"
+                  />
+                  <div class="reorder-info">
+                    <div class="reorder-name">Moniteur ECG Portable</div>
+                    <div class="reorder-details">
+                      Commandé le 5 Mars • Qté: 1
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <div class="reorder-price">125,000 DA</div>
+                    <button class="btn-reorder" onclick="reorderItem(2)">
+                      <i class="bi bi-arrow-repeat me-1"></i>Recommander
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="reorder-card">
+                <div class="reorder-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=100&q=80"
+                    alt="Gants"
+                    class="reorder-image"
+                  />
+                  <div class="reorder-info">
+                    <div class="reorder-name">Gants Nitrile (Boîte de 100)</div>
+                    <div class="reorder-details">
+                      Commandé le 28 Février • Qté: 5
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <div class="reorder-price">3,200 DA</div>
+                    <button class="btn-reorder" onclick="reorderItem(3)">
+                      <i class="bi bi-arrow-repeat me-1"></i>Recommander
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="catalog-section">
+              <h3>
+                <i class="bi bi-collection me-2"></i>Nouveaux Produits par
+                Spécialité
+              </h3>
+              <div class="catalog-item">
+                <div class="catalog-icon">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+                <div class="catalog-info">
+                  <div class="catalog-name">Cardiologie</div>
+                  <div class="catalog-count">127 produits</div>
+                </div>
+                <span class="catalog-new-badge">3 Nouveaux</span>
+              </div>
+              <div class="catalog-item">
+                <div class="catalog-icon">
+                  <i class="bi bi-virus"></i>
+                </div>
+                <div class="catalog-info">
+                  <div class="catalog-name">Laboratoire</div>
+                  <div class="catalog-count">89 produits</div>
+                </div>
+                <span class="catalog-new-badge">1 Nouveau</span>
+              </div>
+              <div class="catalog-item">
+                <div class="catalog-icon">
+                  <i class="bi bi-scissors"></i>
+                </div>
+                <div class="catalog-info">
+                  <div class="catalog-name">Chirurgie</div>
+                  <div class="catalog-count">156 produits</div>
+                </div>
+                <span class="catalog-new-badge">5 Nouveaux</span>
+              </div>
+              <div class="text-center mt-3">
+                <a href="../specialties.html" class="btn btn-outline-primary">
+                  Voir Tous les Catalogues
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Orders & Recommendations -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3>Commandes Récentes</h3>
+            <div
+              class="order-card"
+              style="
+                background-color: white;
+                border-radius: 12px;
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <div>
+                  <div
+                    class="order-number"
+                    style="font-weight: 600; color: var(--professional-color)"
+                  >
+                    #AP-2024-001345
+                  </div>
+                  <div
+                    class="order-date"
+                    style="color: var(--text-gray); font-size: 0.9rem"
+                  >
+                    15 Mars 2024
+                  </div>
+                </div>
+                <span
+                  class="order-status status-delivered"
+                  style="
+                    background-color: rgba(0, 184, 148, 0.1);
+                    color: var(--accent-color);
+                    padding: 0.25rem 0.75rem;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                  "
+                  >Livré</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div
+                  class="order-total"
+                  style="font-size: 1.1rem; font-weight: 600"
+                >
+                  45,750 DA
+                </div>
+                <a
+                  href="../tracking.html"
+                  class="btn btn-outline-success btn-sm"
+                  >Détails</a
+                >
+              </div>
+            </div>
+            <div
+              class="order-card"
+              style="
+                background-color: white;
+                border-radius: 12px;
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <div>
+                  <div
+                    class="order-number"
+                    style="font-weight: 600; color: var(--professional-color)"
+                  >
+                    #AP-2024-001340
+                  </div>
+                  <div
+                    class="order-date"
+                    style="color: var(--text-gray); font-size: 0.9rem"
+                  >
+                    12 Mars 2024
+                  </div>
+                </div>
+                <span
+                  class="order-status status-shipped"
+                  style="
+                    background-color: rgba(255, 165, 2, 0.1);
+                    color: var(--warning-color);
+                    padding: 0.25rem 0.75rem;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                  "
+                  >Expédié</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div
+                  class="order-total"
+                  style="font-size: 1.1rem; font-weight: 600"
+                >
+                  28,500 DA
+                </div>
+                <a
+                  href="../tracking.html"
+                  class="btn btn-outline-primary btn-sm"
+                  >Suivre</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3>Recommandations Professionnelles</h3>
+            <div class="row g-3">
+              <div class="col-6">
+                <div
+                  class="product-card"
+                  style="
+                    background-color: white;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
+                    height: 100%;
+                  "
+                >
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-top: 75%;
+                      background-color: var(--bg-light);
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=400&q=80"
+                      alt="Tensiomètre"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                  <div style="padding: 1rem">
+                    <h4
+                      style="
+                        font-size: 0.9rem;
+                        font-weight: 600;
+                        margin-bottom: 0.5rem;
+                      "
+                    >
+                      Tensiomètre Professionnel
+                    </h4>
+                    <div
+                      style="
+                        color: var(--professional-color);
+                        font-weight: 700;
+                        margin-bottom: 0.8rem;
+                      "
+                    >
+                      12,500 DA
+                    </div>
+                    <button
+                      class="btn-add-cart"
+                      style="
+                        background-color: var(--professional-color);
+                        color: white;
+                        padding: 0.5rem;
+                        border: none;
+                        border-radius: 8px;
+                        width: 100%;
+                        font-size: 0.85rem;
+                      "
+                      onclick="addToCart(5)"
+                    >
+                      <i class="bi bi-cart-plus me-1"></i>Ajouter
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="product-card"
+                  style="
+                    background-color: white;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: var(--shadow-sm);
+                    height: 100%;
+                  "
+                >
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-top: 75%;
+                      background-color: var(--bg-light);
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+                      alt="Thermomètre"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                  <div style="padding: 1rem">
+                    <h4
+                      style="
+                        font-size: 0.9rem;
+                        font-weight: 600;
+                        margin-bottom: 0.5rem;
+                      "
+                    >
+                      Thermomètre Infrarouge
+                    </h4>
+                    <div
+                      style="
+                        color: var(--professional-color);
+                        font-weight: 700;
+                        margin-bottom: 0.8rem;
+                      "
+                    >
+                      6,800 DA
+                    </div>
+                    <button
+                      class="btn-add-cart"
+                      style="
+                        background-color: var(--professional-color);
+                        color: white;
+                        padding: 0.5rem;
+                        border: none;
+                        border-radius: 8px;
+                        width: 100%;
+                        font-size: 0.85rem;
+                      "
+                      onclick="addToCart(6)"
+                    >
+                      <i class="bi bi-cart-plus me-1"></i>Ajouter
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6 col-md-6">
+            <h5><i class="bi bi-heart-pulse-fill"></i> ApproMedic</h5>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Votre partenaire de confiance pour tous vos besoins professionnels
+              en fournitures médicales.
+            </p>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5>Support Professionnel</h5>
+            <ul class="footer-links">
+              <li><a href="../help.html">Centre d'Aide</a></li>
+              <li><a href="#">Support Technique</a></li>
+              <li><a href="#">Formation</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5>Contact Dédié</h5>
+            <ul class="footer-links">
+              <li>
+                <i class="bi bi-telephone-fill me-2"></i> +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill me-2"></i> pro@appromedic.dz
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="professional-dashboard.html" class="mobile-nav-item active">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="../specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catalogues</span>
+      </a>
+      <a href="../cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="../profiles/professional-profile.html" class="mobile-nav-item">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Initialize GSAP
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page Load Animations
+      window.addEventListener("load", function () {
+        // Professional welcome animation
+        gsap.fromTo(".professional-avatar", {
+          scale: 0,
+          rotation: 360,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "back.out(1.7)",
+        });
+
+        gsap.fromTo(".professional-content h1", {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.5,
+          ease: "power2.out",
+        });
+
+        // Stats animation with counter
+        gsap.fromTo(".professional-stats", {
+          scrollTrigger: {
+            trigger: ".professional-stats",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        });
+
+        // Professional resources animation
+        gsap.fromTo("#professionalResources .resource-card", {
+          scrollTrigger: {
+            trigger: "#professionalResources",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          y: 50,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: "power2.out",
+        });
+
+        // Reorder cards animation
+        gsap.fromTo(".reorder-card", {
+          scrollTrigger: {
+            trigger: ".reorder-cards",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          x: -30,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
+
+        // Catalog section animation
+        gsap.fromTo(".catalog-section", {
+          scrollTrigger: {
+            trigger: ".catalog-section",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          x: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        });
+      });
+
+      // Animate statistics with counter effect
+      function animateStats() {
+        const statNumbers = document.querySelectorAll(".stat-number");
+        statNumbers.forEach((stat, index) => {
+          const target = parseInt(stat.getAttribute("data-target"));
+          stat.textContent = "0";
+
+          gsap.to(stat, {
+            textContent: target,
+            duration: 2,
+            delay: index * 0.3,
+            ease: "power2.out",
+            snap: { textContent: 1 },
+            onUpdate: function () {
+              stat.textContent = Math.round(stat.textContent);
+            },
+          });
+        });
+      }
+
+      // Trigger stats animation
+      ScrollTrigger.create({
+        trigger: ".professional-stats",
+        start: "top 80%",
+        onEnter: animateStats,
+        once: true,
+      });
+
+      // Cart functionality
+      let cartCount = parseInt(localStorage.getItem("cartCount")) || 5;
+      const cartBadge = document.getElementById("cartBadge");
+      cartBadge.textContent = cartCount;
+
+      // Add to cart function
+      function addToCart(productId) {
+        const button = event.target.closest(".btn-add-cart");
+
+        // Button animation
+        gsap.to(button, {
+          scale: 1.1,
+          duration: 0.2,
+          yoyo: true,
+          repeat: 1,
+          ease: "power2.inOut",
+        });
+
+        cartCount++;
+        localStorage.setItem("cartCount", cartCount);
+        cartBadge.textContent = cartCount;
+
+        // Animate cart badge
+        gsap.fromTo(cartBadge, {
+          scale: 1.5,
+          duration: 0.3,
+          ease: "back.out(1.7)",
+        });
+
+        showToast("Produit ajouté au panier", "success");
+      }
+
+      // Reorder function
+      function reorderItem(itemId) {
+        const button = event.target.closest(".btn-reorder");
+
+        // Button animation
+        gsap.to(button, {
+          scale: 1.1,
+          duration: 0.2,
+          yoyo: true,
+          repeat: 1,
+          ease: "power2.inOut",
+        });
+
+        // Add multiple items to cart
+        cartCount += Math.floor(Math.random() * 3) + 1;
+        localStorage.setItem("cartCount", cartCount);
+        cartBadge.textContent = cartCount;
+
+        // Animate cart badge
+        gsap.fromTo(cartBadge, {
+          scale: 1.5,
+          duration: 0.3,
+          ease: "back.out(1.7)",
+        });
+
+        showToast("Articles ajoutés au panier pour recommande", "success");
+      }
+
+      // Toast notification function
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        const bgColor = type === "success" ? "#6c5ce7" : "#ff7675";
+        const icon =
+          type === "success"
+            ? "bi-check-circle-fill"
+            : "bi-exclamation-circle-fill";
+
+        toast.style.position = "fixed";
+        toast.style.bottom = "100px";
+        toast.style.right = "20px";
+        toast.style.backgroundColor = bgColor;
+        toast.style.color = "white";
+        toast.style.padding = "1rem 1.5rem";
+        toast.style.borderRadius = "8px";
+        toast.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)";
+        toast.style.zIndex = "9999";
+        toast.innerHTML = `<i class="${icon} me-2"></i>${message}`;
+        document.body.appendChild(toast);
+
+        gsap.fromTo(toast, {
+          x: 100,
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.out",
+        });
+
+        setTimeout(() => {
+          gsap.to(toast, {
+            x: 100,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => toast.remove(),
+          });
+        }, 4000);
+      }
+
+      // Enhanced hover effects for resource cards
+      document.querySelectorAll(".resource-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          gsap.to(this.querySelector(".resource-icon"), {
+            scale: 1.1,
+            rotation: 5,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+
+        card.addEventListener("mouseleave", function () {
+          gsap.to(this.querySelector(".resource-icon"), {
+            scale: 1,
+            rotation: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+      });
+
+      // Dynamic greeting based on time and professional status
+      function updateProfessionalGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+
+        // This could be enhanced to show different professional messages
+        // based on time, specialty, or recent activity
+      }
+
+      // Navbar scroll effect
+      let lastScroll = 0;
+      const navbar = document.querySelector(".navbar-custom");
+
+      window.addEventListener("scroll", function () {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
+          navbar.style.boxShadow = "0 4px 16px rgba(0, 0, 0, 0.1)";
+        } else {
+          navbar.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.08)";
+        }
+
+        lastScroll = currentScroll;
+      });
+    </script>
+  </body>
+</html>

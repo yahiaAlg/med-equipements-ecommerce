@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spécialités Médicales - ApproMedic</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-muted: #636e72;
+        --border-color: #dfe6e9;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Segoe UI", sans-serif;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--text-dark);
+      }
+
+      /* Header Styles */
+      .top-header {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .main-navbar {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+        padding: 12px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color) !important;
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-icon {
+        position: relative;
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .nav-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Breadcrumb */
+      .breadcrumb-section {
+        background-color: white;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+        padding: 0;
+      }
+
+      .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .breadcrumb-item.active {
+        color: var(--text-muted);
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0052a3 100%
+        );
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Search and Filter Bar */
+      .search-filter-bar {
+        background-color: white;
+        padding: 20px 0;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 76px;
+        z-index: 999;
+      }
+
+      .search-input-wrapper {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 16px 12px 45px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+      }
+
+      .sort-select {
+        padding: 12px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 15px;
+        background-color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .sort-select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      /* Specialties Grid */
+      .specialties-section {
+        padding: 60px 0;
+      }
+
+      .specialty-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+
+      .specialty-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+      }
+
+      .specialty-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0052a3 100%
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .specialty-card.cardiology .specialty-icon {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      }
+      .specialty-card.orthopedics .specialty-icon {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      }
+      .specialty-card.radiology .specialty-icon {
+        background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+      }
+      .specialty-card.dentistry .specialty-icon {
+        background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+      }
+      .specialty-card.laboratory .specialty-icon {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+      }
+      .specialty-card.dermatology .specialty-icon {
+        background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+      }
+      .specialty-card.pediatrics .specialty-icon {
+        background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+      }
+      .specialty-card.surgery .specialty-icon {
+        background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      }
+      .specialty-card.emergency .specialty-icon {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      }
+      .specialty-card.physical-therapy .specialty-icon {
+        background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+      }
+      .specialty-card.neurology .specialty-icon {
+        background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+      }
+      .specialty-card.ophthalmology .specialty-icon {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      }
+
+      .specialty-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: var(--text-dark);
+      }
+
+      .specialty-count {
+        display: inline-block;
+        background-color: var(--bg-light);
+        color: var(--primary-color);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .specialty-description {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+
+      .specialty-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: gap 0.3s;
+      }
+
+      .specialty-link:hover {
+        gap: 12px;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+      }
+
+      .empty-state-icon {
+        color: var(--text-muted);
+        margin-bottom: 20px;
+      }
+
+      .empty-state h3 {
+        color: var(--text-dark);
+        margin-bottom: 12px;
+      }
+
+      .empty-state p {
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background-color: var(--primary-color);
+        border: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-primary:hover {
+        background-color: #0052a3;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 60px 0 20px;
+        margin-top: 80px;
+      }
+
+      .footer-brand {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 12px;
+      }
+
+      .footer-description {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 20px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .social-link:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 40px;
+        padding-top: 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .language-selector {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: white;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .mobile-bottom-nav .nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 12px 0;
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+      }
+
+      .mobile-bottom-nav .nav-item.active {
+        color: var(--primary-color);
+      }
+
+      @media (max-width: 768px) {
+        body {
+          font-size: 14px;
+          padding-bottom: 70px;
+        }
+
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .page-header {
+          padding: 40px 0;
+        }
+
+        .specialties-section {
+          padding: 40px 0;
+        }
+
+        .mobile-bottom-nav {
+          display: flex;
+        }
+
+        .desktop-nav {
+          display: none;
+        }
+
+        .search-filter-bar {
+          top: 60px;
+        }
+
+        .sort-select {
+          margin-top: 12px;
+        }
+      }
+
+      /* Loading Animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .specialty-card {
+        animation: fadeInUp 0.6s ease-out;
+        animation-fill-mode: both;
+      }
+
+      .specialty-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .specialty-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .specialty-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .specialty-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .specialty-card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .specialty-card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+      .specialty-card:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .specialty-card:nth-child(8) {
+        animation-delay: 0.8s;
+      }
+      .specialty-card:nth-child(9) {
+        animation-delay: 0.9s;
+      }
+      .specialty-card:nth-child(10) {
+        animation-delay: 1s;
+      }
+      .specialty-card:nth-child(11) {
+        animation-delay: 1.1s;
+      }
+      .specialty-card:nth-child(12) {
+        animation-delay: 1.2s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <span
+              ><i data-lucide="phone" style="width: 16px; height: 16px"></i>
+              +213 (0) 23 45 67 89</span
+            >
+            <span class="d-none d-md-inline"
+              ><i data-lucide="mail" style="width: 16px; height: 16px"></i>
+              contact@appromedic.dz</span
+            >
+          </div>
+          <div>
+            <span>Livraison gratuite pour commandes >10,000 DA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="main-navbar">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="index.html" class="navbar-brand">ApproMedic</a>
+
+          <div class="nav-icons desktop-nav">
+            <a href="search.html" class="nav-icon">
+              <i data-lucide="search" style="width: 22px; height: 22px"></i>
+            </a>
+            <a href="cart.html" class="nav-icon">
+              <i
+                data-lucide="shopping-cart"
+                style="width: 22px; height: 22px"
+              ></i>
+              <span class="cart-badge">0</span>
+            </a>
+            <a href="login.html" class="nav-icon">
+              <i data-lucide="user" style="width: 22px; height: 22px"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Spécialités
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1>Parcourir par Spécialité Médicale</h1>
+        <p>
+          Trouvez exactement ce dont vous avez besoin pour votre pratique
+          professionnelle
+        </p>
+      </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="search-filter-bar">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <div class="search-input-wrapper">
+              <i
+                data-lucide="search"
+                class="search-icon"
+                style="width: 20px; height: 20px"
+              ></i>
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Rechercher des spécialités..."
+                id="searchInput"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select class="sort-select w-100" id="sortSelect">
+              <option value="name-az">Trier par: Nom (A-Z)</option>
+              <option value="name-za">Nom (Z-A)</option>
+              <option value="products-high">Nombre de produits (Élevé)</option>
+              <option value="products-low">Nombre de produits (Faible)</option>
+              <option value="popular">Popularité</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specialties Grid Section -->
+    <section class="specialties-section">
+      <div class="container">
+        <div class="row g-4" id="specialtiesGrid">
+          <!-- Cardiology -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card cardiology"
+              onclick="window.location.href='category.html?specialty=cardiologie'"
+            >
+              <div class="specialty-icon">
+                <i
+                  data-lucide="heart-pulse"
+                  style="width: 40px; height: 40px"
+                ></i>
+              </div>
+              <h3>Cardiologie</h3>
+              <span class="specialty-count">127 produits</span>
+              <p class="specialty-description">
+                Moniteurs, appareils ECG, outils de diagnostic cardiaque...
+              </p>
+              <a
+                href="category.html?specialty=cardiologie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Orthopedics -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card orthopedics"
+              onclick="window.location.href='category.html?specialty=orthopedie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="bone" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Orthopédie</h3>
+              <span class="specialty-count">98 produits</span>
+              <p class="specialty-description">
+                Équipements de rééducation, implants, instruments
+                chirurgicaux...
+              </p>
+              <a
+                href="category.html?specialty=orthopedie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Radiology -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card radiology"
+              onclick="window.location.href='category.html?specialty=radiologie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="scan" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Radiologie</h3>
+              <span class="specialty-count">76 produits</span>
+              <p class="specialty-description">
+                Visionneuses de films, équipements de protection, accessoires...
+              </p>
+              <a
+                href="category.html?specialty=radiologie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dentistry -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card dentistry"
+              onclick="window.location.href='category.html?specialty=dentisterie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="smile" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Dentisterie</h3>
+              <span class="specialty-count">143 produits</span>
+              <p class="specialty-description">
+                Kits de fraise dentaire, matériaux, équipements de
+                stérilisation...
+              </p>
+              <a
+                href="category.html?specialty=dentisterie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Laboratory Equipment -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card laboratory"
+              onclick="window.location.href='category.html?specialty=laboratoire'"
+            >
+              <div class="specialty-icon">
+                <i
+                  data-lucide="flask-conical"
+                  style="width: 40px; height: 40px"
+                ></i>
+              </div>
+              <h3>Équipement de Laboratoire</h3>
+              <span class="specialty-count">189 produits</span>
+              <p class="specialty-description">
+                Centrifugeuses, microscopes, verrerie de laboratoire...
+              </p>
+              <a
+                href="category.html?specialty=laboratoire"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dermatology -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card dermatology"
+              onclick="window.location.href='category.html?specialty=dermatologie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="hand" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Dermatologie</h3>
+              <span class="specialty-count">62 produits</span>
+              <p class="specialty-description">
+                Dermatoscopes, équipements laser, instruments chirurgicaux...
+              </p>
+              <a
+                href="category.html?specialty=dermatologie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pediatrics -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card pediatrics"
+              onclick="window.location.href='category.html?specialty=pediatrie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="baby" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Pédiatrie</h3>
+              <span class="specialty-count">94 produits</span>
+              <p class="specialty-description">
+                Équipements néonataux, instruments adaptés, moniteurs...
+              </p>
+              <a
+                href="category.html?specialty=pediatrie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Surgery -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card surgery"
+              onclick="window.location.href='category.html?specialty=chirurgie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="scissors" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Chirurgie</h3>
+              <span class="specialty-count">156 produits</span>
+              <p class="specialty-description">
+                Gants chirurgicaux, instruments, équipements de stérilisation...
+              </p>
+              <a
+                href="category.html?specialty=chirurgie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Emergency Medicine -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card emergency"
+              onclick="window.location.href='category.html?specialty=urgence'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="siren" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Médecine d'Urgence</h3>
+              <span class="specialty-count">112 produits</span>
+              <p class="specialty-description">
+                Défibrillateurs, kits de premiers secours, équipements de
+                réanimation...
+              </p>
+              <a href="category.html?specialty=urgence" class="specialty-link">
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Physical Therapy -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card physical-therapy"
+              onclick="window.location.href='category.html?specialty=kinesitherapie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="activity" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Kinésithérapie</h3>
+              <span class="specialty-count">87 produits</span>
+              <p class="specialty-description">
+                Équipements de rééducation, électrothérapie, massage...
+              </p>
+              <a
+                href="category.html?specialty=kinesitherapie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Neurology -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card neurology"
+              onclick="window.location.href='category.html?specialty=neurologie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="brain" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Neurologie</h3>
+              <span class="specialty-count">71 produits</span>
+              <p class="specialty-description">
+                Équipements EEG, outils de diagnostic neurologique...
+              </p>
+              <a
+                href="category.html?specialty=neurologie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ophthalmology -->
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div
+              class="specialty-card ophthalmology"
+              onclick="window.location.href='category.html?specialty=ophtalmologie'"
+            >
+              <div class="specialty-icon">
+                <i data-lucide="eye" style="width: 40px; height: 40px"></i>
+              </div>
+              <h3>Ophtalmologie</h3>
+              <span class="specialty-count">68 produits</span>
+              <p class="specialty-description">
+                Lampes à fente, réfractomètres, instruments chirurgicaux...
+              </p>
+              <a
+                href="category.html?specialty=ophtalmologie"
+                class="specialty-link"
+              >
+                Voir les Produits
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 16px; height: 16px"
+                ></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (Hidden by default, shown via JS when no results) -->
+        <div class="empty-state" id="emptyState" style="display: none">
+          <div class="empty-state-icon">
+            <i data-lucide="search-x" style="width: 64px; height: 64px"></i>
+          </div>
+          <h3>Aucune spécialité trouvée</h3>
+          <p>
+            Essayez différents mots-clés ou parcourez toutes nos spécialités
+          </p>
+          <button class="btn btn-primary" onclick="clearSearch()">
+            Effacer la Recherche
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h3 class="footer-brand">ApproMedic</h3>
+            <p class="footer-description">
+              Votre partenaire de confiance pour tous vos besoins en fournitures
+              médicales et équipements de santé en Algérie.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i data-lucide="facebook" style="width: 20px; height: 20px"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i
+                  data-lucide="instagram"
+                  style="width: 20px; height: 20px"
+                ></i>
+              </a>
+              <a href="#" class="social-link">
+                <i data-lucide="linkedin" style="width: 20px; height: 20px"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i data-lucide="twitter" style="width: 20px; height: 20px"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h4 class="footer-heading">Liens Rapides</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">À Propos</a></li>
+              <li><a href="specialties.html">Spécialités</a></li>
+              <li><a href="search.html">Produits</a></li>
+              <li><a href="help.html">Aide</a></li>
+              <li><a href="tracking.html">Suivre Commande</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h4 class="footer-heading">Légal</h4>
+            <ul class="footer-links">
+              <li><a href="terms-privacy.html">Conditions d'Utilisation</a></li>
+              <li>
+                <a href="terms-privacy.html#privacy"
+                  >Politique de Confidentialité</a
+                >
+              </li>
+              <li><a href="#">Livraison & Retours</a></li>
+              <li><a href="#">Garantie</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-12 mb-4">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-links">
+              <li>
+                <i
+                  data-lucide="phone"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i
+                  data-lucide="mail"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                contact@appromedic.dz
+              </li>
+              <li>
+                <i
+                  data-lucide="map-pin"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                Alger, Algérie
+              </li>
+            </ul>
+            <select class="language-selector mt-3">
+              <option value="fr">Français</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i data-lucide="home" style="width: 24px; height: 24px"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="specialties.html" class="nav-item active">
+        <i data-lucide="grid-3x3" style="width: 24px; height: 24px"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="cart.html" class="nav-item">
+        <i data-lucide="shopping-cart" style="width: 24px; height: 24px"></i>
+        <span>Panier</span>
+      </a>
+      <a href="consumer-profile.html" class="nav-item">
+        <i data-lucide="user" style="width: 24px; height: 24px"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      const specialtiesGrid = document.getElementById("specialtiesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const sortSelect = document.getElementById("sortSelect");
+
+      let specialties = Array.from(
+        document.querySelectorAll(".specialty-card")
+      ).map((card) => ({
+        element: card,
+        name: card.querySelector("h3").textContent,
+        products: parseInt(card.querySelector(".specialty-count").textContent),
+        description: card.querySelector(".specialty-description").textContent,
+      }));
+
+      // Search filter
+      searchInput.addEventListener("input", function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        let visibleCount = 0;
+
+        specialties.forEach((specialty) => {
+          const matchesSearch =
+            specialty.name.toLowerCase().includes(searchTerm) ||
+            specialty.description.toLowerCase().includes(searchTerm);
+
+          if (matchesSearch) {
+            specialty.element.style.display = "block";
+            visibleCount++;
+          } else {
+            specialty.element.style.display = "none";
+          }
+        });
+
+        // Show/hide empty state
+        if (visibleCount === 0) {
+          emptyState.style.display = "block";
+          specialtiesGrid.style.display = "none";
+        } else {
+          emptyState.style.display = "none";
+          specialtiesGrid.style.display = "flex";
+        }
+      });
+
+      // Sort functionality
+      sortSelect.addEventListener("change", function (e) {
+        const sortValue = e.target.value;
+
+        switch (sortValue) {
+          case "name-az":
+            specialties.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "name-za":
+            specialties.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+          case "products-high":
+            specialties.sort((a, b) => b.products - a.products);
+            break;
+          case "products-low":
+            specialties.sort((a, b) => a.products - b.products);
+            break;
+          case "popular":
+            // Random shuffle for demo purposes
+            specialties.sort(() => Math.random() - 0.5);
+            break;
+        }
+
+        // Re-append elements in sorted order
+        specialties.forEach((specialty) => {
+          specialtiesGrid.appendChild(specialty.element.parentElement);
+        });
+
+        // Re-trigger animations
+        gsap.fromTo(
+          ".specialty-card",
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+          }
+        );
+      });
+
+      // Clear search function
+      function clearSearch() {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input"));
+      }
+
+      // GSAP Animations
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page header animation
+      gsap.from(".page-header h1", {
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power2.out",
+      });
+
+      gsap.from(".page-header p", {
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        delay: 0.2,
+        ease: "power2.out",
+      });
+
+      // Search bar animation
+      gsap.from(".search-filter-bar", {
+        opacity: 0,
+        y: -20,
+        duration: 0.6,
+        delay: 0.4,
+        ease: "power2.out",
+      });
+
+      // Hover effects for specialty cards
+      document.querySelectorAll(".specialty-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          gsap.to(this, {
+            scale: 1.05,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+
+        card.addEventListener("mouseleave", function () {
+          gsap.to(this, {
+            scale: 1,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+      });
+
+      // Cart badge pulse animation (if items in cart)
+      const cartBadge = document.querySelector(".cart-badge");
+      if (cartBadge && parseInt(cartBadge.textContent) > 0) {
+        gsap.to(cartBadge, {
+          scale: 1.2,
+          duration: 0.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "power1.inOut",
+        });
+      }
+    </script>
+  </body>
+</html>

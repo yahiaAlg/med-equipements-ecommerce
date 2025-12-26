@@ -1,0 +1,146 @@
+[
+  {
+    "id": "user-001",
+    "type": "professional",
+    "email": "dr.sarah.johnson@medicenter.com",
+    "firstName": "Sarah",
+    "lastName": "Johnson",
+    "title": "Dr.",
+    "specialty": "Cardiology",
+    "license": {
+      "number": "MD-12345",
+      "state": "MA",
+      "expiresAt": "2025-12-31"
+    },
+    "affiliation": {
+      "name": "Boston Medical Center",
+      "department": "Cardiology",
+      "role": "Attending Physician"
+    },
+    "addresses": [
+      {
+        "id": "addr-001",
+        "type": "work",
+        "isDefault": true,
+        "name": "Dr. Sarah Johnson",
+        "street": "123 Medical Center Drive",
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02115",
+        "phone": "+1 (617) 555-0123"
+      }
+    ],
+    "paymentMethods": [
+      {
+        "id": "pm-001",
+        "type": "card",
+        "isDefault": true,
+        "last4": "4242",
+        "brand": "Visa",
+        "expiresAt": "12/25"
+      }
+    ],
+    "preferences": {
+      "oneClickOrder": true,
+      "emailNotifications": true,
+      "smsNotifications": false,
+      "defaultDelivery": "express"
+    },
+    "savedLists": [
+      {
+        "id": "list-001",
+        "name": "Cardiology Essentials",
+        "items": ["prod-001", "prod-002"]
+      }
+    ],
+    "createdAt": "2023-06-15T00:00:00Z"
+  },
+  {
+    "id": "user-002",
+    "type": "clinic_manager",
+    "email": "admin@metroortho.com",
+    "firstName": "Michael",
+    "lastName": "Chen",
+    "title": "Mr.",
+    "organization": {
+      "name": "Metro Orthopedic Clinic",
+      "taxId": "XX-XXXXXXX",
+      "type": "Medical Practice"
+    },
+    "team": [
+      { "userId": "user-003", "role": "purchaser" },
+      { "userId": "user-004", "role": "viewer" }
+    ],
+    "addresses": [
+      {
+        "id": "addr-002",
+        "type": "business",
+        "isDefault": true,
+        "name": "Metro Orthopedic Clinic",
+        "street": "456 Healthcare Blvd, Suite 200",
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60601",
+        "phone": "+1 (312) 555-0456"
+      }
+    ],
+    "paymentMethods": [
+      {
+        "id": "pm-002",
+        "type": "invoice",
+        "isDefault": true,
+        "terms": "Net 30"
+      }
+    ],
+    "preferences": {
+      "oneClickOrder": false,
+      "requireApproval": true,
+      "approvalThreshold": 500,
+      "emailNotifications": true,
+      "smsNotifications": true
+    },
+    "budget": {
+      "monthly": 10000,
+      "spent": 2150.50,
+      "remaining": 7849.50
+    },
+    "createdAt": "2023-03-20T00:00:00Z"
+  },
+  {
+    "id": "user-003",
+    "type": "consumer",
+    "email": "jsmith@email.com",
+    "firstName": "John",
+    "lastName": "Smith",
+    "addresses": [
+      {
+        "id": "addr-003",
+        "type": "home",
+        "isDefault": true,
+        "name": "John Smith",
+        "street": "789 Oak Street",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90001",
+        "phone": "+1 (213) 555-0789"
+      }
+    ],
+    "paymentMethods": [
+      {
+        "id": "pm-003",
+        "type": "card",
+        "isDefault": true,
+        "last4": "5678",
+        "brand": "Mastercard",
+        "expiresAt": "08/26"
+      }
+    ],
+    "preferences": {
+      "oneClickOrder": false,
+      "emailNotifications": true,
+      "smsNotifications": false
+    },
+    "savedLists": [],
+    "createdAt": "2024-01-10T00:00:00Z"
+  }
+]

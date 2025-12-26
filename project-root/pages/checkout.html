@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement - ApproMedic</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-muted: #636e72;
+        --border-color: #dfe6e9;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Segoe UI", sans-serif;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--text-dark);
+      }
+
+      /* Simplified Header for Checkout */
+      .checkout-header {
+        background-color: white;
+        padding: 20px 0;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .checkout-logo {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .secure-checkout {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent-color);
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      /* Progress Stepper */
+      .progress-stepper {
+        background-color: white;
+        padding: 30px 0;
+        margin-bottom: 30px;
+      }
+
+      .stepper-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .stepper-line {
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--border-color);
+        z-index: 0;
+      }
+
+      .stepper-progress {
+        position: absolute;
+        top: 20px;
+        left: 0;
+        height: 2px;
+        background-color: var(--accent-color);
+        transition: width 0.5s ease;
+        z-index: 1;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        background-color: var(--bg-light);
+      }
+
+      .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: white;
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .step.active .step-circle {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+      }
+
+      .step.completed .step-circle {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        color: white;
+      }
+
+      .step-label {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .step.active .step-label,
+      .step.completed .step-label {
+        color: var(--text-dark);
+      }
+
+      /* Main Layout */
+      .checkout-container {
+        padding: 0 0 60px 0;
+      }
+
+      .checkout-form-section {
+        background-color: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .section-number {
+        width: 32px;
+        height: 32px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      /* Form Styles */
+      .form-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+      }
+
+      .required::after {
+        content: " *";
+        color: var(--alert-color);
+      }
+
+      .form-control,
+      .form-select {
+        padding: 12px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        outline: none;
+      }
+
+      .form-control.is-invalid {
+        border-color: var(--alert-color);
+      }
+
+      .form-control.is-valid {
+        border-color: var(--accent-color);
+      }
+
+      .invalid-feedback {
+        color: var(--alert-color);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .valid-feedback {
+        color: var(--accent-color);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      /* Delivery Method Cards */
+      .delivery-options {
+        display: grid;
+        gap: 16px;
+      }
+
+      .delivery-option {
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: start;
+        gap: 16px;
+      }
+
+      .delivery-option:hover {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 102, 204, 0.02);
+      }
+
+      .delivery-option.selected {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 102, 204, 0.05);
+      }
+
+      .delivery-radio {
+        margin-top: 4px;
+      }
+
+      .delivery-info h4 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+
+      .delivery-time {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+
+      .delivery-price {
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+      }
+
+      .delivery-price.free {
+        color: var(--accent-color);
+      }
+
+      /* Payment Method Cards */
+      .payment-options {
+        display: grid;
+        gap: 16px;
+      }
+
+      .payment-option {
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .payment-option:hover {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 102, 204, 0.02);
+      }
+
+      .payment-option.selected {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 102, 204, 0.05);
+      }
+
+      .payment-icon {
+        width: 50px;
+        height: 50px;
+        background-color: var(--bg-light);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+      }
+
+      .payment-details h4 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+
+      .payment-description {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .coming-soon-badge {
+        background-color: var(--text-muted);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      /* Payment Instructions */
+      .payment-instructions {
+        background-color: var(--bg-light);
+        border-left: 4px solid var(--primary-color);
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .payment-instructions.active {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .payment-instructions h5 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+        color: var(--primary-color);
+      }
+
+      .payment-instructions ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+      }
+
+      .payment-instructions li {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      /* Order Review */
+      .review-item {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .review-item:last-child {
+        border-bottom: none;
+      }
+
+      .review-item-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        background-color: var(--bg-light);
+      }
+
+      .review-item-details {
+        flex: 1;
+      }
+
+      .review-item-name {
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 15px;
+      }
+
+      .review-item-specialty {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .review-item-qty {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .review-item-price {
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+      }
+
+      /* Order Summary Sidebar */
+      .order-summary {
+        background-color: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 100px;
+      }
+
+      .summary-title {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        color: var(--text-dark);
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+
+      .summary-item.total {
+        font-size: 1.2rem;
+        font-weight: 700;
+        padding-top: 16px;
+        border-top: 2px solid var(--border-color);
+        margin-top: 16px;
+        color: var(--primary-color);
+      }
+
+      .summary-discount {
+        color: var(--accent-color);
+      }
+
+      .mini-cart-items {
+        margin-bottom: 20px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .mini-cart-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .mini-cart-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .mini-cart-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+        object-fit: cover;
+        background-color: var(--bg-light);
+      }
+
+      .mini-cart-details {
+        flex: 1;
+      }
+
+      .mini-cart-name {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .mini-cart-qty {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .mini-cart-price {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--primary-color);
+      }
+
+      /* Trust Badges */
+      .trust-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .trust-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .trust-badge i {
+        color: var(--accent-color);
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background-color: var(--primary-color);
+        border: none;
+        padding: 14px 32px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: #0052a3;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background-color: white;
+        border: 2px solid var(--border-color);
+        padding: 14px 32px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--text-dark);
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+      }
+
+      .btn-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Loading State */
+      .btn-loading {
+        position: relative;
+        color: transparent;
+      }
+
+      .btn-loading::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 50%;
+        left: 50%;
+        margin-left: -10px;
+        margin-top: -10px;
+        border: 2px solid white;
+        border-radius: 50%;
+        border-top-color: transparent;
+        animation: spinner 0.6s linear infinite;
+      }
+
+      @keyframes spinner {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Checkbox and Terms */
+      .form-check {
+        padding-left: 0;
+      }
+
+      .form-check-input {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+
+      .form-check-label {
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .terms-link {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .terms-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Help Section */
+      .help-section {
+        background-color: var(--bg-light);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .help-section h5 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+      }
+
+      .help-section p {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      /* Footer - Minimal */
+      .checkout-footer {
+        background-color: var(--text-dark);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 30px 0;
+        margin-top: 60px;
+        text-align: center;
+      }
+
+      .checkout-footer a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        margin: 0 16px;
+        font-size: 14px;
+      }
+
+      .checkout-footer a:hover {
+        color: white;
+      }
+
+      /* Verified Badge */
+      .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background-color: rgba(0, 184, 148, 0.1);
+        color: var(--accent-color);
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Shake Animation for Errors */
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-10px);
+        }
+        75% {
+          transform: translateX(10px);
+        }
+      }
+
+      .shake {
+        animation: shake 0.4s ease;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          font-size: 14px;
+        }
+
+        .checkout-form-section {
+          padding: 20px;
+        }
+
+        .order-summary {
+          margin-top: 30px;
+          position: static;
+        }
+
+        .section-title {
+          font-size: 1.2rem;
+        }
+
+        .stepper-container {
+          padding: 0 20px;
+        }
+
+        .step-label {
+          font-size: 11px;
+        }
+
+        .delivery-option,
+        .payment-option {
+          padding: 16px;
+        }
+
+        .review-item {
+          flex-direction: column;
+        }
+
+        .review-item-image {
+          width: 100%;
+          height: 200px;
+        }
+      }
+
+      /* Hidden Step Sections */
+      .step-content {
+        display: none;
+      }
+
+      .step-content.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Checkout Header -->
+    <header class="checkout-header">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="index.html" class="checkout-logo">ApproMedic</a>
+          <div class="secure-checkout">
+            <i data-lucide="shield-check" style="width: 20px; height: 20px"></i>
+            <span>Paiement Sécurisé</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Stepper -->
+    <div class="progress-stepper">
+      <div class="container">
+        <div class="stepper-container">
+          <div class="stepper-line"></div>
+          <div class="stepper-progress" style="width: 0%"></div>
+
+          <div class="step active" data-step="1">
+            <div class="step-circle">
+              <i data-lucide="truck" style="width: 20px; height: 20px"></i>
+            </div>
+            <div class="step-label">Livraison</div>
+          </div>
+
+          <div class="step" data-step="2">
+            <div class="step-circle">
+              <i
+                data-lucide="credit-card"
+                style="width: 20px; height: 20px"
+              ></i>
+            </div>
+            <div class="step-label">Paiement</div>
+          </div>
+
+          <div class="step" data-step="3">
+            <div class="step-circle">
+              <i
+                data-lucide="check-circle"
+                style="width: 20px; height: 20px"
+              ></i>
+            </div>
+            <div class="step-label">Révision</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Checkout Container -->
+    <div class="checkout-container">
+      <div class="container">
+        <div class="row">
+          <!-- Left Column - Checkout Form -->
+          <div class="col-lg-8">
+            <!-- Step 1: Shipping Information -->
+            <div class="step-content active" id="step1">
+              <div class="checkout-form-section">
+                <h2 class="section-title">
+                  <span class="section-number">1</span>
+                  Informations de Livraison
+                </h2>
+
+                <form id="shippingForm">
+                  <!-- Contact Details -->
+                  <h4 class="mb-3">Coordonnées</h4>
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label for="email" class="form-label required"
+                        >Email</label
+                      >
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        placeholder="votre@email.com"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Veuillez entrer une adresse email valide.
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="phone" class="form-label required"
+                        >Téléphone</label
+                      >
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="phone"
+                        placeholder="+213 XXX XX XX XX"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Veuillez entrer un numéro de téléphone valide.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Delivery Address -->
+                  <h4 class="mb-3">Adresse de Livraison</h4>
+                  <div class="row g-3 mb-4">
+                    <div class="col-12">
+                      <label for="fullName" class="form-label required"
+                        >Nom Complet</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="fullName"
+                        placeholder="Prénom Nom"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Veuillez entrer votre nom complet.
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="address1" class="form-label required"
+                        >Adresse Ligne 1</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="address1"
+                        placeholder="Numéro et nom de rue"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Veuillez entrer votre adresse.
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="address2" class="form-label"
+                        >Adresse Ligne 2 (Optionnel)</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="address2"
+                        placeholder="Appartement, suite, etc."
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="wilaya" class="form-label required"
+                        >Wilaya</label
+                      >
+                      <select class="form-select" id="wilaya" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="alger">Alger</option>
+                        <option value="oran">Oran</option>
+                        <option value="constantine">Constantine</option>
+                        <option value="annaba">Annaba</option>
+                        <option value="blida">Blida</option>
+                        <option value="batna">Batna</option>
+                        <option value="setif">Sétif</option>
+                        <option value="tlemcen">Tlemcen</option>
+                        <option value="bejaia">Béjaïa</option>
+                        <option value="tizi-ouzou">Tizi Ouzou</option>
+                      </select>
+                      <div class="invalid-feedback">
+                        Veuillez sélectionner une wilaya.
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="city" class="form-label required"
+                        >Ville</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="city"
+                        placeholder="Ville"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Veuillez entrer votre ville.
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="postalCode" class="form-label"
+                        >Code Postal</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="postalCode"
+                        placeholder="16000"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Save Address Checkbox -->
+                  <div class="form-check mb-4">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="saveAddress"
+                    />
+                    <label class="form-check-label" for="saveAddress">
+                      Enregistrer cette adresse pour les commandes futures
+                    </label>
+                  </div>
+
+                  <!-- Delivery Method -->
+                  <h4 class="mb-3">Méthode de Livraison</h4>
+                  <div class="delivery-options">
+                    <div class="delivery-option" data-delivery="standard">
+                      <input
+                        type="radio"
+                        name="deliveryMethod"
+                        value="standard"
+                        class="delivery-radio"
+                        checked
+                      />
+                      <div class="delivery-info">
+                        <h4>
+                          <i
+                            data-lucide="truck"
+                            style="
+                              width: 18px;
+                              height: 18px;
+                              display: inline-block;
+                              vertical-align: middle;
+                            "
+                          ></i>
+                          Livraison Standard
+                        </h4>
+                        <div class="delivery-time">3-5 jours ouvrables</div>
+                        <div class="delivery-price free">Gratuit</div>
+                      </div>
+                    </div>
+
+                    <div class="delivery-option" data-delivery="express">
+                      <input
+                        type="radio"
+                        name="deliveryMethod"
+                        value="express"
+                        class="delivery-radio"
+                      />
+                      <div class="delivery-info">
+                        <h4>
+                          <i
+                            data-lucide="zap"
+                            style="
+                              width: 18px;
+                              height: 18px;
+                              display: inline-block;
+                              vertical-align: middle;
+                            "
+                          ></i>
+                          Livraison Express
+                        </h4>
+                        <div class="delivery-time">24-48 heures</div>
+                        <div class="delivery-price">850 DA</div>
+                      </div>
+                    </div>
+
+                    <div class="delivery-option" data-delivery="pickup">
+                      <input
+                        type="radio"
+                        name="deliveryMethod"
+                        value="pickup"
+                        class="delivery-radio"
+                      />
+                      <div class="delivery-info">
+                        <h4>
+                          <i
+                            data-lucide="store"
+                            style="
+                              width: 18px;
+                              height: 18px;
+                              display: inline-block;
+                              vertical-align: middle;
+                            "
+                          ></i>
+                          Retrait en Point Relais
+                        </h4>
+                        <div class="delivery-time">Disponible dès demain</div>
+                        <div class="delivery-price free">Gratuit</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pickup Location (Hidden by default) -->
+                  <div
+                    id="pickupLocation"
+                    style="display: none; margin-top: 20px"
+                  >
+                    <label for="pickupPoint" class="form-label required"
+                      >Point de Retrait</label
+                    >
+                    <select class="form-select" id="pickupPoint">
+                      <option value="">
+                        Sélectionner un point de retrait...
+                      </option>
+                      <option value="alger-centre">
+                        ApproMedic Alger Centre - Rue Didouche Mourad
+                      </option>
+                      <option value="oran-centre">
+                        ApproMedic Oran Centre - Boulevard de la Révolution
+                      </option>
+                      <option value="constantine">
+                        ApproMedic Constantine - Rue Larbi Ben M'hidi
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="d-flex justify-content-between mt-4">
+                    <a href="cart.html" class="btn-link">
+                      <i
+                        data-lucide="arrow-left"
+                        style="width: 16px; height: 16px"
+                      ></i>
+                      Retour au Panier
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      onclick="nextStep(2)"
+                      style="width: auto"
+                    >
+                      Continuer au Paiement
+                      <i
+                        data-lucide="arrow-right"
+                        style="
+                          width: 16px;
+                          height: 16px;
+                          display: inline-block;
+                          vertical-align: middle;
+                        "
+                      ></i>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Step 2: Payment Method -->
+            <div class="step-content" id="step2">
+              <div class="checkout-form-section">
+                <h2 class="section-title">
+                  <span class="section-number">2</span>
+                  Méthode de Paiement
+                </h2>
+
+                <div class="payment-options">
+                  <div class="payment-option selected" data-payment="cod">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="cod"
+                      checked
+                    />
+                    <div class="payment-icon">
+                      <i
+                        data-lucide="banknote"
+                        style="width: 28px; height: 28px"
+                      ></i>
+                    </div>
+                    <div class="payment-details">
+                      <h4>Paiement à la Livraison (Cash)</h4>
+                      <p class="payment-description">
+                        Payez en espèces lors de la réception de votre commande
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="payment-option" data-payment="transfer">
+                    <input type="radio" name="paymentMethod" value="transfer" />
+                    <div class="payment-icon">
+                      <i
+                        data-lucide="building-2"
+                        style="width: 28px; height: 28px"
+                      ></i>
+                    </div>
+                    <div class="payment-details">
+                      <h4>Virement Bancaire</h4>
+                      <p class="payment-description">
+                        Effectuez un virement vers notre compte bancaire
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="payment-option" data-payment="ccp">
+                    <input type="radio" name="paymentMethod" value="ccp" />
+                    <div class="payment-icon">
+                      <i
+                        data-lucide="wallet"
+                        style="width: 28px; height: 28px"
+                      ></i>
+                    </div>
+                    <div class="payment-details">
+                      <h4>Baridi Mob / CCP</h4>
+                      <p class="payment-description">
+                        Paiement via Baridi Mob ou CCP
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="payment-option"
+                    style="opacity: 0.6; cursor: not-allowed"
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="card"
+                      disabled
+                    />
+                    <div class="payment-icon">
+                      <i
+                        data-lucide="credit-card"
+                        style="width: 28px; height: 28px"
+                      ></i>
+                    </div>
+                    <div class="payment-details">
+                      <h4>Carte Bancaire</h4>
+                      <p class="payment-description">
+                        Paiement sécurisé par carte
+                      </p>
+                    </div>
+                    <span class="coming-soon-badge">Bientôt</span>
+                  </div>
+                </div>
+
+                <!-- Payment Instructions -->
+                <div class="payment-instructions" id="transferInstructions">
+                  <h5>
+                    <i
+                      data-lucide="info"
+                      style="
+                        width: 18px;
+                        height: 18px;
+                        display: inline-block;
+                        vertical-align: middle;
+                      "
+                    ></i>
+                    Instructions de Virement
+                  </h5>
+                  <ul>
+                    <li>
+                      Nom du Bénéficiaire: <strong>ApproMedic SARL</strong>
+                    </li>
+                    <li>Banque: <strong>Société Générale Algérie</strong></li>
+                    <li>
+                      IBAN: <strong>DZ59 0010 0000 0123 4567 8900 12</strong>
+                    </li>
+                    <li>Code BIC/SWIFT: <strong>SGALDZAL</strong></li>
+                    <li>
+                      Référence: <strong>Votre numéro de commande</strong>
+                    </li>
+                    <li>
+                      Envoyez le reçu à:
+                      <strong>comptabilite@appromedic.dz</strong>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="payment-instructions" id="ccpInstructions">
+                  <h5>
+                    <i
+                      data-lucide="info"
+                      style="
+                        width: 18px;
+                        height: 18px;
+                        display: inline-block;
+                        vertical-align: middle;
+                      "
+                    ></i>
+                    Instructions Baridi Mob / CCP
+                  </h5>
+                  <ul>
+                    <li>Compte CCP: <strong>0012345678 Clé 12</strong></li>
+                    <li>Baridi Mob: <strong>+213 555 123 456</strong></li>
+                    <li>
+                      Référence: <strong>Votre numéro de commande</strong>
+                    </li>
+                    <li>
+                      Envoyez la capture d'écran de la transaction à:
+                      <strong>paiements@appromedic.dz</strong>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Security Badges -->
+                <div class="trust-badges">
+                  <div class="trust-badge">
+                    <i
+                      data-lucide="shield-check"
+                      style="width: 18px; height: 18px"
+                    ></i>
+                    <span>Paiement Sécurisé SSL</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i data-lucide="lock" style="width: 18px; height: 18px"></i>
+                    <span>Données Cryptées</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i
+                      data-lucide="shield"
+                      style="width: 18px; height: 18px"
+                    ></i>
+                    <span>Conforme PCI</span>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="previousStep(1)"
+                    style="width: auto"
+                  >
+                    <i
+                      data-lucide="arrow-left"
+                      style="
+                        width: 16px;
+                        height: 16px;
+                        display: inline-block;
+                        vertical-align: middle;
+                      "
+                    ></i>
+                    Retour
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="nextStep(3)"
+                    style="width: auto"
+                  >
+                    Continuer à la Révision
+                    <i
+                      data-lucide="arrow-right"
+                      style="
+                        width: 16px;
+                        height: 16px;
+                        display: inline-block;
+                        vertical-align: middle;
+                      "
+                    ></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Review Order -->
+            <div class="step-content" id="step3">
+              <div class="checkout-form-section">
+                <h2 class="section-title">
+                  <span class="section-number">3</span>
+                  Révision de la Commande
+                </h2>
+
+                <!-- Order Items Review -->
+                <h4 class="mb-3">Articles Commandés</h4>
+                <div class="review-items mb-4">
+                  <div class="review-item">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23F5F6FA' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230066CC' font-size='20' font-family='Arial'%3EStéthoscope%3C/text%3E%3C/svg%3E"
+                      alt="Stéthoscope Numérique"
+                      class="review-item-image"
+                    />
+                    <div class="review-item-details">
+                      <div class="review-item-name">Stéthoscope Numérique</div>
+                      <div class="review-item-specialty">
+                        <span
+                          style="
+                            background-color: rgba(0, 102, 204, 0.1);
+                            color: #0066cc;
+                            padding: 4px 12px;
+                            border-radius: 12px;
+                            font-size: 12px;
+                          "
+                          >Cardiologie</span
+                        >
+                      </div>
+                      <div class="review-item-qty">Quantité: 1</div>
+                    </div>
+                    <div class="review-item-price">15,000 DA</div>
+                  </div>
+
+                  <div class="review-item">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23F5F6FA' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230066CC' font-size='20' font-family='Arial'%3EThermomètre%3C/text%3E%3C/svg%3E"
+                      alt="Thermomètre Infrarouge"
+                      class="review-item-image"
+                    />
+                    <div class="review-item-details">
+                      <div class="review-item-name">Thermomètre Infrarouge</div>
+                      <div class="review-item-specialty">
+                        <span
+                          style="
+                            background-color: rgba(0, 102, 204, 0.1);
+                            color: #0066cc;
+                            padding: 4px 12px;
+                            border-radius: 12px;
+                            font-size: 12px;
+                          "
+                          >Général</span
+                        >
+                      </div>
+                      <div class="review-item-qty">Quantité: 2</div>
+                    </div>
+                    <div class="review-item-price">8,400 DA</div>
+                  </div>
+                </div>
+
+                <a
+                  href="cart.html"
+                  class="btn-link mb-4"
+                  style="display: inline-block"
+                >
+                  <i data-lucide="edit" style="width: 16px; height: 16px"></i>
+                  Modifier le Panier
+                </a>
+
+                <!-- Order Notes -->
+                <h4 class="mb-3 mt-4">Instructions Spéciales (Optionnel)</h4>
+                <textarea
+                  class="form-control mb-4"
+                  id="orderNotes"
+                  rows="3"
+                  placeholder="Ajouter des notes pour votre commande..."
+                ></textarea>
+
+                <!-- Terms and Conditions -->
+                <div class="form-check mb-4">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="agreeTerms"
+                    required
+                  />
+                  <label class="form-check-label" for="agreeTerms">
+                    J'accepte les
+                    <a
+                      href="terms-privacy.html"
+                      class="terms-link"
+                      target="_blank"
+                      >Conditions d'Utilisation</a
+                    >
+                    et la
+                    <a
+                      href="terms-privacy.html#privacy"
+                      class="terms-link"
+                      target="_blank"
+                      >Politique de Confidentialité</a
+                    >
+                  </label>
+                </div>
+
+                <!-- Place Order Button -->
+                <button
+                  type="button"
+                  class="btn btn-primary mb-3"
+                  id="placeOrderBtn"
+                  onclick="placeOrder()"
+                >
+                  <i
+                    data-lucide="check-circle"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      display: inline-block;
+                      vertical-align: middle;
+                    "
+                  ></i>
+                  Passer la Commande
+                </button>
+
+                <div class="d-flex justify-content-start">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="previousStep(2)"
+                    style="width: auto"
+                  >
+                    <i
+                      data-lucide="arrow-left"
+                      style="
+                        width: 16px;
+                        height: 16px;
+                        display: inline-block;
+                        vertical-align: middle;
+                      "
+                    ></i>
+                    Retour
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - Order Summary -->
+          <div class="col-lg-4">
+            <div class="order-summary">
+              <h3 class="summary-title">Résumé de la Commande</h3>
+
+              <!-- Mini Cart Items -->
+              <div class="mini-cart-items">
+                <div class="mini-cart-item">
+                  <img
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23F5F6FA' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230066CC' font-size='12' font-family='Arial'%3EStétho%3C/text%3E%3C/svg%3E"
+                    alt="Product"
+                    class="mini-cart-image"
+                  />
+                  <div class="mini-cart-details">
+                    <div class="mini-cart-name">Stéthoscope Numérique</div>
+                    <div class="mini-cart-qty">Qty: 1</div>
+                  </div>
+                  <div class="mini-cart-price">15,000 DA</div>
+                </div>
+
+                <div class="mini-cart-item">
+                  <img
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23F5F6FA' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230066CC' font-size='12' font-family='Arial'%3EThermo%3C/text%3E%3C/svg%3E"
+                    alt="Product"
+                    class="mini-cart-image"
+                  />
+                  <div class="mini-cart-details">
+                    <div class="mini-cart-name">Thermomètre Infrarouge</div>
+                    <div class="mini-cart-qty">Qty: 2</div>
+                  </div>
+                  <div class="mini-cart-price">8,400 DA</div>
+                </div>
+              </div>
+
+              <!-- Summary Totals -->
+              <div class="summary-item">
+                <span>Sous-total</span>
+                <span>23,400 DA</span>
+              </div>
+              <div class="summary-item" id="shippingCost">
+                <span>Livraison</span>
+                <span class="summary-discount">Gratuit</span>
+              </div>
+              <div class="summary-item">
+                <span>TVA (19%)</span>
+                <span>Incluse</span>
+              </div>
+              <div class="summary-item total">
+                <span>Total</span>
+                <span id="totalAmount">23,400 DA</span>
+              </div>
+
+              <!-- Trust Badges -->
+              <div class="trust-badges">
+                <div class="trust-badge">
+                  <i
+                    data-lucide="shield-check"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                  <span>Paiement Sécurisé</span>
+                </div>
+                <div class="trust-badge">
+                  <i
+                    data-lucide="rotate-ccw"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                  <span>Retours Faciles</span>
+                </div>
+                <div class="trust-badge">
+                  <i
+                    data-lucide="headphones"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                  <span>Support 24/7</span>
+                </div>
+              </div>
+
+              <!-- Help Section -->
+              <div class="help-section">
+                <h5>Besoin d'Aide?</h5>
+                <p>Notre équipe est là pour vous</p>
+                <a href="help.html" class="btn-link">
+                  <i
+                    data-lucide="help-circle"
+                    style="width: 16px; height: 16px"
+                  ></i>
+                  Centre d'Aide
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="checkout-footer">
+      <div class="container">
+        <div class="mb-2">
+          <a href="terms-privacy.html">Conditions d'Utilisation</a>
+          <a href="terms-privacy.html#privacy">Politique de Confidentialité</a>
+          <a href="help.html">Aide</a>
+        </div>
+        <p style="margin-bottom: 0">
+          &copy; 2024 ApproMedic. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      let currentStep = 1;
+
+      // Delivery Option Selection
+      document.querySelectorAll(".delivery-option").forEach((option) => {
+        option.addEventListener("click", function () {
+          document
+            .querySelectorAll(".delivery-option")
+            .forEach((opt) => opt.classList.remove("selected"));
+          this.classList.add("selected");
+          this.querySelector('input[type="radio"]').checked = true;
+
+          const deliveryType = this.dataset.delivery;
+          const pickupLocation = document.getElementById("pickupLocation");
+          const shippingCost = document.getElementById("shippingCost");
+          const totalAmount = document.getElementById("totalAmount");
+
+          if (deliveryType === "pickup") {
+            pickupLocation.style.display = "block";
+          } else {
+            pickupLocation.style.display = "none";
+          }
+
+          // Update shipping cost
+          if (deliveryType === "express") {
+            shippingCost.innerHTML =
+              "<span>Livraison</span><span>850 DA</span>";
+            totalAmount.textContent = "24,250 DA";
+          } else {
+            shippingCost.innerHTML =
+              '<span>Livraison</span><span class="summary-discount">Gratuit</span>';
+            totalAmount.textContent = "23,400 DA";
+          }
+        });
+      });
+
+      // Payment Option Selection
+      document.querySelectorAll(".payment-option").forEach((option) => {
+        option.addEventListener("click", function () {
+          if (this.querySelector('input[type="radio"]').disabled) return;
+
+          document
+            .querySelectorAll(".payment-option")
+            .forEach((opt) => opt.classList.remove("selected"));
+          this.classList.add("selected");
+          this.querySelector('input[type="radio"]').checked = true;
+
+          // Hide all instructions
+          document
+            .querySelectorAll(".payment-instructions")
+            .forEach((inst) => inst.classList.remove("active"));
+
+          // Show relevant instructions
+          const paymentType = this.dataset.payment;
+          if (paymentType === "transfer") {
+            document
+              .getElementById("transferInstructions")
+              .classList.add("active");
+          } else if (paymentType === "ccp") {
+            document.getElementById("ccpInstructions").classList.add("active");
+          }
+        });
+      });
+
+      // Form Validation
+      function validateStep(step) {
+        if (step === 1) {
+          const form = document.getElementById("shippingForm");
+          const requiredFields = form.querySelectorAll("[required]");
+          let isValid = true;
+
+          requiredFields.forEach((field) => {
+            if (!field.value.trim()) {
+              field.classList.add("is-invalid");
+              isValid = false;
+            } else {
+              field.classList.remove("is-invalid");
+              field.classList.add("is-valid");
+            }
+          });
+
+          // Email validation
+          const email = document.getElementById("email");
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email.value)) {
+            email.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          // Phone validation
+          const phone = document.getElementById("phone");
+          const phoneRegex = /^(\+213|0)[0-9]{9}$/;
+          if (!phoneRegex.test(phone.value.replace(/\s/g, ""))) {
+            phone.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          if (!isValid) {
+            gsap.to(".checkout-form-section", {
+              x: [-10, 10, -10, 10, 0],
+              duration: 0.4,
+              ease: "power2.out",
+            });
+          }
+
+          return isValid;
+        }
+
+        if (step === 3) {
+          const agreeTerms = document.getElementById("agreeTerms");
+          if (!agreeTerms.checked) {
+            alert(
+              "Veuillez accepter les conditions d'utilisation pour continuer."
+            );
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      // Navigation Functions
+      function nextStep(step) {
+        if (!validateStep(currentStep)) return;
+
+        // Hide current step
+        document
+          .getElementById(`step${currentStep}`)
+          .classList.remove("active");
+
+        // Show next step
+        currentStep = step;
+        document.getElementById(`step${currentStep}`).classList.add("active");
+
+        // Update stepper
+        updateStepper();
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function previousStep(step) {
+        // Hide current step
+        document
+          .getElementById(`step${currentStep}`)
+          .classList.remove("active");
+
+        // Show previous step
+        currentStep = step;
+        document.getElementById(`step${currentStep}`).classList.add("active");
+
+        // Update stepper
+        updateStepper();
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateStepper() {
+        const steps = document.querySelectorAll(".step");
+        const progress = document.querySelector(".stepper-progress");
+
+        steps.forEach((step, index) => {
+          const stepNum = index + 1;
+          if (stepNum < currentStep) {
+            step.classList.add("completed");
+            step.classList.remove("active");
+          } else if (stepNum === currentStep) {
+            step.classList.add("active");
+            step.classList.remove("completed");
+          } else {
+            step.classList.remove("active", "completed");
+          }
+        });
+
+        // Update progress bar
+        const progressWidth = ((currentStep - 1) / 2) * 100;
+        gsap.to(progress, {
+          width: `${progressWidth}%`,
+          duration: 0.5,
+          ease: "power2.out",
+        });
+
+        // Re-initialize icons
+        lucide.createIcons();
+      }
+
+      // Place Order Function
+      function placeOrder() {
+        if (!validateStep(3)) return;
+
+        const btn = document.getElementById("placeOrderBtn");
+        btn.classList.add("btn-loading");
+        btn.disabled = true;
+
+        // Simulate order processing
+        setTimeout(() => {
+          // Generate random order number
+          const orderNumber =
+            "AP-2024-" + Math.floor(Math.random() * 900000 + 100000);
+
+          // Store order info in sessionStorage
+          sessionStorage.setItem("orderNumber", orderNumber);
+          sessionStorage.setItem(
+            "orderTotal",
+            document.getElementById("totalAmount").textContent
+          );
+          sessionStorage.setItem(
+            "orderEmail",
+            document.getElementById("email").value
+          );
+
+          // Redirect to confirmation page
+          window.location.href = "order-confirmation.html";
+        }, 2000);
+      }
+
+      // Real-time validation
+      document
+        .querySelectorAll(".form-control, .form-select")
+        .forEach((field) => {
+          field.addEventListener("blur", function () {
+            if (this.hasAttribute("required") && !this.value.trim()) {
+              this.classList.add("is-invalid");
+              this.classList.remove("is-valid");
+            } else if (this.value.trim()) {
+              this.classList.remove("is-invalid");
+              this.classList.add("is-valid");
+            }
+          });
+
+          field.addEventListener("input", function () {
+            this.classList.remove("is-invalid");
+          });
+        });
+
+      // GSAP Animations
+      gsap.from(".checkout-header", {
+        y: -50,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power2.out",
+      });
+
+      gsap.from(".progress-stepper", {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.2,
+        ease: "power2.out",
+      });
+
+      gsap.from(".checkout-form-section", {
+        y: 40,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.4,
+        ease: "power2.out",
+      });
+
+      gsap.from(".order-summary", {
+        x: 40,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.6,
+        ease: "power2.out",
+      });
+
+      // Button pulse animation
+      gsap.to("#placeOrderBtn", {
+        boxShadow: "0 0 20px rgba(0, 102, 204, 0.4)",
+        duration: 1.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    </script>
+  </body>
+</html>

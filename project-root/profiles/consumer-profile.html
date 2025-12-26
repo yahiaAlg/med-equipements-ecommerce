@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ApproMedic - Profil Particulier" />
+    <title>Mon Profil - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar (reusing from main design) */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        text-decoration: none;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* Profile Layout */
+      .profile-container {
+        min-height: calc(100vh - 80px);
+        padding: 2rem 0;
+      }
+
+      .profile-sidebar {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 0;
+        box-shadow: var(--shadow-sm);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+      }
+
+      .profile-header {
+        padding: 2rem;
+        text-align: center;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .profile-avatar:hover {
+        transform: scale(1.05);
+      }
+
+      .avatar-upload {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        background-color: var(--accent-color);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.8rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .profile-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .profile-email {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      .profile-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .profile-menu-item {
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .profile-menu-item:last-child {
+        border-bottom: none;
+      }
+
+      .profile-menu-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .profile-menu-link:hover {
+        background-color: var(--bg-light);
+        color: var(--primary-color);
+      }
+
+      .profile-menu-link.active {
+        background-color: rgba(0, 102, 204, 0.1);
+        color: var(--primary-color);
+        border-right: 3px solid var(--primary-color);
+      }
+
+      .menu-icon {
+        font-size: 1.2rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      .menu-text {
+        font-weight: 500;
+      }
+
+      /* Profile Content */
+      .profile-content {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .content-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .content-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .content-subtitle {
+        color: var(--text-gray);
+      }
+
+      /* Form Styles */
+      .form-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .form-control {
+        padding: 0.875rem 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.25rem rgba(0, 102, 204, 0.15);
+        outline: none;
+        background-color: white;
+      }
+
+      .form-control:read-only {
+        background-color: #e9ecef;
+        cursor: not-allowed;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .verified-badge {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .verify-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .verify-link:hover {
+        color: var(--primary-dark);
+      }
+
+      /* Buttons */
+      .btn-primary-custom {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary-custom:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-secondary-custom {
+        background-color: transparent;
+        color: var(--primary-color);
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: 2px solid var(--primary-color);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary-custom:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      /* Order History */
+      .order-item {
+        background-color: var(--bg-light);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .order-header {
+        display: flex;
+        justify-content: between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+
+      .order-number {
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+      }
+
+      .order-date {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      .order-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .order-status.completed {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .order-status.processing {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      .order-status.shipped {
+        background-color: #cce7ff;
+        color: #004085;
+      }
+
+      .order-total {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .order-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      /* Address Cards */
+      .address-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .address-card {
+        background-color: var(--bg-light);
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1.5rem;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .address-card:hover {
+        border-color: var(--primary-color);
+      }
+
+      .address-card.default {
+        border-color: var(--accent-color);
+        background-color: rgba(0, 184, 148, 0.05);
+      }
+
+      .address-label {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .default-badge {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 0.125rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .address-text {
+        color: var(--text-gray);
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+
+      .address-actions {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .btn-icon {
+        background: none;
+        border: none;
+        color: var(--text-gray);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-icon:hover {
+        background-color: var(--bg-light);
+        color: var(--primary-color);
+      }
+
+      .btn-add-address {
+        border: 2px dashed var(--primary-color);
+        background-color: transparent;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 140px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .btn-add-address:hover {
+        background-color: rgba(0, 102, 204, 0.05);
+        color: var(--primary-color);
+      }
+
+      /* Wishlist Grid */
+      .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .wishlist-item {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .wishlist-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .wishlist-image {
+        width: 100%;
+        height: 200px;
+        background-color: var(--bg-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .wishlist-remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: white;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        color: var(--alert-color);
+        transition: all 0.3s ease;
+      }
+
+      .wishlist-remove:hover {
+        background-color: var(--alert-color);
+        color: white;
+      }
+
+      .wishlist-body {
+        padding: 1.25rem;
+      }
+
+      .wishlist-name {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .wishlist-price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .btn-move-to-cart {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        width: 100%;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-move-to-cart:hover {
+        background-color: var(--primary-dark);
+      }
+
+      /* Empty States */
+      .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-gray);
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: var(--text-gray);
+      }
+
+      .empty-state h3 {
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+      }
+
+      .empty-state p {
+        margin-bottom: 1.5rem;
+      }
+
+      /* Success/Error Messages */
+      .alert-custom {
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+      }
+
+      .alert-error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 767px) {
+        .profile-container {
+          padding: 1rem 0;
+        }
+
+        .profile-sidebar {
+          position: relative;
+          top: 0;
+          margin-bottom: 2rem;
+        }
+
+        .profile-content {
+          padding: 1.5rem;
+        }
+
+        .order-header {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .order-actions {
+          flex-direction: column;
+        }
+
+        .address-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .wishlist-grid {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--primary-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <i class="bi bi-heart-pulse-fill"></i> ApproMedic
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="../search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="../cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="consumer-profile.html" class="navbar-icon">
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar -->
+          <div class="col-lg-3 col-md-4">
+            <div class="profile-sidebar">
+              <div class="profile-header">
+                <div
+                  class="profile-avatar"
+                  onclick="document.getElementById('avatarUpload').click()"
+                >
+                  AB
+                  <div class="avatar-upload">
+                    <i class="bi bi-camera"></i>
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  id="avatarUpload"
+                  style="display: none"
+                  accept="image/*"
+                />
+                <div class="profile-name">Amira Benali</div>
+                <div class="profile-email">amira.b@example.com</div>
+              </div>
+
+              <ul class="profile-menu">
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link active"
+                    data-section="personal-info"
+                  >
+                    <i class="bi bi-person menu-icon"></i>
+                    <span class="menu-text">Informations Personnelles</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="order-history"
+                  >
+                    <i class="bi bi-bag menu-icon"></i>
+                    <span class="menu-text">Historique des Commandes</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="addresses"
+                  >
+                    <i class="bi bi-geo-alt menu-icon"></i>
+                    <span class="menu-text">Adresses</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a href="#" class="profile-menu-link" data-section="wishlist">
+                    <i class="bi bi-heart menu-icon"></i>
+                    <span class="menu-text">Liste de Souhaits</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="notifications"
+                  >
+                    <i class="bi bi-bell menu-icon"></i>
+                    <span class="menu-text">Notifications</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a href="#" class="profile-menu-link" data-section="settings">
+                    <i class="bi bi-gear menu-icon"></i>
+                    <span class="menu-text">Paramètres</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="../auth/login.html"
+                    class="profile-menu-link"
+                    style="color: var(--alert-color)"
+                  >
+                    <i class="bi bi-box-arrow-right menu-icon"></i>
+                    <span class="menu-text">Déconnexion</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="col-lg-9 col-md-8">
+            <div class="profile-content">
+              <!-- Alert Messages -->
+              <div class="alert-custom alert-success" id="successAlert">
+                <i class="bi bi-check-circle me-2"></i>
+                <span id="successMessage"></span>
+              </div>
+
+              <div class="alert-custom alert-error" id="errorAlert">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                <span id="errorMessage"></span>
+              </div>
+
+              <!-- Personal Information Section -->
+              <div class="content-section active" id="personal-info">
+                <div class="content-header">
+                  <h2 class="content-title">Informations Personnelles</h2>
+                  <p class="content-subtitle">
+                    Gérez vos informations personnelles et préférences de compte
+                  </p>
+                </div>
+
+                <form id="personalInfoForm">
+                  <div class="form-section">
+                    <h3 class="section-title">
+                      <i class="bi bi-person"></i>
+                      Profil
+                    </h3>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="firstName"
+                            >Prénom</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="firstName"
+                            value="Amira"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="lastName">Nom</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="lastName"
+                            value="Benali"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="email">Email</label>
+                          <div class="input-group">
+                            <input
+                              type="email"
+                              class="form-control"
+                              id="email"
+                              value="amira.b@example.com"
+                              readonly
+                            />
+                            <span class="verified-badge">
+                              <i class="bi bi-check-circle"></i>
+                              Vérifié
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="phone"
+                            >Téléphone</label
+                          >
+                          <div class="input-group">
+                            <input
+                              type="tel"
+                              class="form-control"
+                              id="phone"
+                              value="+213 555 123 456"
+                            />
+                            <a href="#" class="verify-link">Vérifier</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="dateOfBirth"
+                            >Date de Naissance (Optionnel)</label
+                          >
+                          <input
+                            type="date"
+                            class="form-control"
+                            id="dateOfBirth"
+                            value="1990-03-15"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="gender"
+                            >Genre (Optionnel)</label
+                          >
+                          <select class="form-control" id="gender">
+                            <option value="">Sélectionner</option>
+                            <option value="female" selected>Femme</option>
+                            <option value="male">Homme</option>
+                            <option value="other">Autre</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-3">
+                    <button type="submit" class="btn-primary-custom">
+                      <i class="bi bi-check-lg me-2"></i>
+                      Sauvegarder les Modifications
+                    </button>
+                    <button type="button" class="btn-secondary-custom">
+                      Annuler
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Order History Section -->
+              <div
+                class="content-section"
+                id="order-history"
+                style="display: none"
+              >
+                <div class="content-header">
+                  <h2 class="content-title">Historique des Commandes</h2>
+                  <p class="content-subtitle">
+                    Consultez et suivez vos commandes passées
+                  </p>
+                </div>
+
+                <div class="order-filters mb-4">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <select class="form-control" id="orderStatusFilter">
+                        <option value="">Tous les statuts</option>
+                        <option value="processing">En traitement</option>
+                        <option value="shipped">Expédié</option>
+                        <option value="completed">Livré</option>
+                        <option value="cancelled">Annulé</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="orderDateFrom"
+                        placeholder="Date de début"
+                      />
+                    </div>
+                    <div class="col-md-4">
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="orderDateTo"
+                        placeholder="Date de fin"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orders-list">
+                  <!-- Order Item 1 -->
+                  <div class="order-item">
+                    <div class="order-header">
+                      <div>
+                        <div class="order-number">#AP-2024-001234</div>
+                        <div class="order-date">12 Janvier 2024</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="order-status completed">Livré</span>
+                        <div class="order-total">23,400 DA</div>
+                      </div>
+                    </div>
+                    <p>
+                      Stéthoscope Numérique, Thermomètre Infrarouge (+1 autre
+                      produit)
+                    </p>
+                    <div class="order-actions">
+                      <a
+                        href="../tracking.html?order=AP-2024-001234"
+                        class="btn-secondary-custom btn-sm"
+                      >
+                        <i class="bi bi-geo-alt me-1"></i>
+                        Suivre
+                      </a>
+                      <button
+                        class="btn-secondary-custom btn-sm"
+                        onclick="reorderItems('AP-2024-001234')"
+                      >
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        Recommander
+                      </button>
+                      <button
+                        class="btn-secondary-custom btn-sm"
+                        onclick="downloadInvoice('AP-2024-001234')"
+                      >
+                        <i class="bi bi-download me-1"></i>
+                        Facture
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Order Item 2 -->
+                  <div class="order-item">
+                    <div class="order-header">
+                      <div>
+                        <div class="order-number">#AP-2024-001189</div>
+                        <div class="order-date">8 Janvier 2024</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="order-status shipped">Expédié</span>
+                        <div class="order-total">15,750 DA</div>
+                      </div>
+                    </div>
+                    <p>Gants Chirurgicaux, Masques FFP2 (Boîte de 20)</p>
+                    <div class="order-actions">
+                      <a
+                        href="../tracking.html?order=AP-2024-001189"
+                        class="btn-secondary-custom btn-sm"
+                      >
+                        <i class="bi bi-geo-alt me-1"></i>
+                        Suivre
+                      </a>
+                      <button
+                        class="btn-secondary-custom btn-sm"
+                        onclick="reorderItems('AP-2024-001189')"
+                      >
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        Recommander
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Order Item 3 -->
+                  <div class="order-item">
+                    <div class="order-header">
+                      <div>
+                        <div class="order-number">#AP-2024-001145</div>
+                        <div class="order-date">3 Janvier 2024</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="order-status processing"
+                          >En traitement</span
+                        >
+                        <div class="order-total">89,200 DA</div>
+                      </div>
+                    </div>
+                    <p>Tensiomètre Automatique, Kit de Premiers Secours</p>
+                    <div class="order-actions">
+                      <a
+                        href="../tracking.html?order=AP-2024-001145"
+                        class="btn-secondary-custom btn-sm"
+                      >
+                        <i class="bi bi-geo-alt me-1"></i>
+                        Suivre
+                      </a>
+                      <button
+                        class="btn-secondary-custom btn-sm"
+                        onclick="cancelOrder('AP-2024-001145')"
+                      >
+                        <i class="bi bi-x-circle me-1"></i>
+                        Annuler
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Addresses Section -->
+              <div class="content-section" id="addresses" style="display: none">
+                <div class="content-header">
+                  <h2 class="content-title">Mes Adresses</h2>
+                  <p class="content-subtitle">
+                    Gérez vos adresses de livraison
+                  </p>
+                </div>
+
+                <div class="address-grid">
+                  <!-- Default Address -->
+                  <div class="address-card default">
+                    <div class="address-label">
+                      <i class="bi bi-house"></i>
+                      Domicile
+                      <span class="default-badge">Par défaut</span>
+                    </div>
+                    <div class="address-text">
+                      Amira Benali<br />
+                      123 Rue des Martyrs<br />
+                      Alger Centre, 16000<br />
+                      Alger, Algérie<br />
+                      +213 555 123 456
+                    </div>
+                    <div class="address-actions">
+                      <button
+                        class="btn-icon"
+                        onclick="editAddress(1)"
+                        title="Modifier"
+                      >
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="deleteAddress(1)"
+                        title="Supprimer"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Work Address -->
+                  <div class="address-card">
+                    <div class="address-label">
+                      <i class="bi bi-building"></i>
+                      Bureau
+                    </div>
+                    <div class="address-text">
+                      Amira Benali<br />
+                      456 Avenue de l'Indépendance<br />
+                      Hydra, 16035<br />
+                      Alger, Algérie<br />
+                      +213 555 123 456
+                    </div>
+                    <div class="address-actions">
+                      <button
+                        class="btn-icon"
+                        onclick="setDefaultAddress(2)"
+                        title="Définir par défaut"
+                      >
+                        <i class="bi bi-star"></i>
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="editAddress(2)"
+                        title="Modifier"
+                      >
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="deleteAddress(2)"
+                        title="Supprimer"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Add New Address -->
+                  <div class="btn-add-address" onclick="addNewAddress()">
+                    <div>
+                      <i
+                        class="bi bi-plus-circle"
+                        style="font-size: 2rem; margin-bottom: 0.5rem"
+                      ></i
+                      ><br />
+                      Ajouter une Nouvelle Adresse
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Wishlist Section -->
+              <div class="content-section" id="wishlist" style="display: none">
+                <div class="content-header">
+                  <h2 class="content-title">Ma Liste de Souhaits</h2>
+                  <p class="content-subtitle">
+                    Produits que vous avez sauvegardés pour plus tard
+                  </p>
+                </div>
+
+                <div class="wishlist-grid">
+                  <!-- Wishlist Item 1 -->
+                  <div class="wishlist-item">
+                    <div class="wishlist-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1584362917165-526a968579e8?w=400&q=80"
+                        alt="Stéthoscope"
+                        style="width: 100%; height: 100%; object-fit: cover"
+                      />
+                      <button
+                        class="wishlist-remove"
+                        onclick="removeFromWishlist(1)"
+                      >
+                        <i class="bi bi-heart-fill"></i>
+                      </button>
+                    </div>
+                    <div class="wishlist-body">
+                      <h4 class="wishlist-name">
+                        Stéthoscope Numérique Premium
+                      </h4>
+                      <div class="wishlist-price">15,000 DA</div>
+                      <button class="btn-move-to-cart" onclick="moveToCart(1)">
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Ajouter au Panier
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Wishlist Item 2 -->
+                  <div class="wishlist-item">
+                    <div class="wishlist-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=400&q=80"
+                        alt="Tensiomètre"
+                        style="width: 100%; height: 100%; object-fit: cover"
+                      />
+                      <button
+                        class="wishlist-remove"
+                        onclick="removeFromWishlist(2)"
+                      >
+                        <i class="bi bi-heart-fill"></i>
+                      </button>
+                    </div>
+                    <div class="wishlist-body">
+                      <h4 class="wishlist-name">Tensiomètre Automatique</h4>
+                      <div class="wishlist-price">8,500 DA</div>
+                      <button class="btn-move-to-cart" onclick="moveToCart(2)">
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Ajouter au Panier
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Wishlist Item 3 -->
+                  <div class="wishlist-item">
+                    <div class="wishlist-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=400&q=80"
+                        alt="ECG"
+                        style="width: 100%; height: 100%; object-fit: cover"
+                      />
+                      <button
+                        class="wishlist-remove"
+                        onclick="removeFromWishlist(3)"
+                      >
+                        <i class="bi bi-heart-fill"></i>
+                      </button>
+                    </div>
+                    <div class="wishlist-body">
+                      <h4 class="wishlist-name">Moniteur ECG Portable</h4>
+                      <div class="wishlist-price">45,000 DA</div>
+                      <button class="btn-move-to-cart" onclick="moveToCart(3)">
+                        <i class="bi bi-cart-plus me-2"></i>
+                        Ajouter au Panier
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notifications Section -->
+              <div
+                class="content-section"
+                id="notifications"
+                style="display: none"
+              >
+                <div class="content-header">
+                  <h2 class="content-title">Notifications</h2>
+                  <p class="content-subtitle">
+                    Gérez vos préférences de notification
+                  </p>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-envelope"></i>
+                    Notifications Email
+                  </h3>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="emailOrders"
+                      checked
+                    />
+                    <label class="form-check-label" for="emailOrders">
+                      Confirmations et mises à jour de commandes
+                    </label>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="emailPromotions"
+                      checked
+                    />
+                    <label class="form-check-label" for="emailPromotions">
+                      Offres spéciales et promotions
+                    </label>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="emailNewProducts"
+                    />
+                    <label class="form-check-label" for="emailNewProducts">
+                      Nouveaux produits et recommandations
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-phone"></i>
+                    Notifications SMS
+                  </h3>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="smsOrders"
+                      checked
+                    />
+                    <label class="form-check-label" for="smsOrders">
+                      Statut des commandes et livraisons
+                    </label>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="smsSecurity"
+                      checked
+                    />
+                    <label class="form-check-label" for="smsSecurity">
+                      Alertes de sécurité du compte
+                    </label>
+                  </div>
+                </div>
+
+                <button
+                  class="btn-primary-custom"
+                  onclick="saveNotificationPreferences()"
+                >
+                  <i class="bi bi-check-lg me-2"></i>
+                  Sauvegarder les Préférences
+                </button>
+              </div>
+
+              <!-- Settings Section -->
+              <div class="content-section" id="settings" style="display: none">
+                <div class="content-header">
+                  <h2 class="content-title">Paramètres du Compte</h2>
+                  <p class="content-subtitle">
+                    Gérez vos paramètres de sécurité et de confidentialité
+                  </p>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-shield-lock"></i>
+                    Sécurité
+                  </h3>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label class="form-label">Mot de passe actuel</label>
+                        <div class="d-flex align-items-center gap-3">
+                          <span class="text-muted">••••••••</span>
+                          <a
+                            href="../auth/reset-password.html"
+                            class="verify-link"
+                            >Modifier</a
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label class="form-label"
+                          >Authentification à deux facteurs</label
+                        >
+                        <div class="d-flex align-items-center gap-3">
+                          <span class="text-muted">Désactivée</span>
+                          <a href="#" class="verify-link">Activer</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-globe"></i>
+                    Préférences
+                  </h3>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label class="form-label" for="language">Langue</label>
+                        <select class="form-control" id="language">
+                          <option value="fr" selected>Français</option>
+                          <option value="ar">العربية</option>
+                          <option value="en">English</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label class="form-label" for="currency">Devise</label>
+                        <select class="form-control" id="currency">
+                          <option value="DZD" selected>
+                            Dinar Algérien (DA)
+                          </option>
+                          <option value="EUR">Euro (€)</option>
+                          <option value="USD">Dollar US ($)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-trash"></i>
+                    Zone Dangereuse
+                  </h3>
+
+                  <div class="d-flex gap-3">
+                    <button class="btn-secondary-custom" onclick="exportData()">
+                      <i class="bi bi-download me-2"></i>
+                      Exporter mes Données
+                    </button>
+                    <button
+                      class="btn-secondary-custom"
+                      onclick="deleteAccount()"
+                      style="
+                        border-color: var(--alert-color);
+                        color: var(--alert-color);
+                      "
+                    >
+                      <i class="bi bi-trash me-2"></i>
+                      Supprimer mon Compte
+                    </button>
+                  </div>
+                </div>
+
+                <button class="btn-primary-custom" onclick="saveSettings()">
+                  <i class="bi bi-check-lg me-2"></i>
+                  Sauvegarder les Paramètres
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="../index.html" class="mobile-nav-item">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="../specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="../cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="consumer-profile.html" class="mobile-nav-item active">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // Page load animation
+      window.addEventListener("load", function () {
+        gsap.fromTo(".profile-sidebar", {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        });
+
+        gsap.fromTo(".profile-content", {
+          y: 50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power2.out",
+        });
+      });
+
+      // Menu navigation
+      const menuLinks = document.querySelectorAll(".profile-menu-link");
+      const contentSections = document.querySelectorAll(".content-section");
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          if (this.getAttribute("href") === "#") {
+            e.preventDefault();
+          }
+
+          const targetSection = this.getAttribute("data-section");
+          if (targetSection) {
+            // Remove active class from all links
+            menuLinks.forEach((l) => l.classList.remove("active"));
+            // Add active class to clicked link
+            this.classList.add("active");
+
+            // Hide all sections
+            contentSections.forEach((section) => {
+              section.style.display = "none";
+            });
+
+            // Show target section
+            const target = document.getElementById(targetSection);
+            if (target) {
+              target.style.display = "block";
+
+              // Animate section change
+              gsap.fromTo(target, {
+                opacity: 0,
+                y: 30,
+                duration: 0.5,
+                ease: "power2.out",
+              });
+            }
+          }
+        });
+      });
+
+      // Personal info form submission
+      const personalInfoForm = document.getElementById("personalInfoForm");
+      personalInfoForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Simulate save
+        showAlert(
+          "success",
+          "Informations personnelles mises à jour avec succès !"
+        );
+
+        // Animate save button
+        const saveBtn = this.querySelector(".btn-primary-custom");
+        const originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<i class="bi bi-check-lg me-2"></i>Sauvegardé !';
+        gsap.to(saveBtn, {
+          backgroundColor: "#00b894",
+          duration: 0.3,
+        });
+
+        setTimeout(() => {
+          saveBtn.innerHTML = originalText;
+          gsap.to(saveBtn, {
+            backgroundColor: "var(--primary-color)",
+            duration: 0.3,
+          });
+        }, 2000);
+      });
+
+      // Avatar upload
+      const avatarUpload = document.getElementById("avatarUpload");
+      avatarUpload.addEventListener("change", function (e) {
+        if (e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const avatar = document.querySelector(".profile-avatar");
+            avatar.style.backgroundImage = `url(${e.target.result})`;
+            avatar.style.backgroundSize = "cover";
+            avatar.style.backgroundPosition = "center";
+            avatar.textContent = "";
+
+            showAlert("success", "Photo de profil mise à jour !");
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+      });
+
+      // Alert system
+      function showAlert(type, message) {
+        const alertElement = document.getElementById(
+          type === "success" ? "successAlert" : "errorAlert"
+        );
+        const messageElement = document.getElementById(
+          type === "success" ? "successMessage" : "errorMessage"
+        );
+
+        messageElement.textContent = message;
+        alertElement.style.display = "block";
+
+        gsap.fromTo(alertElement, {
+          y: -20,
+          opacity: 0,
+          duration: 0.3,
+        });
+
+        setTimeout(() => {
+          gsap.to(alertElement, {
+            y: -20,
+            opacity: 0,
+            duration: 0.3,
+            onComplete: () => {
+              alertElement.style.display = "none";
+            },
+          });
+        }, 4000);
+      }
+
+      // Order functions
+      function reorderItems(orderNumber) {
+        showAlert(
+          "success",
+          `Les articles de la commande ${orderNumber} ont été ajoutés à votre panier !`
+        );
+      }
+
+      function downloadInvoice(orderNumber) {
+        showAlert(
+          "success",
+          `Facture ${orderNumber} téléchargée avec succès !`
+        );
+      }
+
+      function cancelOrder(orderNumber) {
+        if (confirm("Êtes-vous sûr de vouloir annuler cette commande ?")) {
+          showAlert("success", `Commande ${orderNumber} annulée avec succès.`);
+        }
+      }
+
+      // Address functions
+      function editAddress(id) {
+        showAlert(
+          "success",
+          "Fonctionnalité d'édition d'adresse à implémenter."
+        );
+      }
+
+      function deleteAddress(id) {
+        if (confirm("Êtes-vous sûr de vouloir supprimer cette adresse ?")) {
+          showAlert("success", "Adresse supprimée avec succès.");
+        }
+      }
+
+      function setDefaultAddress(id) {
+        showAlert("success", "Adresse définie comme adresse par défaut.");
+      }
+
+      function addNewAddress() {
+        showAlert("success", "Fonctionnalité d'ajout d'adresse à implémenter.");
+      }
+
+      // Wishlist functions
+      function removeFromWishlist(id) {
+        if (confirm("Retirer ce produit de votre liste de souhaits ?")) {
+          const item = event.target.closest(".wishlist-item");
+          gsap.to(item, {
+            scale: 0,
+            opacity: 0,
+            duration: 0.3,
+            onComplete: () => {
+              item.remove();
+              showAlert(
+                "success",
+                "Produit retiré de votre liste de souhaits."
+              );
+            },
+          });
+        }
+      }
+
+      function moveToCart(id) {
+        const item = event.target.closest(".wishlist-item");
+        const btn = event.target;
+
+        // Animate button
+        btn.innerHTML = '<i class="bi bi-check-lg me-2"></i>Ajouté !';
+        gsap.to(btn, {
+          backgroundColor: "#00b894",
+          duration: 0.3,
+        });
+
+        setTimeout(() => {
+          btn.innerHTML =
+            '<i class="bi bi-cart-plus me-2"></i>Ajouter au Panier';
+          gsap.to(btn, {
+            backgroundColor: "var(--primary-color)",
+            duration: 0.3,
+          });
+        }, 2000);
+
+        showAlert("success", "Produit ajouté au panier avec succès !");
+      }
+
+      // Settings functions
+      function saveNotificationPreferences() {
+        showAlert("success", "Préférences de notification sauvegardées !");
+      }
+
+      function saveSettings() {
+        showAlert("success", "Paramètres sauvegardés avec succès !");
+      }
+
+      function exportData() {
+        showAlert(
+          "success",
+          "Export des données en cours... Vous recevrez un email avec le lien de téléchargement."
+        );
+      }
+
+      function deleteAccount() {
+        if (
+          confirm(
+            "ATTENTION: Cette action est irréversible. Êtes-vous sûr de vouloir supprimer votre compte ?"
+          )
+        ) {
+          if (confirm('Tapez "SUPPRIMER" pour confirmer:') === "SUPPRIMER") {
+            showAlert(
+              "success",
+              "Demande de suppression de compte envoyée. Vous recevrez un email de confirmation."
+            );
+          }
+        }
+      }
+
+      // Cart count (from localStorage)
+      const cartCount = localStorage.getItem("cartCount") || 0;
+      const cartBadge = document.getElementById("cartBadge");
+      if (cartBadge) {
+        cartBadge.textContent = cartCount;
+      }
+
+      // Hover animations for cards and buttons
+      document
+        .querySelectorAll(".order-item, .address-card, .wishlist-item")
+        .forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            gsap.to(this, {
+              y: -3,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+
+          card.addEventListener("mouseleave", function () {
+            gsap.to(this, {
+              y: 0,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+        });
+
+      document
+        .querySelectorAll(
+          ".btn-primary-custom, .btn-secondary-custom, .btn-move-to-cart"
+        )
+        .forEach((btn) => {
+          btn.addEventListener("mouseenter", function () {
+            gsap.to(this, {
+              scale: 1.02,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+
+          btn.addEventListener("mouseleave", function () {
+            gsap.to(this, {
+              scale: 1,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+        });
+    </script>
+  </body>
+</html>

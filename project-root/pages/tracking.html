@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suivre Votre Commande - ApproMedic</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --warning-color: #fdcb6e;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-muted: #636e72;
+        --border-color: #dfe6e9;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Segoe UI", sans-serif;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--text-dark);
+      }
+
+      /* Header Styles */
+      .top-header {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .main-navbar {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+        padding: 12px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color) !important;
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-icon {
+        position: relative;
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .nav-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Breadcrumb */
+      .breadcrumb-section {
+        background-color: white;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+        padding: 0;
+      }
+
+      .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .breadcrumb-item.active {
+        color: var(--text-muted);
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0052a3 100%
+        );
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+      }
+
+      /* Tracking Section */
+      .tracking-section {
+        padding: 60px 0;
+      }
+
+      .tracking-input-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: var(--shadow-md);
+        max-width: 600px;
+        margin: 0 auto 40px;
+      }
+
+      .tracking-input-wrapper {
+        position: relative;
+      }
+
+      .tracking-input {
+        width: 100%;
+        padding: 16px 20px 16px 50px;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s;
+      }
+
+      .tracking-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+      }
+
+      .tracking-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+      }
+
+      .btn-track {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        width: 100%;
+        margin-top: 16px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .btn-track:hover {
+        background-color: #0052a3;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-track:active {
+        transform: translateY(0);
+      }
+
+      /* Order Results */
+      .order-results {
+        display: none;
+      }
+
+      .order-results.show {
+        display: block;
+      }
+
+      .order-header-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+      }
+
+      .order-number {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .order-date {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+
+      .status-badge.processing {
+        background-color: rgba(0, 102, 204, 0.1);
+        color: var(--primary-color);
+      }
+
+      .status-badge.shipped {
+        background-color: rgba(253, 203, 110, 0.2);
+        color: #d63031;
+      }
+
+      .status-badge.out-for-delivery {
+        background-color: rgba(230, 126, 34, 0.15);
+        color: #e67e22;
+      }
+
+      .status-badge.delivered {
+        background-color: rgba(0, 184, 148, 0.15);
+        color: var(--accent-color);
+      }
+
+      /* Timeline */
+      .timeline-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 0;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 60px;
+        padding-bottom: 40px;
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 40px;
+        bottom: -10px;
+        width: 2px;
+        background-color: var(--border-color);
+      }
+
+      .timeline-item:last-child::before {
+        display: none;
+      }
+
+      .timeline-item.completed::before {
+        background-color: var(--accent-color);
+      }
+
+      .timeline-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-light);
+        color: var(--text-muted);
+        border: 2px solid var(--border-color);
+        z-index: 2;
+      }
+
+      .timeline-item.completed .timeline-icon {
+        background-color: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+      }
+
+      .timeline-item.active .timeline-icon {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(0, 102, 204, 0);
+        }
+      }
+
+      .timeline-content h4 {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+        color: var(--text-dark);
+      }
+
+      .timeline-time {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      .timeline-description {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* Delivery Details Card */
+      .delivery-details-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+
+      .detail-label {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .detail-value {
+        color: var(--text-dark);
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .tracking-number {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .copy-btn {
+        background: none;
+        border: none;
+        color: var(--primary-color);
+        cursor: pointer;
+        padding: 4px;
+        transition: color 0.3s;
+      }
+
+      .copy-btn:hover {
+        color: #0052a3;
+      }
+
+      /* Order Items */
+      .order-items-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+      }
+
+      .order-item {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .order-item:last-child {
+        border-bottom: none;
+      }
+
+      .item-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        background-color: var(--bg-light);
+      }
+
+      .item-details {
+        flex: 1;
+      }
+
+      .item-name {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+      }
+
+      .item-specialty {
+        display: inline-block;
+        background-color: rgba(0, 102, 204, 0.1);
+        color: var(--primary-color);
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .item-quantity {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .item-price {
+        font-weight: 700;
+        color: var(--text-dark);
+        font-size: 1.1rem;
+      }
+
+      /* Support Section */
+      .support-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0052a3 100%
+        );
+        border-radius: 16px;
+        padding: 40px;
+        color: white;
+        text-align: center;
+      }
+
+      .support-card h3 {
+        color: white;
+        margin-bottom: 12px;
+      }
+
+      .support-card p {
+        opacity: 0.9;
+        margin-bottom: 24px;
+      }
+
+      .btn-support {
+        background-color: white;
+        color: var(--primary-color);
+        border: none;
+        padding: 14px 32px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-support:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        color: var(--primary-color);
+      }
+
+      /* No Results State */
+      .no-results {
+        display: none;
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .no-results.show {
+        display: block;
+      }
+
+      .no-results-icon {
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      .no-results h3 {
+        color: var(--text-dark);
+        margin-bottom: 12px;
+      }
+
+      .no-results p {
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 60px 0 20px;
+        margin-top: 80px;
+      }
+
+      .footer-brand {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 12px;
+      }
+
+      .footer-description {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 20px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .social-link:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 40px;
+        padding-top: 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .language-selector {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: white;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .mobile-bottom-nav .nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 12px 0;
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+      }
+
+      .mobile-bottom-nav .nav-item.active {
+        color: var(--primary-color);
+      }
+
+      @media (max-width: 768px) {
+        body {
+          font-size: 14px;
+          padding-bottom: 70px;
+        }
+
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .page-header {
+          padding: 40px 0;
+        }
+
+        .tracking-section {
+          padding: 40px 0;
+        }
+
+        .tracking-input-card,
+        .timeline-card,
+        .delivery-details-card,
+        .order-items-card {
+          padding: 24px;
+          border-radius: 12px;
+        }
+
+        .mobile-bottom-nav {
+          display: flex;
+        }
+
+        .desktop-nav {
+          display: none;
+        }
+
+        .order-item {
+          flex-direction: column;
+        }
+
+        .item-image {
+          width: 100%;
+          height: 200px;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <span
+              ><i data-lucide="phone" style="width: 16px; height: 16px"></i>
+              +213 (0) 23 45 67 89</span
+            >
+            <span class="d-none d-md-inline"
+              ><i data-lucide="mail" style="width: 16px; height: 16px"></i>
+              contact@appromedic.dz</span
+            >
+          </div>
+          <div>
+            <span>Livraison gratuite pour commandes >10,000 DA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="main-navbar">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="index.html" class="navbar-brand">ApproMedic</a>
+
+          <div class="nav-icons desktop-nav">
+            <a href="search.html" class="nav-icon">
+              <i data-lucide="search" style="width: 22px; height: 22px"></i>
+            </a>
+            <a href="cart.html" class="nav-icon">
+              <i
+                data-lucide="shopping-cart"
+                style="width: 22px; height: 22px"
+              ></i>
+              <span class="cart-badge">0</span>
+            </a>
+            <a href="login.html" class="nav-icon">
+              <i data-lucide="user" style="width: 22px; height: 22px"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Suivre Commande
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1>Suivre Votre Commande</h1>
+        <p>
+          Entrez votre numéro de commande pour suivre votre livraison en temps
+          réel
+        </p>
+      </div>
+    </div>
+
+    <!-- Tracking Section -->
+    <section class="tracking-section">
+      <div class="container">
+        <!-- Tracking Input -->
+        <div class="tracking-input-card fade-in-up">
+          <h3 class="mb-3">Entrez Votre Numéro de Commande</h3>
+          <div class="tracking-input-wrapper">
+            <i
+              data-lucide="package-search"
+              class="tracking-icon"
+              style="width: 20px; height: 20px"
+            ></i>
+            <input
+              type="text"
+              class="tracking-input"
+              id="trackingInput"
+              placeholder="AP-2024-001234"
+            />
+          </div>
+          <button class="btn-track" onclick="trackOrder()">
+            <i
+              data-lucide="search"
+              style="
+                width: 20px;
+                height: 20px;
+                display: inline-block;
+                vertical-align: middle;
+                margin-right: 8px;
+              "
+            ></i>
+            Suivre la Commande
+          </button>
+        </div>
+
+        <!-- Order Results (Hidden by default) -->
+        <div class="order-results" id="orderResults">
+          <!-- Order Header -->
+          <div class="order-header-card fade-in-up">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <div class="order-number">Commande #AP-2024-001234</div>
+                <div class="order-date">Commandé le 20 Décembre 2024</div>
+                <div class="status-badge shipped">
+                  <i data-lucide="truck" style="width: 18px; height: 18px"></i>
+                  En Transit
+                </div>
+              </div>
+              <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <div class="order-date mb-2">Livraison Estimée</div>
+                <div
+                  class="order-number"
+                  style="font-size: 1.3rem; color: var(--accent-color)"
+                >
+                  26 Décembre 2024
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="timeline-card fade-in-up">
+            <h3 class="mb-4">Suivi de la Livraison</h3>
+
+            <div class="timeline">
+              <!-- Order Placed -->
+              <div class="timeline-item completed">
+                <div class="timeline-icon">
+                  <i data-lucide="check" style="width: 20px; height: 20px"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>Commande Confirmée</h4>
+                  <div class="timeline-time">20 Décembre 2024, 14:30</div>
+                  <p class="timeline-description">
+                    Votre commande a été confirmée et enregistrée dans notre
+                    système.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Processing -->
+              <div class="timeline-item completed">
+                <div class="timeline-icon">
+                  <i
+                    data-lucide="package"
+                    style="width: 20px; height: 20px"
+                  ></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>Préparation en Cours</h4>
+                  <div class="timeline-time">21 Décembre 2024, 09:15</div>
+                  <p class="timeline-description">
+                    Nous préparons vos articles avec soin. Tous les produits ont
+                    été vérifiés.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Shipped -->
+              <div class="timeline-item active">
+                <div class="timeline-icon">
+                  <i data-lucide="truck" style="width: 20px; height: 20px"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>Expédiée</h4>
+                  <div class="timeline-time">22 Décembre 2024, 16:45</div>
+                  <p class="timeline-description">
+                    Votre commande a été expédiée. Numéro de suivi:
+                    ALG-TR-2024-567890
+                  </p>
+                </div>
+              </div>
+
+              <!-- Out for Delivery -->
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i
+                    data-lucide="map-pin"
+                    style="width: 20px; height: 20px"
+                  ></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>En Cours de Livraison</h4>
+                  <div class="timeline-time">En attente</div>
+                  <p class="timeline-description">
+                    Notre livreur est en route vers votre adresse.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Delivered -->
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i
+                    data-lucide="package-check"
+                    style="width: 20px; height: 20px"
+                  ></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>Livré</h4>
+                  <div class="timeline-time">En attente</div>
+                  <p class="timeline-description">
+                    Votre commande sera livrée à votre adresse.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Delivery Details -->
+            <div class="col-lg-6">
+              <div class="delivery-details-card fade-in-up">
+                <h3 class="mb-4">Détails de la Livraison</h3>
+
+                <div class="detail-row">
+                  <span class="detail-label">Transporteur</span>
+                  <span class="detail-value">Algérie Poste</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Numéro de Suivi</span>
+                  <div class="tracking-number detail-value">
+                    <span id="trackingCode">ALG-TR-2024-567890</span>
+                    <button
+                      class="copy-btn"
+                      onclick="copyTracking()"
+                      title="Copier"
+                    >
+                      <i
+                        data-lucide="copy"
+                        style="width: 16px; height: 16px"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Livraison Estimée</span>
+                  <span class="detail-value">26 Décembre 2024</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Adresse de Livraison</span>
+                  <span class="detail-value">
+                    123 Rue Didouche Mourad<br />
+                    Alger Centre, Alger<br />
+                    16000
+                  </span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Contact</span>
+                  <span class="detail-value">
+                    Amira Benali<br />
+                    +213 555 123 456
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="col-lg-6">
+              <div class="order-items-card fade-in-up">
+                <h3 class="mb-4">Articles Commandés</h3>
+
+                <div class="order-item">
+                  <div class="item-image"></div>
+                  <div class="item-details">
+                    <div class="item-name">Stéthoscope Numérique</div>
+                    <span class="item-specialty">Cardiologie</span>
+                    <div class="item-quantity">Quantité: 1</div>
+                  </div>
+                  <div class="item-price">15,000 DA</div>
+                </div>
+
+                <div class="order-item">
+                  <div class="item-image"></div>
+                  <div class="item-details">
+                    <div class="item-name">
+                      Gants Chirurgicaux (Boîte de 100)
+                    </div>
+                    <span class="item-specialty">Chirurgie</span>
+                    <div class="item-quantity">Quantité: 2</div>
+                  </div>
+                  <div class="item-price">5,000 DA</div>
+                </div>
+
+                <div class="order-item">
+                  <div class="item-image"></div>
+                  <div class="item-details">
+                    <div class="item-name">Thermomètre Infrarouge</div>
+                    <span class="item-specialty">Général</span>
+                    <div class="item-quantity">Quantité: 1</div>
+                  </div>
+                  <div class="item-price">4,200 DA</div>
+                </div>
+
+                <div class="detail-row mt-4">
+                  <span class="detail-label">Sous-total</span>
+                  <span class="detail-value">24,200 DA</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Livraison</span>
+                  <span class="detail-value" style="color: var(--accent-color)"
+                    >Gratuit</span
+                  >
+                </div>
+                <div class="detail-row">
+                  <span
+                    class="detail-label"
+                    style="
+                      font-size: 1.1rem;
+                      color: var(--text-dark);
+                      font-weight: 600;
+                    "
+                    >Total</span
+                  >
+                  <span
+                    class="detail-value"
+                    style="font-size: 1.3rem; color: var(--primary-color)"
+                    >24,200 DA</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support Section -->
+          <div class="support-card fade-in-up mt-4">
+            <h3>Besoin d'Aide avec Votre Commande?</h3>
+            <p>
+              Notre équipe de support est là pour vous aider. Contactez-nous
+              pour toute question.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              <a href="help.html?order=AP-2024-001234" class="btn-support">
+                <i
+                  data-lucide="headset"
+                  style="
+                    width: 18px;
+                    height: 18px;
+                    display: inline-block;
+                    vertical-align: middle;
+                    margin-right: 8px;
+                  "
+                ></i>
+                Contacter le Support
+              </a>
+              <a href="help.html#report" class="btn-support">
+                <i
+                  data-lucide="alert-circle"
+                  style="
+                    width: 18px;
+                    height: 18px;
+                    display: inline-block;
+                    vertical-align: middle;
+                    margin-right: 8px;
+                  "
+                ></i>
+                Signaler un Problème
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Results State (Hidden by default) -->
+        <div class="no-results" id="noResults">
+          <div class="no-results-icon">
+            <i data-lucide="package-x" style="width: 80px; height: 80px"></i>
+          </div>
+          <h3>Commande Non Trouvée</h3>
+          <p>
+            Veuillez vérifier votre numéro de commande et réessayer.<br />
+            Le format correct est: AP-2024-XXXXXX
+          </p>
+          <button class="btn btn-primary" onclick="resetTracking()">
+            Nouvelle Recherche
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h3 class="footer-brand">ApproMedic</h3>
+            <p class="footer-description">
+              Votre partenaire de confiance pour tous vos besoins en fournitures
+              médicales et équipements de santé en Algérie.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i data-lucide="facebook" style="width: 20px; height: 20px"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i
+                  data-lucide="instagram"
+                  style="width: 20px; height: 20px"
+                ></i>
+              </a>
+              <a href="#" class="social-link">
+                <i data-lucide="linkedin" style="width: 20px; height: 20px"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i data-lucide="twitter" style="width: 20px; height: 20px"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h4 class="footer-heading">Liens Rapides</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">À Propos</a></li>
+              <li><a href="specialties.html">Spécialités</a></li>
+              <li><a href="search.html">Produits</a></li>
+              <li><a href="help.html">Aide</a></li>
+              <li><a href="tracking.html">Suivre Commande</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h4 class="footer-heading">Légal</h4>
+            <ul class="footer-links">
+              <li><a href="terms-privacy.html">Conditions d'Utilisation</a></li>
+              <li>
+                <a href="terms-privacy.html#privacy"
+                  >Politique de Confidentialité</a
+                >
+              </li>
+              <li><a href="#">Livraison & Retours</a></li>
+              <li><a href="#">Garantie</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-12 mb-4">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-links">
+              <li>
+                <i
+                  data-lucide="phone"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i
+                  data-lucide="mail"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                contact@appromedic.dz
+              </li>
+              <li>
+                <i
+                  data-lucide="map-pin"
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    display: inline-block;
+                    vertical-align: middle;
+                  "
+                ></i>
+                Alger, Algérie
+              </li>
+            </ul>
+            <select class="language-selector mt-3">
+              <option value="fr">Français</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i data-lucide="home" style="width: 24px; height: 24px"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="specialties.html" class="nav-item">
+        <i data-lucide="grid-3x3" style="width: 24px; height: 24px"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="cart.html" class="nav-item">
+        <i data-lucide="shopping-cart" style="width: 24px; height: 24px"></i>
+        <span>Panier</span>
+      </a>
+      <a href="consumer-profile.html" class="nav-item">
+        <i data-lucide="user" style="width: 24px; height: 24px"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page header animation
+      gsap.from(".page-header h1", {
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power2.out",
+      });
+
+      gsap.from(".page-header p", {
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        delay: 0.2,
+        ease: "power2.out",
+      });
+
+      // Track order function
+      function trackOrder() {
+        const input = document.getElementById("trackingInput");
+        const orderNumber = input.value.trim();
+
+        if (!orderNumber) {
+          // Shake animation for empty input
+          gsap.to(".tracking-input", {
+            x: [-10, 10, -10, 10, 0],
+            duration: 0.4,
+            ease: "power2.inOut",
+          });
+          input.focus();
+          return;
+        }
+
+        // Simulate search
+        const btn = document.querySelector(".btn-track");
+        const originalText = btn.innerHTML;
+        btn.innerHTML =
+          '<i data-lucide="loader-2" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 8px; animation: spin 1s linear infinite;"></i> Recherche...';
+        btn.disabled = true;
+        lucide.createIcons();
+
+        // Add spin animation
+        const style = document.createElement("style");
+        style.textContent =
+          "@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }";
+        document.head.appendChild(style);
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          lucide.createIcons();
+
+          // Check if order number format is valid (simple validation)
+          if (orderNumber.toUpperCase().startsWith("AP-")) {
+            showOrderResults();
+          } else {
+            showNoResults();
+          }
+        }, 1500);
+      }
+
+      // Show order results
+      function showOrderResults() {
+        gsap.set(".tracking-input-card", { display: "none" });
+        document.getElementById("noResults").classList.remove("show");
+        document.getElementById("orderResults").classList.add("show");
+
+        // Animate results
+        gsap.fromTo(
+          ".order-results > div",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power2.out" }
+        );
+
+        // Animate timeline items
+        gsap.fromTo(
+          ".timeline-item",
+          { opacity: 0, x: -30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            delay: 0.3,
+            ease: "power2.out",
+          }
+        );
+
+        lucide.createIcons();
+      }
+
+      // Show no results
+      function showNoResults() {
+        gsap.set(".tracking-input-card", { display: "none" });
+        document.getElementById("orderResults").classList.remove("show");
+        document.getElementById("noResults").classList.add("show");
+
+        gsap.fromTo(
+          ".no-results",
+          { opacity: 0, scale: 0.9 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }
+        );
+
+        lucide.createIcons();
+      }
+
+      // Reset tracking
+      function resetTracking() {
+        gsap.set(".tracking-input-card", { display: "block" });
+        document.getElementById("orderResults").classList.remove("show");
+        document.getElementById("noResults").classList.remove("show");
+        document.getElementById("trackingInput").value = "";
+        document.getElementById("trackingInput").focus();
+
+        gsap.fromTo(
+          ".tracking-input-card",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+        );
+      }
+      // Copy tracking number
+      function copyTracking() {
+        const trackingCode =
+          document.getElementById("trackingCode").textContent;
+        navigator.clipboard.writeText(trackingCode).then(() => {
+          // Show toast notification
+          const toast = document.createElement("div");
+          toast.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: var(--accent-color);
+                    color: white;
+                    padding: 16px 24px;
+                    border-radius: 8px;
+                    box-shadow: var(--shadow-lg);
+                    z-index: 9999;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                `;
+          toast.innerHTML =
+            '<i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> Numéro de suivi copié!';
+          document.body.appendChild(toast);
+          lucide.createIcons();
+
+          gsap.from(toast, {
+            x: 100,
+            opacity: 0,
+            duration: 0.4,
+            ease: "back.out(1.7)",
+          });
+
+          setTimeout(() => {
+            gsap.to(toast, {
+              x: 100,
+              opacity: 0,
+              duration: 0.3,
+              onComplete: () => toast.remove(),
+            });
+          }, 3000);
+        });
+      }
+
+      // Enter key to track
+      document
+        .getElementById("trackingInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            trackOrder();
+          }
+        });
+
+      // Pulse animation for track button
+      gsap.to(".btn-track", {
+        scale: 1.02,
+        duration: 1,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+      });
+
+      // Auto-fill with demo order number on load for testing
+      // Remove this in production
+      document.getElementById("trackingInput").value = "AP-2024-001234";
+    </script>
+  </body>
+</html>

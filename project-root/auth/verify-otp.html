@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vérification OTP - ApproMedic" />
+    <title>Vérification de Compte - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background: linear-gradient(135deg, var(--bg-light) 0%, #e8f4fd 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      .verification-container {
+        background-color: var(--secondary-color);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        box-shadow: var(--shadow-lg);
+        max-width: 450px;
+        width: 100%;
+        margin: 1rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .verification-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+      }
+
+      .logo {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 2rem;
+        text-decoration: none;
+      }
+
+      .verification-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        color: white;
+        font-size: 2.5rem;
+      }
+
+      .verification-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
+
+      .verification-subtitle {
+        color: var(--text-gray);
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+      }
+
+      .otp-input-container {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+
+      .otp-input {
+        width: 50px;
+        height: 60px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+      }
+
+      .otp-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        background-color: white;
+        transform: scale(1.05);
+      }
+
+      .otp-input.filled {
+        background-color: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+      }
+
+      .otp-input.error {
+        border-color: var(--alert-color);
+        background-color: rgba(255, 118, 117, 0.1);
+        animation: shake 0.5s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        20%,
+        40%,
+        60%,
+        80%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+      }
+
+      .btn-verify {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+      }
+
+      .btn-verify:hover:not(:disabled) {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 102, 204, 0.3);
+      }
+
+      .btn-verify:disabled {
+        background-color: #adb5bd;
+        cursor: not-allowed;
+      }
+
+      .btn-verify.loading {
+        position: relative;
+        color: transparent;
+      }
+
+      .btn-verify.loading::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ffffff;
+        border-top: 2px solid transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      .resend-section {
+        padding-top: 1.5rem;
+        border-top: 1px solid #e9ecef;
+        margin-top: 1.5rem;
+      }
+
+      .resend-text {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .resend-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .resend-link:hover {
+        color: var(--primary-dark);
+        text-decoration: underline;
+      }
+
+      .resend-link.disabled {
+        color: var(--text-gray);
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      .countdown {
+        color: var(--accent-color);
+        font-weight: 600;
+      }
+
+      .back-link {
+        color: var(--text-gray);
+        text-decoration: none;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color 0.3s ease;
+        margin-top: 1rem;
+      }
+
+      .back-link:hover {
+        color: var(--primary-color);
+      }
+
+      .error-message {
+        background-color: rgba(255, 118, 117, 0.1);
+        color: var(--alert-color);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(255, 118, 117, 0.3);
+      }
+
+      .success-message {
+        background-color: rgba(0, 184, 148, 0.1);
+        color: var(--accent-color);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(0, 184, 148, 0.3);
+      }
+
+      @media (max-width: 576px) {
+        .verification-container {
+          padding: 2rem 1.5rem;
+        }
+
+        .verification-title {
+          font-size: 1.5rem;
+        }
+
+        .otp-input-container {
+          gap: 0.5rem;
+        }
+
+        .otp-input {
+          width: 45px;
+          height: 55px;
+          font-size: 1.3rem;
+        }
+      }
+
+      /* Pulse animation for focused input */
+      .otp-input:focus {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.25);
+        }
+        100% {
+          box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="verification-container" id="verificationContainer">
+      <a href="../index.html" class="logo">
+        <i class="bi bi-heart-pulse-fill"></i> ApproMedic
+      </a>
+
+      <div class="verification-icon" id="verificationIcon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+
+      <h1 class="verification-title">Vérifiez Votre Compte</h1>
+      <p class="verification-subtitle" id="verificationSubtitle">
+        Nous avons envoyé un code à 6 chiffres à<br />
+        <strong>contact@example.com</strong>
+      </p>
+
+      <div id="errorMessage" class="error-message" style="display: none">
+        Code invalide. Veuillez réessayer.
+      </div>
+
+      <div id="successMessage" class="success-message" style="display: none">
+        Code vérifié avec succès ! Redirection en cours...
+      </div>
+
+      <form id="otpForm">
+        <div class="otp-input-container" id="otpContainer">
+          <input type="text" class="otp-input" maxlength="1" data-index="0" />
+          <input type="text" class="otp-input" maxlength="1" data-index="1" />
+          <input type="text" class="otp-input" maxlength="1" data-index="2" />
+          <input type="text" class="otp-input" maxlength="1" data-index="3" />
+          <input type="text" class="otp-input" maxlength="1" data-index="4" />
+          <input type="text" class="otp-input" maxlength="1" data-index="5" />
+        </div>
+
+        <button type="submit" class="btn-verify" id="verifyBtn" disabled>
+          Vérifier le Code
+        </button>
+      </form>
+
+      <div class="resend-section">
+        <p class="resend-text">Vous n'avez pas reçu le code ?</p>
+        <a href="#" class="resend-link" id="resendLink">
+          Renvoyer le code <span class="countdown" id="countdown"></span>
+        </a>
+      </div>
+
+      <a href="login.html" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Retour à la connexion
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <script>
+      // Initialize GSAP animations
+      window.addEventListener("load", function () {
+        // Container entrance animation
+        gsap.fromTo(
+          "#verificationContainer",
+          { scale: 0.9, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }
+        );
+
+        // Icon animation
+        gsap.fromTo(
+          "#verificationIcon",
+          { scale: 0, rotation: 180 },
+          {
+            scale: 1,
+            rotation: 0,
+            duration: 0.8,
+            delay: 0.3,
+            ease: "back.out(1.7)",
+          }
+        );
+
+        // Title and subtitle animation
+        gsap.fromTo(
+          ".verification-title, .verification-subtitle",
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            delay: 0.5,
+            stagger: 0.2,
+            ease: "power2.out",
+          }
+        );
+
+        // OTP inputs animation
+        gsap.fromTo(
+          ".otp-input",
+          { scale: 0.8, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            delay: 0.8,
+            stagger: 0.1,
+            ease: "back.out(1.7)",
+          }
+        );
+
+        // Button animation
+        gsap.fromTo(
+          ".btn-verify",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, delay: 1.2, ease: "power2.out" }
+        );
+      });
+
+      // OTP Input Logic
+      const otpInputs = document.querySelectorAll(".otp-input");
+      const verifyBtn = document.getElementById("verifyBtn");
+      const otpForm = document.getElementById("otpForm");
+      const errorMessage = document.getElementById("errorMessage");
+      const successMessage = document.getElementById("successMessage");
+      const resendLink = document.getElementById("resendLink");
+      const countdownElement = document.getElementById("countdown");
+
+      let resendCountdown = 60;
+      let countdownInterval;
+
+      // Auto-focus first input
+      otpInputs[0].focus();
+
+      // Handle OTP input behavior
+      otpInputs.forEach((input, index) => {
+        input.addEventListener("input", function (e) {
+          const value = e.target.value;
+
+          // Only allow numbers
+          if (!/^\d$/.test(value)) {
+            e.target.value = "";
+            return;
+          }
+
+          // Add visual feedback
+          input.classList.add("filled");
+
+          // Move to next input
+          if (value && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+          }
+
+          // Check if all inputs are filled
+          checkOTPComplete();
+
+          // Clear error state
+          hideError();
+        });
+
+        input.addEventListener("keydown", function (e) {
+          // Handle backspace
+          if (e.key === "Backspace") {
+            if (!input.value && index > 0) {
+              otpInputs[index - 1].focus();
+              otpInputs[index - 1].value = "";
+              otpInputs[index - 1].classList.remove("filled");
+            } else if (input.value) {
+              input.value = "";
+              input.classList.remove("filled");
+            }
+            checkOTPComplete();
+          }
+
+          // Handle arrow keys
+          if (e.key === "ArrowLeft" && index > 0) {
+            otpInputs[index - 1].focus();
+          }
+          if (e.key === "ArrowRight" && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+          }
+        });
+
+        input.addEventListener("focus", function () {
+          input.select();
+        });
+
+        input.addEventListener("paste", function (e) {
+          e.preventDefault();
+          const pastedData = e.clipboardData.getData("text");
+          const digits = pastedData.replace(/\D/g, "").slice(0, 6);
+
+          digits.split("").forEach((digit, i) => {
+            if (i < otpInputs.length) {
+              otpInputs[i].value = digit;
+              otpInputs[i].classList.add("filled");
+            }
+          });
+
+          // Focus last filled input or next empty
+          const lastFilledIndex = Math.min(
+            digits.length - 1,
+            otpInputs.length - 1
+          );
+          otpInputs[lastFilledIndex].focus();
+
+          checkOTPComplete();
+        });
+      });
+
+      function checkOTPComplete() {
+        const filledInputs = Array.from(otpInputs).filter(
+          (input) => input.value.length === 1
+        );
+        verifyBtn.disabled = filledInputs.length !== 6;
+
+        if (filledInputs.length === 6) {
+          gsap.to(verifyBtn, {
+            scale: 1.05,
+            duration: 0.2,
+            yoyo: true,
+            repeat: 1,
+            ease: "power2.inOut",
+          });
+        }
+      }
+
+      function showError(message = "Code invalide. Veuillez réessayer.") {
+        errorMessage.textContent = message;
+        gsap.set(errorMessage, { display: "block" });
+        gsap.set(successMessage, { display: "none" });
+
+        // Shake animation for inputs
+        otpInputs.forEach((input) => {
+          input.classList.add("error");
+          setTimeout(() => input.classList.remove("error"), 500);
+        });
+
+        gsap.fromTo(
+          errorMessage,
+          { y: -10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+        );
+      }
+
+      function hideError() {
+        gsap.set(errorMessage, { display: "none" });
+      }
+
+      function showSuccess() {
+        gsap.set(successMessage, { display: "block" });
+        gsap.set(errorMessage, { display: "none" });
+
+        gsap.fromTo(
+          successMessage,
+          { y: -10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+        );
+
+        // Success animation for icon
+        const icon = document.querySelector("#verificationIcon i");
+        icon.className = "bi bi-check-circle-fill";
+
+        gsap.to("#verificationIcon", {
+          backgroundColor: "#00b894",
+          duration: 0.5,
+          ease: "power2.out",
+        });
+      }
+
+      // Form submission
+      otpForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const otpCode = Array.from(otpInputs)
+          .map((input) => input.value)
+          .join("");
+
+        if (otpCode.length !== 6) {
+          showError("Veuillez entrer le code complet à 6 chiffres.");
+          return;
+        }
+
+        // Show loading state
+        verifyBtn.classList.add("loading");
+        verifyBtn.disabled = true;
+
+        // Simulate verification (replace with actual API call)
+        setTimeout(() => {
+          // For demo: accept any code that contains "123"
+          if (otpCode.includes("123") || otpCode === "000000") {
+            showSuccess();
+
+            // Redirect after success
+            setTimeout(() => {
+              // Redirect based on account type (this would come from backend)
+              // For demo, redirecting to consumer dashboard
+              window.location.href = "../dashboards/consumer-dashboard.html";
+            }, 2000);
+          } else {
+            showError();
+            verifyBtn.classList.remove("loading");
+
+            // Clear inputs
+            otpInputs.forEach((input) => {
+              input.value = "";
+              input.classList.remove("filled");
+            });
+
+            otpInputs[0].focus();
+            checkOTPComplete();
+          }
+        }, 1500);
+      });
+
+      // Resend functionality with countdown
+      function startCountdown() {
+        resendCountdown = 60;
+        resendLink.classList.add("disabled");
+
+        countdownInterval = setInterval(() => {
+          countdownElement.textContent = `(${resendCountdown}s)`;
+          resendCountdown--;
+
+          if (resendCountdown < 0) {
+            clearInterval(countdownInterval);
+            countdownElement.textContent = "";
+            resendLink.classList.remove("disabled");
+          }
+        }, 1000);
+      }
+
+      resendLink.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        if (resendLink.classList.contains("disabled")) return;
+
+        // Simulate resend (replace with actual API call)
+        startCountdown();
+
+        // Show feedback
+        const toast = document.createElement("div");
+        toast.style.position = "fixed";
+        toast.style.top = "20px";
+        toast.style.right = "20px";
+        toast.style.backgroundColor = "#00b894";
+        toast.style.color = "white";
+        toast.style.padding = "1rem 1.5rem";
+        toast.style.borderRadius = "8px";
+        toast.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)";
+        toast.style.zIndex = "9999";
+        toast.innerHTML =
+          '<i class="bi bi-check-circle-fill me-2"></i>Code renvoyé par email';
+        document.body.appendChild(toast);
+
+        gsap.fromTo(
+          toast,
+          { x: 100, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+        );
+
+        setTimeout(() => {
+          gsap.to(toast, {
+            x: 100,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => toast.remove(),
+          });
+        }, 3000);
+      });
+
+      // Start initial countdown
+      startCountdown();
+
+      // Auto-submit when all 6 digits are entered
+      function autoSubmit() {
+        const filledCount = Array.from(otpInputs).filter(
+          (input) => input.value.length === 1
+        ).length;
+        if (filledCount === 6) {
+          setTimeout(() => {
+            if (!verifyBtn.disabled) {
+              otpForm.dispatchEvent(new Event("submit"));
+            }
+          }, 500);
+        }
+      }
+
+      // Add auto-submit to input handlers
+      otpInputs.forEach((input) => {
+        input.addEventListener("input", autoSubmit);
+      });
+    </script>
+  </body>
+</html>

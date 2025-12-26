@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ApproMedic - Profil Gestionnaire de Clinique"
+    />
+    <title>Gestionnaire de Clinique - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --warning-color: #ffa502;
+        --info-color: #74b9ff;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar (reusing from main design) */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        text-decoration: none;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* Profile Layout */
+      .profile-container {
+        min-height: calc(100vh - 80px);
+        padding: 2rem 0;
+      }
+
+      .profile-sidebar {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 0;
+        box-shadow: var(--shadow-sm);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+      }
+
+      .profile-header {
+        padding: 2rem;
+        text-align: center;
+        border-bottom: 1px solid #e9ecef;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--info-color) 100%
+        );
+        color: white;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid white;
+      }
+
+      .profile-avatar:hover {
+        transform: scale(1.05);
+      }
+
+      .avatar-upload {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        background-color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        font-size: 0.8rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .profile-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .profile-role {
+        opacity: 0.9;
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .clinic-name {
+        opacity: 0.8;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .manager-badge {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .profile-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .profile-menu-item {
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .profile-menu-item:last-child {
+        border-bottom: none;
+      }
+
+      .profile-menu-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .profile-menu-link:hover {
+        background-color: var(--bg-light);
+        color: var(--primary-color);
+      }
+
+      .profile-menu-link.active {
+        background-color: rgba(0, 102, 204, 0.1);
+        color: var(--primary-color);
+        border-right: 3px solid var(--primary-color);
+      }
+
+      .menu-icon {
+        font-size: 1.2rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      .menu-text {
+        font-weight: 500;
+      }
+
+      /* Profile Content */
+      .profile-content {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .content-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .content-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .content-subtitle {
+        color: var(--text-gray);
+      }
+
+      /* Dashboard Stats Cards */
+      .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .stats-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stats-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transform: translate(30px, -30px);
+      }
+
+      .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .stats-card.warning {
+        background: linear-gradient(135deg, var(--warning-color), #ff9f43);
+      }
+
+      .stats-card.success {
+        background: linear-gradient(135deg, var(--accent-color), #01b8a6);
+      }
+
+      .stats-card.info {
+        background: linear-gradient(135deg, var(--info-color), #6c5ce7);
+      }
+
+      .stats-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .stats-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+      }
+
+      .stats-icon {
+        position: absolute;
+        bottom: -20px;
+        right: 15px;
+        font-size: 4rem;
+        opacity: 0.2;
+        z-index: 1;
+      }
+
+      /* Team Management */
+      .team-table {
+        background-color: var(--secondary-color);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .team-table table {
+        margin-bottom: 0;
+      }
+
+      .team-table th {
+        background-color: var(--bg-light);
+        font-weight: 600;
+        border: none;
+        padding: 1rem;
+      }
+
+      .team-table td {
+        padding: 1rem;
+        border: none;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .team-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .team-avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        margin-right: 0.75rem;
+      }
+
+      .member-info {
+        display: flex;
+        align-items: center;
+      }
+
+      .member-details {
+        flex: 1;
+      }
+
+      .member-name {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .member-role {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+      }
+
+      .role-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .role-badge.admin {
+        background-color: #fef2e8;
+        color: #c05621;
+      }
+
+      .role-badge.doctor {
+        background-color: #e3f2fd;
+        color: #1565c0;
+      }
+
+      .role-badge.nurse {
+        background-color: #f3e5f5;
+        color: #7b1fa2;
+      }
+
+      .role-badge.staff {
+        background-color: #e8f5e8;
+        color: #2e7d32;
+      }
+
+      .last-active {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+      }
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 0.5rem;
+      }
+
+      .status-indicator.online {
+        background-color: var(--accent-color);
+      }
+
+      .status-indicator.offline {
+        background-color: var(--text-gray);
+      }
+
+      /* Clinic Information */
+      .clinic-info-card {
+        background-color: var(--bg-light);
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .clinic-info-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .clinic-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--info-color)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .clinic-details h3 {
+        margin-bottom: 0.25rem;
+        color: var(--text-dark);
+      }
+
+      .clinic-type {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      .clinic-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .clinic-stat {
+        text-align: center;
+        padding: 1rem;
+        background-color: white;
+        border-radius: 8px;
+      }
+
+      .clinic-stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.25rem;
+      }
+
+      .clinic-stat-label {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+      }
+
+      /* Form Styles */
+      .form-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .form-control {
+        padding: 0.875rem 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.25rem rgba(0, 102, 204, 0.15);
+        outline: none;
+        background-color: white;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .verified-badge {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      /* Buttons */
+      .btn-primary-custom {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary-custom:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-secondary-custom {
+        background-color: transparent;
+        color: var(--primary-color);
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: 2px solid var(--primary-color);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary-custom:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .btn-action {
+        background: none;
+        border: none;
+        color: var(--text-gray);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-action:hover {
+        background-color: var(--bg-light);
+        color: var(--primary-color);
+      }
+
+      .btn-danger {
+        color: var(--alert-color);
+      }
+
+      .btn-danger:hover {
+        background-color: var(--alert-color);
+        color: white;
+      }
+
+      /* Success/Error Messages */
+      .alert-custom {
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+      }
+
+      .alert-error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 767px) {
+        .profile-container {
+          padding: 1rem 0;
+        }
+
+        .profile-sidebar {
+          position: relative;
+          top: 0;
+          margin-bottom: 2rem;
+        }
+
+        .profile-content {
+          padding: 1.5rem;
+        }
+
+        .stats-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .clinic-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .team-table {
+          font-size: 0.9rem;
+        }
+
+        .team-table th,
+        .team-table td {
+          padding: 0.75rem 0.5rem;
+        }
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--primary-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <i class="bi bi-heart-pulse-fill"></i> ApproMedic
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="../search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="../cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="clinic-manager-profile.html" class="navbar-icon">
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar -->
+          <div class="col-lg-3 col-md-4">
+            <div class="profile-sidebar">
+              <div class="profile-header">
+                <div
+                  class="profile-avatar"
+                  onclick="document.getElementById('avatarUpload').click()"
+                >
+                  FZ
+                  <div class="avatar-upload">
+                    <i class="bi bi-camera"></i>
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  id="avatarUpload"
+                  style="display: none"
+                  accept="image/*"
+                />
+                <div class="profile-name">Fatima Zeroual</div>
+                <div class="profile-role">Gestionnaire</div>
+                <div class="clinic-name">Centre Médical El-Wafa</div>
+                <div class="manager-badge">
+                  <i class="bi bi-building-check"></i>
+                  Manager Vérifié
+                </div>
+              </div>
+
+              <ul class="profile-menu">
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link active"
+                    data-section="dashboard"
+                  >
+                    <i class="bi bi-speedometer2 menu-icon"></i>
+                    <span class="menu-text">Tableau de Bord</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="clinic-info"
+                  >
+                    <i class="bi bi-building menu-icon"></i>
+                    <span class="menu-text">Informations Clinique</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="team-management"
+                  >
+                    <i class="bi bi-people menu-icon"></i>
+                    <span class="menu-text">Gestion d'Équipe</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="inventory"
+                  >
+                    <i class="bi bi-boxes menu-icon"></i>
+                    <span class="menu-text">Inventaire</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="bulk-orders"
+                  >
+                    <i class="bi bi-cart-check menu-icon"></i>
+                    <span class="menu-text">Commandes en Gros</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="#"
+                    class="profile-menu-link"
+                    data-section="personal-info"
+                  >
+                    <i class="bi bi-person menu-icon"></i>
+                    <span class="menu-text">Informations Personnelles</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a href="#" class="profile-menu-link" data-section="settings">
+                    <i class="bi bi-gear menu-icon"></i>
+                    <span class="menu-text">Paramètres</span>
+                  </a>
+                </li>
+                <li class="profile-menu-item">
+                  <a
+                    href="../auth/login.html"
+                    class="profile-menu-link"
+                    style="color: var(--alert-color)"
+                  >
+                    <i class="bi bi-box-arrow-right menu-icon"></i>
+                    <span class="menu-text">Déconnexion</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="col-lg-9 col-md-8">
+            <div class="profile-content">
+              <!-- Alert Messages -->
+              <div class="alert-custom alert-success" id="successAlert">
+                <i class="bi bi-check-circle me-2"></i>
+                <span id="successMessage"></span>
+              </div>
+
+              <div class="alert-custom alert-error" id="errorAlert">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                <span id="errorMessage"></span>
+              </div>
+
+              <!-- Dashboard Section -->
+              <div class="content-section active" id="dashboard">
+                <div class="content-header">
+                  <h2 class="content-title">Tableau de Bord</h2>
+                  <p class="content-subtitle">
+                    Vue d'ensemble de votre clinique et activités
+                  </p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                  <div class="stats-card">
+                    <div class="stats-number">42</div>
+                    <div class="stats-label">Commandes ce mois</div>
+                    <i class="bi bi-bag stats-icon"></i>
+                  </div>
+                  <div class="stats-card success">
+                    <div class="stats-number">28</div>
+                    <div class="stats-label">Membres d'équipe</div>
+                    <i class="bi bi-people stats-icon"></i>
+                  </div>
+                  <div class="stats-card warning">
+                    <div class="stats-number">8</div>
+                    <div class="stats-label">Stocks faibles</div>
+                    <i class="bi bi-exclamation-triangle stats-icon"></i>
+                  </div>
+                  <div class="stats-card info">
+                    <div class="stats-number">15</div>
+                    <div class="stats-label">Devis en attente</div>
+                    <i class="bi bi-clipboard-data stats-icon"></i>
+                  </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-lightning"></i>
+                    Actions Rapides
+                  </h3>
+
+                  <div class="row">
+                    <div class="col-md-3 col-6 mb-3">
+                      <button
+                        class="btn-primary-custom w-100"
+                        onclick="showSection('bulk-orders')"
+                      >
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Nouvelle Commande
+                      </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                      <button
+                        class="btn-secondary-custom w-100"
+                        onclick="showSection('team-management')"
+                      >
+                        <i class="bi bi-person-plus me-2"></i>
+                        Ajouter Membre
+                      </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                      <button
+                        class="btn-secondary-custom w-100"
+                        onclick="showSection('inventory')"
+                      >
+                        <i class="bi bi-box-seam me-2"></i>
+                        Gérer Stock
+                      </button>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                      <button
+                        class="btn-secondary-custom w-100"
+                        onclick="requestQuote()"
+                      >
+                        <i class="bi bi-file-text me-2"></i>
+                        Demander Devis
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="bi bi-clock-history"></i>
+                    Activité Récente
+                  </h3>
+
+                  <div class="list-group">
+                    <div class="list-group-item d-flex align-items-center">
+                      <i class="bi bi-bag-check text-success me-3"></i>
+                      <div>
+                        <div class="fw-bold">Commande #CM-2024-156 livrée</div>
+                        <small class="text-muted">Il y a 2 heures</small>
+                      </div>
+                    </div>
+                    <div class="list-group-item d-flex align-items-center">
+                      <i class="bi bi-person-plus text-primary me-3"></i>
+                      <div>
+                        <div class="fw-bold">Dr. Ahmed a rejoint l'équipe</div>
+                        <small class="text-muted">Hier à 14:30</small>
+                      </div>
+                    </div>
+                    <div class="list-group-item d-flex align-items-center">
+                      <i
+                        class="bi bi-exclamation-triangle text-warning me-3"
+                      ></i>
+                      <div>
+                        <div class="fw-bold">
+                          Stock faible: Gants chirurgicaux
+                        </div>
+                        <small class="text-muted">Hier à 09:15</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clinic Information Section -->
+              <div
+                class="content-section"
+                id="clinic-info"
+                style="display: none"
+              >
+                <div class="content-header">
+                  <h2 class="content-title">Informations de la Clinique</h2>
+                  <p class="content-subtitle">
+                    Gérez les informations de votre établissement médical
+                  </p>
+                </div>
+
+                <!-- Clinic Overview Card -->
+                <div class="clinic-info-card">
+                  <div class="clinic-info-header">
+                    <div class="clinic-icon">
+                      <i class="bi bi-building"></i>
+                    </div>
+                    <div class="clinic-details">
+                      <h3>Centre Médical El-Wafa</h3>
+                      <div class="clinic-type">
+                        Clinique Privée Multispécialisée
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="clinic-stats">
+                    <div class="clinic-stat">
+                      <div class="clinic-stat-number">8</div>
+                      <div class="clinic-stat-label">Spécialités</div>
+                    </div>
+                    <div class="clinic-stat">
+                      <div class="clinic-stat-number">28</div>
+                      <div class="clinic-stat-label">Personnel</div>
+                    </div>
+                    <div class="clinic-stat">
+                      <div class="clinic-stat-number">150</div>
+                      <div class="clinic-stat-label">Lits</div>
+                    </div>
+                    <div class="clinic-stat">
+                      <div class="clinic-stat-number">2018</div>
+                      <div class="clinic-stat-label">Fondée en</div>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="clinicInfoForm">
+                  <div class="form-section">
+                    <h3 class="section-title">
+                      <i class="bi bi-info-circle"></i>
+                      Informations Générales
+                    </h3>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="clinicName"
+                            >Nom de la Clinique</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="clinicName"
+                            value="Centre Médical El-Wafa"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="registrationNumber"
+                            >Numéro d'Enregistrement</label
+                          >
+                          <div class="input-group">
+                            <input
+                              type="text"
+                              class="form-control"
+                              id="registrationNumber"
+                              value="ALG-CLI-2018-0456"
+                              readonly
+                            />
+                            <span class="verified-badge">
+                              <i class="bi bi-check-circle"></i>
+                              Vérifié
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="clinicAddress"
+                        >Adresse Complète</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="clinicAddress"
+                        rows="3"
+                        required
+                      >
+789 Boulevard Mohamed V
+Hydra, 16035 Alger
+Algérie</textarea
+                      >
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="form-label" for="clinicPhone"
+                            >Téléphone Principal</label
+                          >
+                          <input
+                            type="tel"
+                            class="form-control"
+                            id="clinicPhone"
+                            value="+213 21 69 12 34"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="form-label" for="clinicEmail"
+                            >Email</label
+                          >
+                          <input
+                            type="email"
+                            class="form-control"
+                            id="clinicEmail"
+                            value="contact@elwafa-clinic.dz"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="form-label" for="clinicWebsite"
+                            >Site Web (Optionnel)</label
+                          >
+                          <input
+                            type="url"
+                            class="form-control"
+                            id="clinicWebsite"
+                            value="https://www.elwafa-clinic.dz"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="staffCount"
+                            >Nombre de Personnel</label
+                          >
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="staffCount"
+                            value="28"
+                            min="1"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label class="form-label" for="bedCount"
+                            >Nombre de Lits</label
+                          >
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="bedCount"
+                            value="150"
+                            min="0"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="specialties"
+                        >Spécialités Couvertes</label
+                      >
+                      <div class="row">
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="cardiology"
+                              checked
+                            />
+                            <label class="form-check-label" for="cardiology"
+                              >Cardiologie</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="orthopedics"
+                              checked
+                            />
+                            <label class="form-check-label" for="orthopedics"
+                              >Orthopédie</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="pediatrics"
+                              checked
+                            />
+                            <label class="form-check-label" for="pediatrics"
+                              >Pédiatrie</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="surgery"
+                              checked
+                            />
+                            <label class="form-check-label" for="surgery"
+                              >Chirurgie</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="radiology"
+                              checked
+                            />
+                            <label class="form-check-label" for="radiology"
+                              >Radiologie</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="laboratory"
+                              checked
+                            />
+                            <label class="form-check-label" for="laboratory"
+                              >Laboratoire</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="emergency"
+                              checked
+                            />
+                            <label class="form-check-label" for="emergency"
+                              >Urgences</label
+                            >
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="dermatology"
+                            />
+                            <label class="form-check-label" for="dermatology"
+                              >Dermatologie</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-3">
+                    <button type="submit" class="btn-primary-custom">
+                      <i class="bi bi-check-lg me-2"></i>
+                      Sauvegarder les Informations
+                    </button>
+                    <button type="button" class="btn-secondary-custom">
+                      Annuler
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Team Management Section -->
+              <div
+                class="content-section"
+                id="team-management"
+                style="display: none"
+              >
+                <div class="content-header">
+                  <h2 class="content-title">Gestion d'Équipe</h2>
+                  <p class="content-subtitle">
+                    Gérez les membres de votre équipe médicale
+                  </p>
+                </div>
+
+                <div
+                  class="d-flex justify-content-between align-items-center mb-4"
+                >
+                  <div>
+                    <button
+                      class="btn-primary-custom"
+                      onclick="addTeamMember()"
+                    >
+                      <i class="bi bi-person-plus me-2"></i>
+                      Ajouter un Membre
+                    </button>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <select
+                      class="form-control"
+                      style="width: auto"
+                      id="roleFilter"
+                    >
+                      <option value="">Tous les rôles</option>
+                      <option value="doctor">Médecins</option>
+                      <option value="nurse">Infirmiers</option>
+                      <option value="admin">Administrateurs</option>
+                      <option value="staff">Personnel</option>
+                    </select>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Rechercher..."
+                      style="width: 200px"
+                      id="teamSearch"
+                    />
+                  </div>
+                </div>
+
+                <div class="team-table">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Membre</th>
+                        <th>Rôle</th>
+                        <th>Spécialité</th>
+                        <th>Statut</th>
+                        <th>Dernière Activité</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="member-info">
+                            <div class="team-avatar">AM</div>
+                            <div class="member-details">
+                              <div class="member-name">Dr. Ahmed Messaoudi</div>
+                              <div class="member-role">
+                                a.messaoudi@elwafa.dz
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="role-badge doctor">Médecin</span></td>
+                        <td>Cardiologie</td>
+                        <td>
+                          <span class="status-indicator online"></span>
+                          En ligne
+                        </td>
+                        <td class="last-active">Il y a 5 min</td>
+                        <td>
+                          <button
+                            class="btn-action"
+                            onclick="editMember(1)"
+                            title="Modifier"
+                          >
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button
+                            class="btn-action"
+                            onclick="viewMember(1)"
+                            title="Voir profil"
+                          >
+                            <i class="bi bi-eye"></i>
+                          </button>
+                          <button
+                            class="btn-action btn-danger"
+                            onclick="removeMember(1)"
+                            title="Supprimer"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-info">
+                            <div class="team-avatar">SB</div>
+                            <div class="member-details">
+                              <div class="member-name">Samira Benali</div>
+                              <div class="member-role">s.benali@elwafa.dz</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="role-badge nurse">Infirmière</span>
+                        </td>
+                        <td>Soins Généraux</td>
+                        <td>
+                          <span class="status-indicator online"></span>
+                          En ligne
+                        </td>
+                        <td class="last-active">Il y a 12 min</td>
+                        <td>
+                          <button
+                            class="btn-action"
+                            onclick="editMember(2)"
+                            title="Modifier"
+                          >
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button
+                            class="btn-action"
+                            onclick="viewMember(2)"
+                            title="Voir profil"
+                          >
+                            <i class="bi bi-eye"></i>
+                          </button>
+                          <button
+                            class="btn-action btn-danger"
+                            onclick="removeMember(2)"
+                            title="Supprimer"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-info">
+                            <div class="team-avatar">KH</div>
+                            <div class="member-details">
+                              <div class="member-name">Karim Hadj</div>
+                              <div class="member-role">k.hadj@elwafa.dz</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="role-badge admin">Administrateur</span>
+                        </td>
+                        <td>Gestion</td>
+                        <td>
+                          <span class="status-indicator offline"></span>
+                          Hors ligne
+                        </td>
+                        <td class="last-active">Il y a 2 heures</td>
+                        <td>
+                          <button
+                            class="btn-action"
+                            onclick="editMember(3)"
+                            title="Modifier"
+                          >
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button
+                            class="btn-action"
+                            onclick="viewMember(3)"
+                            title="Voir profil"
+                          >
+                            <i class="bi bi-eye"></i>
+                          </button>
+                          <button
+                            class="btn-action btn-danger"
+                            onclick="removeMember(3)"
+                            title="Supprimer"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-info">
+                            <div class="team-avatar">LM</div>
+                            <div class="member-details">
+                              <div class="member-name">Leila Mokrani</div>
+                              <div class="member-role">l.mokrani@elwafa.dz</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="role-badge staff">Personnel</span></td>
+                        <td>Réception</td>
+                        <td>
+                          <span class="status-indicator online"></span>
+                          En ligne
+                        </td>
+                        <td class="last-active">Il y a 1 min</td>
+                        <td>
+                          <button
+                            class="btn-action"
+                            onclick="editMember(4)"
+                            title="Modifier"
+                          >
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button
+                            class="btn-action"
+                            onclick="viewMember(4)"
+                            title="Voir profil"
+                          >
+                            <i class="bi bi-eye"></i>
+                          </button>
+                          <button
+                            class="btn-action btn-danger"
+                            onclick="removeMember(4)"
+                            title="Supprimer"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Include other sections like inventory, bulk orders, personal info, and settings -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="../index.html" class="mobile-nav-item">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="../specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="../cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="clinic-manager-profile.html" class="mobile-nav-item active">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // Page load animation
+      window.addEventListener("load", function () {
+        gsap.fromTo(".profile-sidebar", {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        });
+
+        gsap.fromTo(".profile-content", {
+          y: 50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power2.out",
+        });
+
+        gsap.fromTo(".stats-card", {
+          y: 30,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          delay: 0.5,
+          ease: "power2.out",
+        });
+      });
+
+      // Menu navigation
+      const menuLinks = document.querySelectorAll(".profile-menu-link");
+      const contentSections = document.querySelectorAll(".content-section");
+
+      function showSection(sectionId) {
+        // Remove active class from all links
+        menuLinks.forEach((l) => l.classList.remove("active"));
+
+        // Add active class to corresponding link
+        const targetLink = document.querySelector(
+          `[data-section="${sectionId}"]`
+        );
+        if (targetLink) {
+          targetLink.classList.add("active");
+        }
+
+        // Hide all sections
+        contentSections.forEach((section) => {
+          section.style.display = "none";
+        });
+
+        // Show target section
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.style.display = "block";
+
+          // Animate section change
+          gsap.fromTo(target, {
+            opacity: 0,
+            y: 30,
+            duration: 0.5,
+            ease: "power2.out",
+          });
+        }
+      }
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          if (this.getAttribute("href") === "#") {
+            e.preventDefault();
+          }
+
+          const targetSection = this.getAttribute("data-section");
+          if (targetSection) {
+            showSection(targetSection);
+          }
+        });
+      });
+
+      // Clinic info form submission
+      const clinicInfoForm = document.getElementById("clinicInfoForm");
+      if (clinicInfoForm) {
+        clinicInfoForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          showAlert(
+            "success",
+            "Informations de la clinique mises à jour avec succès !"
+          );
+
+          // Animate save button
+          const saveBtn = this.querySelector(".btn-primary-custom");
+          const originalText = saveBtn.innerHTML;
+          saveBtn.innerHTML = '<i class="bi bi-check-lg me-2"></i>Sauvegardé !';
+          gsap.to(saveBtn, {
+            backgroundColor: "#00b894",
+            duration: 0.3,
+          });
+
+          setTimeout(() => {
+            saveBtn.innerHTML = originalText;
+            gsap.to(saveBtn, {
+              backgroundColor: "var(--primary-color)",
+              duration: 0.3,
+            });
+          }, 2000);
+        });
+      }
+
+      // Avatar upload
+      const avatarUpload = document.getElementById("avatarUpload");
+      avatarUpload.addEventListener("change", function (e) {
+        if (e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const avatar = document.querySelector(".profile-avatar");
+            avatar.style.backgroundImage = `url(${e.target.result})`;
+            avatar.style.backgroundSize = "cover";
+            avatar.style.backgroundPosition = "center";
+            avatar.textContent = "";
+
+            showAlert("success", "Photo de profil mise à jour !");
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+      });
+
+      // Alert system
+      function showAlert(type, message) {
+        const alertElement = document.getElementById(
+          type === "success" ? "successAlert" : "errorAlert"
+        );
+        const messageElement = document.getElementById(
+          type === "success" ? "successMessage" : "errorMessage"
+        );
+
+        messageElement.textContent = message;
+        alertElement.style.display = "block";
+
+        gsap.fromTo(alertElement, {
+          y: -20,
+          opacity: 0,
+          duration: 0.3,
+        });
+
+        setTimeout(() => {
+          gsap.to(alertElement, {
+            y: -20,
+            opacity: 0,
+            duration: 0.3,
+            onComplete: () => {
+              alertElement.style.display = "none";
+            },
+          });
+        }, 4000);
+      }
+
+      // Team management functions
+      function addTeamMember() {
+        showAlert("success", "Fonctionnalité d'ajout de membre à implémenter.");
+      }
+
+      function editMember(id) {
+        showAlert("success", `Modification du membre ${id} à implémenter.`);
+      }
+
+      function viewMember(id) {
+        showAlert(
+          "success",
+          `Affichage du profil du membre ${id} à implémenter.`
+        );
+      }
+
+      function removeMember(id) {
+        if (
+          confirm("Êtes-vous sûr de vouloir supprimer ce membre de l'équipe ?")
+        ) {
+          showAlert("success", "Membre supprimé avec succès.");
+        }
+      }
+
+      function requestQuote() {
+        showAlert("success", "Redirection vers la demande de devis...");
+        setTimeout(() => {
+          showSection("bulk-orders");
+        }, 1000);
+      }
+
+      // Search and filter functionality
+      const teamSearch = document.getElementById("teamSearch");
+      const roleFilter = document.getElementById("roleFilter");
+
+      if (teamSearch) {
+        teamSearch.addEventListener("input", function () {
+          // Implement search functionality
+          console.log("Searching for:", this.value);
+        });
+      }
+
+      if (roleFilter) {
+        roleFilter.addEventListener("change", function () {
+          // Implement filter functionality
+          console.log("Filtering by role:", this.value);
+        });
+      }
+
+      // Cart count (from localStorage)
+      const cartCount = localStorage.getItem("cartCount") || 0;
+      const cartBadge = document.getElementById("cartBadge");
+      if (cartBadge) {
+        cartBadge.textContent = cartCount;
+      }
+
+      // Hover animations
+      document
+        .querySelectorAll(".stats-card, .clinic-info-card")
+        .forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            gsap.to(this, {
+              y: -5,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+
+          card.addEventListener("mouseleave", function () {
+            gsap.to(this, {
+              y: 0,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+        });
+
+      document
+        .querySelectorAll(".btn-primary-custom, .btn-secondary-custom")
+        .forEach((btn) => {
+          btn.addEventListener("mouseenter", function () {
+            gsap.to(this, {
+              scale: 1.02,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+
+          btn.addEventListener("mouseleave", function () {
+            gsap.to(this, {
+              scale: 1,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+        });
+
+      // Stats cards counter animation
+      function animateCounters() {
+        document.querySelectorAll(".stats-number").forEach((counter) => {
+          const target = parseInt(counter.textContent);
+          const duration = 2000;
+          const increment = target / (duration / 16);
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            counter.textContent = Math.floor(current);
+          }, 16);
+        });
+      }
+
+      // Trigger counter animation when dashboard is visible
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id === "dashboard") {
+            animateCounters();
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      const dashboard = document.getElementById("dashboard");
+      if (dashboard) {
+        observer.observe(dashboard);
+      }
+    </script>
+  </body>
+</html>

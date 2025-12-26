@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Centre d'aide ApproMedic - Trouvez des réponses à vos questions sur les commandes, livraisons, retours et plus encore."
+    />
+    <title>Centre d'Aide - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--secondary-color);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar Styles */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-custom.scrolled {
+        box-shadow: var(--shadow-md);
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .search-bar {
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+      }
+
+      .search-bar input {
+        border-radius: 25px;
+        padding: 0.7rem 3rem 0.7rem 1.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+        width: 100%;
+        font-size: 0.95rem;
+        background-color: #f8f9fa;
+      }
+
+      .search-bar input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        outline: none;
+        background-color: white;
+      }
+
+      .search-bar input::placeholder {
+        color: #adb5bd;
+      }
+
+      .search-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .search-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--primary-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+        .search-bar {
+          margin: 1rem 0;
+        }
+      }
+
+      /* Section Styles */
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+      }
+
+      .section-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-gray);
+        margin-bottom: 3rem;
+      }
+
+      @media (max-width: 767px) {
+        .section-title {
+          font-size: 1.75rem;
+        }
+        .section-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      /* Breadcrumb */
+      .breadcrumb-custom {
+        background-color: var(--bg-light);
+        padding: 1rem 0;
+      }
+
+      .breadcrumb-custom .breadcrumb {
+        margin-bottom: 0;
+        background-color: transparent;
+      }
+
+      .breadcrumb-custom .breadcrumb-item a {
+        color: var(--text-gray);
+        text-decoration: none;
+      }
+
+      .breadcrumb-custom .breadcrumb-item a:hover {
+        color: var(--primary-color);
+      }
+
+      .breadcrumb-custom .breadcrumb-item.active {
+        color: var(--text-dark);
+      }
+
+      /* Help Search Bar */
+      .help-search {
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .help-search input {
+        border-radius: 50px;
+        padding: 1rem 4rem 1rem 2rem;
+        border: 2px solid #e9ecef;
+        font-size: 1.1rem;
+        width: 100%;
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .help-search input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+        outline: none;
+      }
+
+      .help-search-btn {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+      }
+
+      .help-search-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      /* Category Cards */
+      .help-category-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+        border: 2px solid transparent;
+      }
+
+      .help-category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+        color: inherit;
+      }
+
+      .help-category-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .help-category-card h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
+
+      .help-category-card p {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 1rem;
+      }
+
+      .help-category-card .category-link {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      /* FAQ Accordion */
+      .faq-accordion {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .faq-item:last-child {
+        border-bottom: none;
+      }
+
+      .faq-question {
+        background-color: transparent;
+        border: none;
+        padding: 1.5rem;
+        width: 100%;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-question:hover {
+        background-color: var(--bg-light);
+      }
+
+      .faq-question.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .faq-icon {
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-question.active .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem 1.5rem;
+        color: var(--text-gray);
+        line-height: 1.7;
+        display: none;
+      }
+
+      .faq-answer.show {
+        display: block;
+      }
+
+      /* Contact Cards */
+      .contact-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+      }
+
+      .contact-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .contact-card h4 {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
+
+      .contact-card p {
+        color: var(--text-gray);
+        margin-bottom: 1rem;
+      }
+
+      .contact-card .contact-info {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-card .contact-hours {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+      }
+
+      .btn-contact {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-contact:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        color: white;
+      }
+
+      /* Popular Articles */
+      .article-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background-color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-dark);
+        transition: all 0.3s ease;
+        margin-bottom: 0.75rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .article-link:hover {
+        background-color: var(--bg-light);
+        transform: translateX(5px);
+        color: var(--text-dark);
+      }
+
+      .article-link i {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-right: 1rem;
+        width: 24px;
+        text-align: center;
+      }
+
+      .article-link span {
+        font-weight: 500;
+      }
+
+      /* Contact Form */
+      .contact-form {
+        background-color: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .contact-form .form-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-form .form-control,
+      .contact-form .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+      }
+
+      .contact-form .form-control:focus,
+      .contact-form .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.3rem rgba(0, 102, 204, 0.15);
+      }
+
+      .btn-submit {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+
+      .btn-submit:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 3rem 0 1.5rem;
+        margin-top: 4rem;
+      }
+
+      .footer h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-3px);
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .language-toggle {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .language-toggle:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Utility Classes */
+      .text-primary-custom {
+        color: var(--primary-color);
+      }
+
+      .bg-light-custom {
+        background-color: var(--bg-light);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-heart-pulse-fill"></i> Fennec Med
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <!-- Desktop Search Bar -->
+        <div class="search-bar d-none d-lg-flex mx-auto">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Rechercher des produits médicaux..."
+            id="searchInput"
+          />
+          <button class="search-btn" id="searchBtn">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <!-- Mobile Search Bar -->
+          <div class="search-bar d-lg-none mt-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Rechercher des produits médicaux..."
+              id="searchInputMobile"
+            />
+            <button class="search-btn" id="searchBtnMobile">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="auth/login.html" class="navbar-icon">
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="specialties.html" class="nav-link">Spécialités</a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="help.html" class="nav-link">Aide</a>
+            </li>
+            <li class="nav-item d-lg-none">
+              <a href="about.html" class="nav-link">À propos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-custom">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Centre d'Aide
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Help Header Section -->
+    <section class="py-5 bg-light-custom">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h1 class="section-title" id="helpTitle">
+            Comment Pouvons-Nous Vous Aider ?
+          </h1>
+          <p class="section-subtitle" id="helpSubtitle">
+            Trouvez rapidement des réponses à vos questions
+          </p>
+          <div class="help-search" id="helpSearch">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Rechercher dans l'aide..."
+              id="helpSearchInput"
+            />
+            <button class="help-search-btn" id="helpSearchBtn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Categories Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Catégories d'Aide</h2>
+          <p class="section-subtitle">
+            Choisissez une catégorie pour trouver des réponses spécifiques
+          </p>
+        </div>
+        <div class="row g-4" id="categoriesGrid">
+          <div class="col-md-6 col-lg-4">
+            <a href="#orders-faq" class="help-category-card">
+              <i class="bi bi-box-seam"></i>
+              <h4>Commandes & Suivi</h4>
+              <p>
+                Questions sur le processus de commande, le suivi et les
+                modifications
+              </p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="#shipping-faq" class="help-category-card">
+              <i class="bi bi-truck"></i>
+              <h4>Livraison & Expédition</h4>
+              <p>
+                Informations sur les délais, zones de livraison et frais
+                d'expédition
+              </p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="#returns-faq" class="help-category-card">
+              <i class="bi bi-arrow-return-left"></i>
+              <h4>Retours & Remboursements</h4>
+              <p>
+                Politique de retour, procédures et conditions de remboursement
+              </p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="#account-faq" class="help-category-card">
+              <i class="bi bi-person-circle"></i>
+              <h4>Compte & Connexion</h4>
+              <p>
+                Gestion de compte, mot de passe et informations personnelles
+              </p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="#payment-faq" class="help-category-card">
+              <i class="bi bi-credit-card"></i>
+              <h4>Paiements</h4>
+              <p>Méthodes de paiement, sécurité et problèmes de facturation</p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="#products-faq" class="help-category-card">
+              <i class="bi bi-box"></i>
+              <h4>Produits & Disponibilité</h4>
+              <p>
+                Questions sur les produits, stock et spécifications techniques
+              </p>
+              <span class="category-link"
+                >Voir les articles <i class="bi bi-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light-custom">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Questions Fréquemment Posées</h2>
+          <p class="section-subtitle">
+            Les réponses aux questions les plus courantes
+          </p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="faq-accordion" id="faqAccordion">
+              <!-- Orders FAQ -->
+              <div class="faq-item" id="orders-faq">
+                <button class="faq-question" data-target="faq1">
+                  Comment puis-je passer une commande ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq1">
+                  Pour passer une commande, parcourez nos produits par
+                  spécialité ou utilisez la barre de recherche. Ajoutez les
+                  articles souhaités à votre panier, puis cliquez sur "Procéder
+                  au checkout". Remplissez vos informations de livraison et de
+                  paiement pour finaliser votre commande.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="faq2">
+                  Comment puis-je suivre ma commande ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq2">
+                  Vous pouvez suivre votre commande en utilisant le numéro de
+                  commande fourni dans l'email de confirmation. Visitez notre
+                  page de suivi ou connectez-vous à votre compte pour voir le
+                  statut en temps réel de votre livraison.
+                </div>
+              </div>
+
+              <!-- Shipping FAQ -->
+              <div class="faq-item" id="shipping-faq">
+                <button class="faq-question" data-target="faq3">
+                  Quels sont les délais de livraison ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq3">
+                  Nous livrons dans toute l'Algérie sous 24-48h pour les
+                  commandes standard. La livraison express est disponible dans
+                  les grandes villes avec un délai de 12-24h. Les délais peuvent
+                  varier selon votre localisation et la disponibilité des
+                  produits.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="faq4">
+                  Quels sont les frais de livraison ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq4">
+                  Les frais de livraison varient selon votre localisation et le
+                  poids de votre commande. La livraison est gratuite pour les
+                  commandes supérieures à 10,000 DA dans les grandes villes.
+                  Consultez notre calculateur de frais lors du checkout pour
+                  connaître le coût exact.
+                </div>
+              </div>
+
+              <!-- Returns FAQ -->
+              <div class="faq-item" id="returns-faq">
+                <button class="faq-question" data-target="faq5">
+                  Quelle est votre politique de retour ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq5">
+                  Vous pouvez retourner les produits non utilisés dans leur
+                  emballage d'origine dans les 30 jours suivant la livraison.
+                  Les produits médicaux à usage unique et les médicaments ne
+                  peuvent pas être retournés pour des raisons de sécurité et
+                  d'hygiène.
+                </div>
+              </div>
+
+              <!-- Account FAQ -->
+              <div class="faq-item" id="account-faq">
+                <button class="faq-question" data-target="faq6">
+                  Comment créer un compte professionnel ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq6">
+                  Lors de l'inscription, sélectionnez "Professionnel de santé"
+                  et fournissez votre numéro de licence médicale. Après
+                  vérification, vous aurez accès à des prix préférentiels et des
+                  produits réservés aux professionnels.
+                </div>
+              </div>
+
+              <!-- Payment FAQ -->
+              <div class="faq-item" id="payment-faq">
+                <button class="faq-question" data-target="faq7">
+                  Quelles méthodes de paiement acceptez-vous ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq7">
+                  Nous acceptons le paiement à la livraison (COD), les virements
+                  bancaires, et bientôt les cartes bancaires et Baridi Mob. Le
+                  paiement à la livraison est disponible pour toutes les
+                  commandes sous 50,000 DA.
+                </div>
+              </div>
+
+              <!-- Products FAQ -->
+              <div class="faq-item" id="products-faq">
+                <button class="faq-question" data-target="faq8">
+                  Comment vérifier l'authenticité des produits ?
+                  <i class="bi bi-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer" id="faq8">
+                  Tous nos produits sont certifiés et proviennent directement
+                  des fabricants ou de distributeurs agréés. Chaque produit est
+                  accompagné de ses certificats de conformité et de garantie.
+                  Nous fournissons également les numéros de lot pour la
+                  traçabilité.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Options Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Besoin d'Aide Supplémentaire ?</h2>
+          <p class="section-subtitle">
+            Contactez notre équipe de support professionnel
+          </p>
+        </div>
+        <div class="row g-4" id="contactGrid">
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="bi bi-telephone-fill"></i>
+              <h4>Appelez-Nous</h4>
+              <p>Parlez directement avec notre équipe de support</p>
+              <div class="contact-info">+213 (0) 23 45 67 89</div>
+              <div class="contact-hours">Lun-Ven: 8h-18h | Sam: 9h-14h</div>
+              <div class="mt-3">
+                <a href="tel:+213234567890" class="btn-contact"
+                  >Appeler Maintenant</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="bi bi-envelope-fill"></i>
+              <h4>Envoyez un Email</h4>
+              <p>Obtenez une réponse détaillée par email</p>
+              <div class="contact-info">support@appromedic.dz</div>
+              <div class="contact-hours">Réponse sous 24h</div>
+              <div class="mt-3">
+                <a href="mailto:support@appromedic.dz" class="btn-contact"
+                  >Envoyer un Email</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="bi bi-chat-dots-fill"></i>
+              <h4>Chat en Direct</h4>
+              <p>Assistance instantanée via notre chat</p>
+              <div class="contact-info">Chat en Ligne</div>
+              <div class="contact-hours">Disponible 9h-18h</div>
+              <div class="mt-3">
+                <button class="btn-contact" onclick="openChat()">
+                  Démarrer le Chat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Articles Section -->
+    <section class="py-5 bg-light-custom">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3 class="mb-4">Articles les Plus Utiles</h3>
+            <div id="popularArticles">
+              <a href="#" class="article-link">
+                <i class="bi bi-file-text"></i>
+                <span>Comment passer votre première commande</span>
+              </a>
+              <a href="#" class="article-link">
+                <i class="bi bi-shield-check"></i>
+                <span>Guide de vérification des produits médicaux</span>
+              </a>
+              <a href="#" class="article-link">
+                <i class="bi bi-truck"></i>
+                <span>Comprendre les délais de livraison</span>
+              </a>
+              <a href="#" class="article-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Options de paiement disponibles</span>
+              </a>
+              <a href="#" class="article-link">
+                <i class="bi bi-arrow-return-left"></i>
+                <span>Procédure de retour et remboursement</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="contact-form" id="contactForm">
+              <h3 class="mb-4">Envoyez-Nous un Message</h3>
+              <form>
+                <div class="mb-3">
+                  <label for="contactName" class="form-label"
+                    >Nom Complet</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contactName"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="contactEmail"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="contactOrder" class="form-label"
+                    >Numéro de Commande (Optionnel)</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contactOrder"
+                    placeholder="AP-2024-001234"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="contactCategory" class="form-label"
+                    >Catégorie</label
+                  >
+                  <select class="form-select" id="contactCategory" required>
+                    <option value="">Sélectionnez une catégorie</option>
+                    <option value="order">Commande & Suivi</option>
+                    <option value="shipping">Livraison</option>
+                    <option value="return">Retour & Remboursement</option>
+                    <option value="account">Compte</option>
+                    <option value="payment">Paiement</option>
+                    <option value="product">Produit</option>
+                    <option value="other">Autre</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="contactMessage" class="form-label">Message</label>
+                  <textarea
+                    class="form-control"
+                    id="contactMessage"
+                    rows="4"
+                    required
+                    placeholder="Décrivez votre question ou problème..."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                  Envoyer le Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5><i class="bi bi-heart-pulse-fill"></i> ApproMedic</h5>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Votre partenaire de confiance pour tous vos besoins en fournitures
+              médicales et équipements de santé en Algérie.
+            </p>
+            <div class="social-icons mt-3">
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h5>Liens Rapides</h5>
+            <ul class="footer-links">
+              <li><a href="about.html">À Propos</a></li>
+              <li><a href="specialties.html">Spécialités</a></li>
+              <li><a href="search.html">Produits</a></li>
+              <li><a href="help.html">Aide</a></li>
+              <li><a href="tracking.html">Suivre Commande</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h5>Légal</h5>
+            <ul class="footer-links">
+              <li><a href="terms-privacy.html">Conditions d'Utilisation</a></li>
+              <li>
+                <a href="terms-privacy.html#privacy"
+                  >Politique de Confidentialité</a
+                >
+              </li>
+              <li><a href="#">Livraison & Retours</a></li>
+              <li><a href="#">Garantie</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Contact</h5>
+            <ul class="footer-links">
+              <li>
+                <i class="bi bi-telephone-fill me-2"></i> +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill me-2"></i> contact@appromedic.dz
+              </li>
+              <li><i class="bi bi-geo-alt-fill me-2"></i> Alger, Algérie</li>
+            </ul>
+            <div class="mt-3">
+              <select class="language-toggle">
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="mobile-nav-item">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catégories</span>
+      </a>
+      <a href="cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="auth/login.html" class="mobile-nav-item">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // Initialize GSAP
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page Load Animations
+      window.addEventListener("load", function () {
+        // Header animations
+        gsap.fromTo(
+          "#helpTitle",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, delay: 0.3, ease: "power2.out" }
+        );
+
+        gsap.fromTo(
+          "#helpSubtitle",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, delay: 0.5, ease: "power2.out" }
+        );
+
+        gsap.fromTo(
+          "#helpSearch",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, delay: 0.7, ease: "power2.out" }
+        );
+
+        // Categories grid animation
+        gsap.fromTo(
+          "#categoriesGrid .help-category-card",
+          { y: 50, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#categoriesGrid",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // FAQ accordion animation
+        gsap.fromTo(
+          "#faqAccordion .faq-item",
+          { x: -30, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#faqAccordion",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Contact grid animation
+        gsap.fromTo(
+          "#contactGrid .contact-card",
+          { y: 50, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.2,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#contactGrid",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Popular articles animation
+        gsap.fromTo(
+          "#popularArticles .article-link",
+          { x: -30, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#popularArticles",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Contact form animation
+        gsap.fromTo(
+          "#contactForm",
+          { x: 30, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#contactForm",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      });
+
+      // FAQ Accordion functionality
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-target");
+          const answer = document.getElementById(targetId);
+          const isActive = this.classList.contains("active");
+
+          // Close all other FAQ items
+          document.querySelectorAll(".faq-question").forEach((btn) => {
+            btn.classList.remove("active");
+          });
+          document.querySelectorAll(".faq-answer").forEach((ans) => {
+            ans.classList.remove("show");
+          });
+
+          // Toggle current item
+          if (!isActive) {
+            this.classList.add("active");
+            answer.classList.add("show");
+
+            // Animate the answer
+            gsap.fromTo(
+              answer,
+              { height: 0, opacity: 0 },
+              { height: "auto", opacity: 1, duration: 0.3, ease: "power2.out" }
+            );
+          }
+        });
+      });
+
+      // Smooth scrolling for category links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Chat function (placeholder)
+      function openChat() {
+        alert(
+          "Le chat en direct sera bientôt disponible. En attendant, vous pouvez nous contacter par téléphone ou email."
+        );
+      }
+
+      // Contact form submission
+      document
+        .querySelector("#contactForm form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Animate submit button
+          const submitBtn = this.querySelector(".btn-submit");
+          const originalText = submitBtn.textContent;
+
+          submitBtn.textContent = "Envoi en cours...";
+          submitBtn.disabled = true;
+
+          // Simulate form submission
+          setTimeout(() => {
+            submitBtn.textContent = "Message Envoyé!";
+            submitBtn.style.backgroundColor = "var(--accent-color)";
+
+            // Show success message
+            const toast = document.createElement("div");
+            toast.style.position = "fixed";
+            toast.style.bottom = "100px";
+            toast.style.right = "20px";
+            toast.style.backgroundColor = "var(--accent-color)";
+            toast.style.color = "white";
+            toast.style.padding = "1rem 1.5rem";
+            toast.style.borderRadius = "8px";
+            toast.style.boxShadow = "var(--shadow-md)";
+            toast.style.zIndex = "9999";
+            toast.innerHTML =
+              '<i class="bi bi-check-circle-fill me-2"></i>Message envoyé avec succès!';
+            document.body.appendChild(toast);
+
+            gsap.fromTo(
+              toast,
+              { x: 100, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+            );
+
+            setTimeout(() => {
+              gsap.to(toast, {
+                x: 100,
+                opacity: 0,
+                duration: 0.3,
+                ease: "power2.in",
+                onComplete: () => toast.remove(),
+              });
+            }, 3000);
+
+            // Reset form
+            setTimeout(() => {
+              this.reset();
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+              submitBtn.style.backgroundColor = "";
+            }, 2000);
+          }, 1500);
+        });
+
+      // Navbar scroll effect
+      let lastScroll = 0;
+      const navbar = document.querySelector(".navbar-custom");
+
+      window.addEventListener("scroll", function () {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Cart functionality
+      let cartCount = parseInt(localStorage.getItem("cartCount")) || 0;
+      const cartBadge = document.getElementById("cartBadge");
+      if (cartBadge) {
+        cartBadge.textContent = cartCount;
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      const searchInputMobile = document.getElementById("searchInputMobile");
+      const searchBtn = document.getElementById("searchBtn");
+      const searchBtnMobile = document.getElementById("searchBtnMobile");
+      const helpSearchInput = document.getElementById("helpSearchInput");
+      const helpSearchBtn = document.getElementById("helpSearchBtn");
+
+      function handleSearch() {
+        const query = searchInput.value || searchInputMobile.value;
+        if (query.trim()) {
+          window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+        }
+      }
+
+      function handleHelpSearch() {
+        const query = helpSearchInput.value;
+        if (query.trim()) {
+          // Filter FAQ items based on search
+          const faqItems = document.querySelectorAll(".faq-item");
+          let found = false;
+
+          faqItems.forEach((item) => {
+            const question = item
+              .querySelector(".faq-question")
+              .textContent.toLowerCase();
+            const answer = item
+              .querySelector(".faq-answer")
+              .textContent.toLowerCase();
+
+            if (
+              question.includes(query.toLowerCase()) ||
+              answer.includes(query.toLowerCase())
+            ) {
+              gsap.set(item, { display: "block" });
+              found = true;
+            } else {
+              gsap.set(item, { display: "none" });
+            }
+          });
+
+          if (!found) {
+            alert(
+              "Aucun résultat trouvé. Essayez des mots-clés différents ou contactez notre support."
+            );
+          }
+        } else {
+          // Show all FAQ items
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            gsap.set(item, { display: "block" });
+          });
+        }
+      }
+
+      if (searchBtn) {
+        searchBtn.addEventListener("click", handleSearch);
+      }
+      if (searchBtnMobile) {
+        searchBtnMobile.addEventListener("click", handleSearch);
+      }
+      if (helpSearchBtn) {
+        helpSearchBtn.addEventListener("click", handleHelpSearch);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") handleSearch();
+        });
+      }
+      if (searchInputMobile) {
+        searchInputMobile.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") handleSearch();
+        });
+      }
+      if (helpSearchInput) {
+        helpSearchInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") handleHelpSearch();
+        });
+      }
+    </script>
+  </body>
+</html>

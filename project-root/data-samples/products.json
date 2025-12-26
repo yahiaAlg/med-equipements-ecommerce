@@ -1,0 +1,228 @@
+[
+  {
+    "id": "p001",
+    "name": "Digital Stethoscope",
+    "sku": "MED-ST-001",
+    "price": 299.99,
+    "specialty": "cardiology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "cardiology": 15,
+      "pediatrics": 8,
+      "surgery": 3
+    },
+    "image": null,
+    "description": "Advanced digital stethoscope with noise cancellation and Bluetooth connectivity",
+    "specifications": {
+      "brand": "MedTech Pro",
+      "warranty": "2 years",
+      "battery": "Rechargeable Li-ion"
+    }
+  },
+  {
+    "id": "p002",
+    "name": "Blood Pressure Monitor",
+    "sku": "MED-BP-002",
+    "price": 89.99,
+    "specialty": "cardiology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "cardiology": 25,
+      "neurology": 10
+    },
+    "image": null,
+    "description": "Automatic digital blood pressure monitor with large display",
+    "specifications": {
+      "brand": "HealthCare Plus",
+      "accuracy": "±3 mmHg",
+      "memory": "90 readings"
+    }
+  },
+  {
+    "id": "p003",
+    "name": "Surgical Gloves Box",
+    "sku": "MED-GL-003",
+    "price": 24.99,
+    "specialty": "surgery",
+    "availability": "low-stock",
+    "inventoryBySpecialty": {
+      "surgery": 5,
+      "pediatrics": 2
+    },
+    "image": null,
+    "description": "Latex-free surgical gloves, powder-free, 100 pairs per box",
+    "specifications": {
+      "material": "Nitrile",
+      "size": "Medium",
+      "sterile": "Yes"
+    }
+  },
+  {
+    "id": "p004",
+    "name": "X-Ray Film Viewer",
+    "sku": "MED-XR-004",
+    "price": 449.99,
+    "specialty": "radiology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "radiology": 8
+    },
+    "image": null,
+    "description": "LED X-ray film viewer with adjustable brightness, double panel design",
+    "specifications": {
+      "panels": "2",
+      "illumination": "LED",
+      "viewingArea": "42cm x 36cm"
+    }
+  },
+  {
+    "id": "p005",
+    "name": "Pediatric Thermometer",
+    "sku": "MED-TH-005",
+    "price": 34.99,
+    "specialty": "pediatrics",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "pediatrics": 30,
+      "cardiology": 5
+    },
+    "image": null,
+    "description": "Non-contact infrared thermometer designed for children, instant reading",
+    "specifications": {
+      "type": "Infrared",
+      "readingTime": "1 second",
+      "accuracy": "±0.2°C"
+    }
+  },
+  {
+    "id": "p006",
+    "name": "Orthopedic Knee Brace",
+    "sku": "MED-KB-006",
+    "price": 79.99,
+    "specialty": "orthopedics",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "orthopedics": 18
+    },
+    "image": null,
+    "description": "Adjustable knee brace with dual side stabilizers for enhanced support",
+    "specifications": {
+      "size": "Universal",
+      "material": "Neoprene",
+      "support": "Dual hinged"
+    }
+  },
+  {
+    "id": "p007",
+    "name": "EEG Electrodes Pack",
+    "sku": "MED-EEG-007",
+    "price": 149.99,
+    "specialty": "neurology",
+    "availability": "out-of-stock",
+    "inventoryBySpecialty": {
+      "neurology": 0
+    },
+    "image": null,
+    "description": "Disposable EEG electrodes with excellent conductivity, 50 pack",
+    "specifications": {
+      "quantity": "50",
+      "type": "Disposable",
+      "adhesive": "Conductive gel"
+    }
+  },
+  {
+    "id": "p008",
+    "name": "Surgical Mask Box",
+    "sku": "MED-SM-008",
+    "price": 19.99,
+    "specialty": "surgery",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "surgery": 100,
+      "pediatrics": 50,
+      "orthopedics": 25
+    },
+    "image": null,
+    "description": "Disposable 3-ply surgical masks with ear loops, 50 pieces",
+    "specifications": {
+      "layers": "3",
+      "filtration": "BFE ≥95%",
+      "quantity": "50"
+    }
+  },
+  {
+    "id": "p009",
+    "name": "Pulse Oximeter",
+    "sku": "MED-OX-009",
+    "price": 45.99,
+    "specialty": "cardiology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "cardiology": 22,
+      "pediatrics": 12
+    },
+    "image": null,
+    "description": "Fingertip pulse oximeter with LED display showing SpO2 and pulse rate",
+    "specifications": {
+      "display": "OLED",
+      "battery": "AAA x 2",
+      "accuracy": "±2%"
+    }
+  },
+  {
+    "id": "p010",
+    "name": "Ultrasound Gel",
+    "sku": "MED-UG-010",
+    "price": 12.99,
+    "specialty": "radiology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "radiology": 45,
+      "cardiology": 15
+    },
+    "image": null,
+    "description": "Medical ultrasound transmission gel, 250ml bottle",
+    "specifications": {
+      "volume": "250ml",
+      "type": "Water-based",
+      "sterile": "No"
+    }
+  },
+  {
+    "id": "p011",
+    "name": "Wheelchair Pediatric",
+    "sku": "MED-WC-011",
+    "price": 389.99,
+    "specialty": "pediatrics",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "pediatrics": 6,
+      "orthopedics": 3
+    },
+    "image": null,
+    "description": "Lightweight pediatric wheelchair with adjustable footrests",
+    "specifications": {
+      "weight": "12kg",
+      "capacity": "75kg",
+      "foldable": "Yes"
+    }
+  },
+  {
+    "id": "p012",
+    "name": "Reflex Hammer",
+    "sku": "MED-RH-012",
+    "price": 16.99,
+    "specialty": "neurology",
+    "availability": "in-stock",
+    "inventoryBySpecialty": {
+      "neurology": 20
+    },
+    "image": null,
+    "description": "Medical percussion hammer for neurological examinations",
+    "specifications": {
+      "type": "Taylor",
+      "material": "Chrome plated",
+      "handle": "Rubber grip"
+    }
+  }
+]

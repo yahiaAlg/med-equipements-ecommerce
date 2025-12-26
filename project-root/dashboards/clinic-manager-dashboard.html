@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tableau de Bord Gestionnaire de Clinique - ApproMedic"
+    />
+    <title>Gestion Clinique - ApproMedic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #0066cc;
+        --primary-dark: #004c99;
+        --secondary-color: #ffffff;
+        --accent-color: #00b894;
+        --alert-color: #ff7675;
+        --warning-color: #ffa502;
+        --manager-color: #e17055;
+        --bg-light: #f5f6fa;
+        --text-dark: #2d3436;
+        --text-gray: #636e72;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", "Tajawal", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navbar Styles */
+      .navbar-custom {
+        background-color: var(--secondary-color);
+        box-shadow: var(--shadow-sm);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-icon {
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        position: relative;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        text-decoration: none;
+      }
+
+      .navbar-icon:hover {
+        color: var(--primary-color);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--alert-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* Manager Welcome Section */
+      .manager-welcome {
+        background: linear-gradient(
+          135deg,
+          var(--manager-color),
+          var(--primary-color)
+        );
+        color: white;
+        padding: 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .manager-welcome::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        right: -15%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .manager-welcome::after {
+        content: "";
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-30px) translateX(20px);
+        }
+      }
+
+      .manager-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .manager-badge {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .clinic-info {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+
+      .clinic-info h6 {
+        margin-bottom: 0.5rem;
+        opacity: 0.9;
+      }
+
+      .clinic-info p {
+        margin-bottom: 0.3rem;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      .manager-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--warning-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-right: 1.5rem;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Dashboard Overview Cards */
+      .overview-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .overview-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--manager-color);
+      }
+
+      .overview-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .overview-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--manager-color),
+          var(--primary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .overview-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--manager-color);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .overview-label {
+        color: var(--text-gray);
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .overview-change {
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .change-positive {
+        color: var(--accent-color);
+      }
+
+      .change-negative {
+        color: var(--alert-color);
+      }
+
+      /* Team Management */
+      .team-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 1rem;
+      }
+
+      .team-member {
+        display: flex;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .team-member:last-child {
+        border-bottom: none;
+      }
+
+      .member-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--manager-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        margin-right: 1rem;
+      }
+
+      .member-info {
+        flex: 1;
+      }
+
+      .member-name {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      .member-role {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 0.2rem;
+      }
+
+      .member-activity {
+        font-size: 0.8rem;
+        color: var(--accent-color);
+      }
+
+      .member-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .btn-member-action {
+        background-color: transparent;
+        border: 1px solid var(--text-gray);
+        color: var(--text-gray);
+        padding: 0.3rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-member-action:hover {
+        background-color: var(--manager-color);
+        border-color: var(--manager-color);
+        color: white;
+      }
+
+      /* Inventory Overview */
+      .inventory-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .inventory-item {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .inventory-item:last-child {
+        border-bottom: none;
+      }
+
+      .inventory-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(
+          135deg,
+          var(--manager-color),
+          var(--primary-color)
+        );
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 1rem;
+      }
+
+      .inventory-info {
+        flex: 1;
+      }
+
+      .inventory-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .inventory-category {
+        font-size: 0.8rem;
+        color: var(--text-gray);
+      }
+
+      .inventory-status {
+        text-align: right;
+      }
+
+      .stock-level {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      .stock-indicator {
+        width: 60px;
+        height: 4px;
+        border-radius: 2px;
+        overflow: hidden;
+        background-color: #e9ecef;
+      }
+
+      .stock-fill {
+        height: 100%;
+        border-radius: 2px;
+      }
+
+      .stock-high {
+        background-color: var(--accent-color);
+      }
+
+      .stock-medium {
+        background-color: var(--warning-color);
+      }
+
+      .stock-low {
+        background-color: var(--alert-color);
+      }
+
+      /* Bulk Orders */
+      .bulk-order-card {
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .bulk-order-card:hover {
+        border-color: var(--manager-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .bulk-order-header {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .order-id {
+        font-weight: 600;
+        color: var(--manager-color);
+      }
+
+      .order-status {
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .status-pending {
+        background-color: rgba(255, 165, 2, 0.1);
+        color: var(--warning-color);
+      }
+
+      .status-approved {
+        background-color: rgba(0, 184, 148, 0.1);
+        color: var(--accent-color);
+      }
+
+      .status-processing {
+        background-color: rgba(0, 102, 204, 0.1);
+        color: var(--primary-color);
+      }
+
+      .order-details {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 1rem;
+      }
+
+      .order-total {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        text-align: center;
+      }
+
+      /* Action Buttons */
+      .btn-manager {
+        background-color: var(--manager-color);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-manager:hover {
+        background-color: #d63447;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(225, 112, 85, 0.3);
+        color: white;
+      }
+
+      .btn-outline-manager {
+        background-color: transparent;
+        color: var(--manager-color);
+        border: 2px solid var(--manager-color);
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-outline-manager:hover {
+        background-color: var(--manager-color);
+        color: white;
+      }
+
+      /* Mobile Bottom Navigation */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--secondary-color);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 999;
+      }
+
+      .mobile-nav-item {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0;
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--manager-color);
+      }
+
+      .mobile-nav-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-nav-item span {
+        font-size: 0.7rem;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .mobile-bottom-nav {
+          display: flex;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+        .manager-avatar {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+          margin-right: 1rem;
+        }
+        .overview-number {
+          font-size: 2rem;
+        }
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--text-dark);
+        color: white;
+        padding: 2rem 0 1rem;
+        margin-top: 3rem;
+      }
+
+      .footer h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <i class="bi bi-heart-pulse-fill"></i> ApproMedic
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list" style="font-size: 1.8rem"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+            <li class="nav-item d-none d-lg-block">
+              <a href="../search.html" class="navbar-icon">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a href="../cart.html" class="navbar-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-badge" id="cartBadge">12</span>
+              </a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a
+                href="../profiles/clinic-manager-profile.html"
+                class="navbar-icon"
+              >
+                <i class="bi bi-person-circle"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Manager Welcome Section -->
+    <section class="manager-welcome">
+      <div class="container">
+        <div class="manager-content">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <div class="d-flex align-items-center">
+                <div class="manager-avatar">FZ</div>
+                <div>
+                  <div class="manager-badge">
+                    <i class="bi bi-building me-2"></i>Gestionnaire Clinique
+                  </div>
+                  <h1>Fatima Zeroual</h1>
+                  <p class="mb-0">Centre Médical El-Wafa</p>
+                  <div class="clinic-info">
+                    <h6>Informations Clinique</h6>
+                    <p>
+                      <i class="bi bi-people me-2"></i>24 Membres du Personnel
+                    </p>
+                    <p>
+                      <i class="bi bi-geo-alt me-2"></i>Alger Centre, Algérie
+                    </p>
+                    <p><i class="bi bi-phone me-2"></i>+213 (0) 21 XX XX XX</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 text-end d-none d-md-block">
+              <div class="text-white-50">
+                <small>Licence Clinique: ALG-CLI-2019-4567</small><br />
+                <small>Spécialités: 8 départements</small><br />
+                <small>Dernière connexion: Aujourd'hui, 08:30</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Overview -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-4" id="dashboardOverview">
+          <div class="col-6 col-lg-3">
+            <div class="overview-card">
+              <div class="overview-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <span class="overview-number" data-target="24">0</span>
+              <div class="overview-label">Personnel Actif</div>
+              <div class="overview-change change-positive">
+                <i class="bi bi-arrow-up me-1"></i>+2 ce mois
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="overview-card">
+              <div class="overview-icon">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <span class="overview-number" data-target="156">0</span>
+              <div class="overview-label">Commandes Équipe</div>
+              <div class="overview-change change-positive">
+                <i class="bi bi-arrow-up me-1"></i>+18% ce mois
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="overview-card">
+              <div class="overview-icon">
+                <i class="bi bi-truck"></i>
+              </div>
+              <span class="overview-number" data-target="8">0</span>
+              <div class="overview-label">Livraisons Attendues</div>
+              <div class="overview-change change-negative">
+                <i class="bi bi-arrow-down me-1"></i>-2 cette semaine
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="overview-card">
+              <div class="overview-icon">
+                <i class="bi bi-graph-up"></i>
+              </div>
+              <span class="overview-number" data-target="342">0</span>
+              <div class="overview-label">K DA Dépensé</div>
+              <div class="overview-change change-positive">
+                <i class="bi bi-arrow-up me-1"></i>Budget optimisé
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Management & Inventory -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3><i class="bi bi-people-fill me-2"></i>Gestion de l'Équipe</h3>
+            <div class="team-card">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h5>Personnel Médical Actif</h5>
+                <button
+                  class="btn btn-outline-manager btn-sm"
+                  onclick="showAddMemberModal()"
+                >
+                  <i class="bi bi-person-plus me-1"></i>Ajouter
+                </button>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">AM</div>
+                <div class="member-info">
+                  <div class="member-name">Dr. Ahmed Mansouri</div>
+                  <div class="member-role">Cardiologue</div>
+                  <div class="member-activity">3 commandes ce mois</div>
+                </div>
+                <div class="member-actions">
+                  <button class="btn-member-action">Voir</button>
+                  <button class="btn-member-action">Contacter</button>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">SA</div>
+                <div class="member-info">
+                  <div class="member-name">Dr. Samia Amrani</div>
+                  <div class="member-role">Pédiatre</div>
+                  <div class="member-activity">7 commandes ce mois</div>
+                </div>
+                <div class="member-actions">
+                  <button class="btn-member-action">Voir</button>
+                  <button class="btn-member-action">Contacter</button>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">MK</div>
+                <div class="member-info">
+                  <div class="member-name">Dr. Mohamed Kaci</div>
+                  <div class="member-role">Radiologue</div>
+                  <div class="member-activity">1 commande ce mois</div>
+                </div>
+                <div class="member-actions">
+                  <button class="btn-member-action">Voir</button>
+                  <button class="btn-member-action">Contacter</button>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">LB</div>
+                <div class="member-info">
+                  <div class="member-name">Leila Benali</div>
+                  <div class="member-role">Infirmière Chef</div>
+                  <div class="member-activity">12 commandes ce mois</div>
+                </div>
+                <div class="member-actions">
+                  <button class="btn-member-action">Voir</button>
+                  <button class="btn-member-action">Contacter</button>
+                </div>
+              </div>
+              <div class="text-center mt-3">
+                <a
+                  href="../profiles/clinic-manager-profile.html"
+                  class="btn btn-outline-manager"
+                >
+                  Voir Toute l'Équipe (24)
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3><i class="bi bi-archive me-2"></i>État des Stocks</h3>
+            <div class="inventory-card">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h5>Inventaire Critique</h5>
+                <span class="badge" style="background-color: var(--alert-color)"
+                  >4 Alertes</span
+                >
+              </div>
+              <div class="inventory-item">
+                <div class="inventory-icon">
+                  <i class="bi bi-syringe"></i>
+                </div>
+                <div class="inventory-info">
+                  <div class="inventory-name">Seringues Stériles 10ml</div>
+                  <div class="inventory-category">Matériel médical</div>
+                </div>
+                <div class="inventory-status">
+                  <div class="stock-level" style="color: var(--alert-color)">
+                    15/500
+                  </div>
+                  <div class="stock-indicator">
+                    <div class="stock-fill stock-low" style="width: 3%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="inventory-item">
+                <div class="inventory-icon">
+                  <i class="bi bi-bandaid"></i>
+                </div>
+                <div class="inventory-info">
+                  <div class="inventory-name">Pansements Adhésifs</div>
+                  <div class="inventory-category">Soins infirmiers</div>
+                </div>
+                <div class="inventory-status">
+                  <div class="stock-level" style="color: var(--warning-color)">
+                    80/200
+                  </div>
+                  <div class="stock-indicator">
+                    <div
+                      class="stock-fill stock-medium"
+                      style="width: 40%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="inventory-item">
+                <div class="inventory-icon">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+                <div class="inventory-info">
+                  <div class="inventory-name">Électrodes ECG</div>
+                  <div class="inventory-category">Cardiologie</div>
+                </div>
+                <div class="inventory-status">
+                  <div class="stock-level" style="color: var(--accent-color)">
+                    145/200
+                  </div>
+                  <div class="stock-indicator">
+                    <div class="stock-fill stock-high" style="width: 72%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="inventory-item">
+                <div class="inventory-icon">
+                  <i class="bi bi-thermometer"></i>
+                </div>
+                <div class="inventory-info">
+                  <div class="inventory-name">Thermomètres Jetables</div>
+                  <div class="inventory-category">Général</div>
+                </div>
+                <div class="inventory-status">
+                  <div class="stock-level" style="color: var(--alert-color)">
+                    8/100
+                  </div>
+                  <div class="stock-indicator">
+                    <div class="stock-fill stock-low" style="width: 8%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center mt-3">
+                <button class="btn btn-manager" onclick="requestBulkOrder()">
+                  <i class="bi bi-plus-circle me-2"></i>Demander Commande
+                  Groupée
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Orders & Quick Actions -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <h3><i class="bi bi-basket3 me-2"></i>Commandes Groupées</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="bulk-order-card">
+                  <div class="bulk-order-header">
+                    <span class="order-id">#BULK-2024-001</span>
+                    <span class="order-status status-pending">En Attente</span>
+                  </div>
+                  <div class="order-details">
+                    Demandé le 14 Mars 2024<br />
+                    24 articles différents<br />
+                    Urgence: Moyenne
+                  </div>
+                  <div class="order-total">Devis attendu</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="bulk-order-card">
+                  <div class="bulk-order-header">
+                    <span class="order-id">#BULK-2024-002</span>
+                    <span class="order-status status-approved">Approuvé</span>
+                  </div>
+                  <div class="order-details">
+                    Approuvé le 12 Mars 2024<br />
+                    18 articles différents<br />
+                    Livraison: 18-20 Mars
+                  </div>
+                  <div class="order-total">156,780 DA</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="bulk-order-card">
+                  <div class="bulk-order-header">
+                    <span class="order-id">#BULK-2024-003</span>
+                    <span class="order-status status-processing">En Cours</span>
+                  </div>
+                  <div class="order-details">
+                    En cours depuis le 8 Mars 2024<br />
+                    32 articles différents<br />
+                    Équipement de laboratoire
+                  </div>
+                  <div class="order-total">298,450 DA</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div
+                  class="text-center"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 200px;
+                  "
+                >
+                  <div>
+                    <i
+                      class="bi bi-plus-circle"
+                      style="
+                        font-size: 3rem;
+                        color: var(--manager-color);
+                        margin-bottom: 1rem;
+                      "
+                    ></i>
+                    <h5>Nouvelle Commande</h5>
+                    <p class="text-muted">
+                      Créer une nouvelle commande groupée
+                    </p>
+                    <button class="btn btn-manager" onclick="createBulkOrder()">
+                      Commencer
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <h3><i class="bi bi-lightning me-2"></i>Actions Rapides</h3>
+            <div class="d-grid gap-3">
+              <a href="../specialties.html" class="btn btn-manager">
+                <i class="bi bi-search me-2"></i>
+                Parcourir Catalogue
+              </a>
+              <button
+                class="btn btn-outline-manager"
+                onclick="viewTeamActivity()"
+              >
+                <i class="bi bi-activity me-2"></i>
+                Activité de l'Équipe
+              </button>
+              <button
+                class="btn btn-outline-manager"
+                onclick="generateReport()"
+              >
+                <i class="bi bi-file-earmark-text me-2"></i>
+                Rapport Mensuel
+              </button>
+              <button
+                class="btn btn-outline-manager"
+                onclick="contactSupport()"
+              >
+                <i class="bi bi-headset me-2"></i>
+                Support Dédié
+              </button>
+              <a
+                href="../profiles/clinic-manager-profile.html"
+                class="btn btn-outline-manager"
+              >
+                <i class="bi bi-gear me-2"></i>
+                Paramètres Clinique
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6 col-md-6">
+            <h5><i class="bi bi-heart-pulse-fill"></i> ApproMedic</h5>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Solutions complètes pour la gestion des approvisionnements
+              médicaux de votre établissement.
+            </p>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5>Gestion Clinique</h5>
+            <ul class="footer-links">
+              <li><a href="#">Commandes Groupées</a></li>
+              <li><a href="#">Gestion Équipe</a></li>
+              <li><a href="#">Rapports</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5>Support Dédié</h5>
+            <ul class="footer-links">
+              <li>
+                <i class="bi bi-telephone-fill me-2"></i> +213 (0) 23 45 67 89
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill me-2"></i> clinique@appromedic.dz
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 ApproMedic. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="clinic-manager-dashboard.html" class="mobile-nav-item active">
+        <i class="bi bi-house-fill"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="../specialties.html" class="mobile-nav-item">
+        <i class="bi bi-grid-fill"></i>
+        <span>Catalogue</span>
+      </a>
+      <a href="../cart.html" class="mobile-nav-item">
+        <i class="bi bi-cart3"></i>
+        <span>Panier</span>
+      </a>
+      <a href="../profiles/clinic-manager-profile.html" class="mobile-nav-item">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Initialize GSAP
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Page Load Animations
+      window.addEventListener("load", function () {
+        // Manager welcome animation
+        gsap.fromTo(".manager-avatar", {
+          scale: 0,
+          rotation: 180,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "back.out(1.7)",
+        });
+
+        gsap.fromTo(".manager-content h1", {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.5,
+          ease: "power2.out",
+        });
+
+        gsap.fromTo(".clinic-info", {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          delay: 0.8,
+          ease: "power2.out",
+        });
+
+        // Overview cards animation
+        gsap.fromTo("#dashboardOverview .overview-card", {
+          scrollTrigger: {
+            trigger: "#dashboardOverview",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          y: 50,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: "power2.out",
+        });
+
+        // Team management animation
+        gsap.fromTo(".team-member", {
+          scrollTrigger: {
+            trigger: ".team-card",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          x: -30,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
+
+        // Inventory animation
+        gsap.fromTo(".inventory-item", {
+          scrollTrigger: {
+            trigger: ".inventory-card",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+          x: 30,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
+
+        // Bulk orders animation
+        gsap.fromTo(".bulk-order-card", {
+          scrollTrigger: {
+            trigger: ".bulk-order-card",
+            start: "top 90%",
+            toggleActions: "play none none reverse",
+          },
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
+      });
+
+      // Animate overview numbers with counter effect
+      function animateOverview() {
+        const overviewNumbers = document.querySelectorAll(".overview-number");
+        overviewNumbers.forEach((number, index) => {
+          const target = parseInt(number.getAttribute("data-target"));
+          number.textContent = "0";
+
+          gsap.to(number, {
+            textContent: target,
+            duration: 2,
+            delay: index * 0.2,
+            ease: "power2.out",
+            snap: { textContent: 1 },
+            onUpdate: function () {
+              number.textContent = Math.round(number.textContent);
+            },
+          });
+        });
+      }
+
+      // Animate stock indicators
+      function animateStockLevels() {
+        const stockFills = document.querySelectorAll(".stock-fill");
+        stockFills.forEach((fill, index) => {
+          const width = fill.style.width;
+          fill.style.width = "0%";
+
+          gsap.to(fill, {
+            width: width,
+            duration: 1,
+            delay: index * 0.2,
+            ease: "power2.out",
+          });
+        });
+      }
+
+      // Trigger animations
+      ScrollTrigger.create({
+        trigger: "#dashboardOverview",
+        start: "top 80%",
+        onEnter: animateOverview,
+        once: true,
+      });
+
+      ScrollTrigger.create({
+        trigger: ".inventory-card",
+        start: "top 80%",
+        onEnter: animateStockLevels,
+        once: true,
+      });
+
+      // Cart functionality
+      let cartCount = parseInt(localStorage.getItem("cartCount")) || 12;
+      const cartBadge = document.getElementById("cartBadge");
+      cartBadge.textContent = cartCount;
+
+      // Action functions
+      function showAddMemberModal() {
+        showToast("Fonctionnalité d'ajout de membre en développement", "info");
+      }
+
+      function requestBulkOrder() {
+        // Simulate creating a new bulk order
+        const button = event.target;
+
+        gsap.to(button, {
+          scale: 1.1,
+          duration: 0.2,
+          yoyo: true,
+          repeat: 1,
+          ease: "power2.inOut",
+        });
+
+        showToast("Demande de commande groupée envoyée avec succès", "success");
+      }
+
+      function createBulkOrder() {
+        showToast("Création d'une nouvelle commande groupée...", "info");
+        // Would redirect to bulk order creation page
+      }
+
+      function viewTeamActivity() {
+        showToast("Affichage de l'activité de l'équipe...", "info");
+      }
+
+      function generateReport() {
+        showToast("Génération du rapport mensuel...", "info");
+      }
+
+      function contactSupport() {
+        showToast("Connexion au support dédié...", "info");
+      }
+
+      // Toast notification function
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        let bgColor, icon;
+
+        switch (type) {
+          case "success":
+            bgColor = "#e17055";
+            icon = "bi-check-circle-fill";
+            break;
+          case "info":
+            bgColor = "#0066cc";
+            icon = "bi-info-circle-fill";
+            break;
+          case "warning":
+            bgColor = "#ffa502";
+            icon = "bi-exclamation-triangle-fill";
+            break;
+          case "error":
+            bgColor = "#ff7675";
+            icon = "bi-x-circle-fill";
+            break;
+          default:
+            bgColor = "#e17055";
+            icon = "bi-check-circle-fill";
+        }
+
+        toast.style.position = "fixed";
+        toast.style.bottom = "100px";
+        toast.style.right = "20px";
+        toast.style.backgroundColor = bgColor;
+        toast.style.color = "white";
+        toast.style.padding = "1rem 1.5rem";
+        toast.style.borderRadius = "8px";
+        toast.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)";
+        toast.style.zIndex = "9999";
+        toast.style.maxWidth = "300px";
+        toast.innerHTML = `<i class="${icon} me-2"></i>${message}`;
+        document.body.appendChild(toast);
+
+        gsap.fromTo(toast, {
+          x: 100,
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.out",
+        });
+
+        setTimeout(() => {
+          gsap.to(toast, {
+            x: 100,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => toast.remove(),
+          });
+        }, 4000);
+      }
+
+      // Enhanced hover effects
+      document.querySelectorAll(".bulk-order-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          gsap.to(this, {
+            scale: 1.02,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+
+        card.addEventListener("mouseleave", function () {
+          gsap.to(this, {
+            scale: 1,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+      });
+
+      // Member action buttons
+      document.querySelectorAll(".btn-member-action").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          gsap.to(this, {
+            scale: 1.1,
+            duration: 0.1,
+            yoyo: true,
+            repeat: 1,
+            ease: "power2.inOut",
+          });
+
+          const action = this.textContent;
+          showToast(`${action} membre...`, "info");
+        });
+      });
+
+      // Navbar scroll effect
+      let lastScroll = 0;
+      const navbar = document.querySelector(".navbar-custom");
+
+      window.addEventListener("scroll", function () {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
+          navbar.style.boxShadow = "0 4px 16px rgba(0, 0, 0, 0.1)";
+        } else {
+          navbar.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.08)";
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Simulate real-time updates for clinic dashboard
+      function simulateRealTimeUpdates() {
+        // Simulate stock level changes
+        setInterval(() => {
+          const stockLevels = document.querySelectorAll(".stock-level");
+          stockLevels.forEach((level) => {
+            // Small random changes to simulate real usage
+            const currentText = level.textContent;
+            const numbers = currentText.match(/\d+/g);
+            if (numbers && numbers.length === 2) {
+              let current = parseInt(numbers[0]);
+              const max = parseInt(numbers[1]);
+
+              // Simulate small stock usage
+              if (Math.random() < 0.1 && current > 0) {
+                current = Math.max(0, current - Math.floor(Math.random() * 3));
+                level.textContent = `${current}/${max}`;
+
+                // Update progress bar
+                const progressBar =
+                  level.nextElementSibling.querySelector(".stock-fill");
+                const percentage = (current / max) * 100;
+                progressBar.style.width = `${percentage}%`;
+
+                // Update color based on stock level
+                if (percentage < 20) {
+                  progressBar.className = "stock-fill stock-low";
+                  level.style.color = "var(--alert-color)";
+                } else if (percentage < 50) {
+                  progressBar.className = "stock-fill stock-medium";
+                  level.style.color = "var(--warning-color)";
+                } else {
+                  progressBar.className = "stock-fill stock-high";
+                  level.style.color = "var(--accent-color)";
+                }
+              }
+            }
+          });
+        }, 15000); // Update every 15 seconds
+      }
+
+      // Start real-time simulation after page load
+      setTimeout(simulateRealTimeUpdates, 5000);
+    </script>
+  </body>
+</html>
